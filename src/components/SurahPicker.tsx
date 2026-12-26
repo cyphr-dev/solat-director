@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -17,6 +17,8 @@ export function SurahPicker({ rakaat, current, onPick, onClose, t }: { rakaat: n
   const [from, setFrom] = useState(String(current?.a ?? 1))
   const [to, setTo] = useState(String(current?.b ?? 1))
   const key = plain(q), hits = key ? SURAHS.filter((s) => String(s.n) === key || plain(s.name).includes(key)) : SORTED
+  const list = useRef<HTMLDivElement>(null)
+  useEffect(() => { list.current?.querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'center' }) }, []) // open at the surah in use
   const use = () => {
     const max = surahOf(n!).count, clamp = (v: string) => Math.min(max, Math.max(1, Math.round(+v) || 1))
     const a = clamp(from), b = clamp(to)
@@ -27,11 +29,11 @@ export function SurahPicker({ rakaat, current, onPick, onClose, t }: { rakaat: n
       <DialogContent closeLabel={t('close')}>
         <DialogTitle>{t('pickTitle', { n: rakaat })}</DialogTitle>
         <Input id="q" type="search" autoComplete="off" placeholder={t('search')} aria-label={t('search')} value={q} onChange={(e) => setQ(e.target.value)} />
-        <div className="h-[min(46vh,420px)] shrink overflow-auto border-t border-white/20">
+        <div ref={list} className="h-[min(46vh,420px)] shrink overflow-auto border-t border-white/20">
           {hits.map((s) => (
             <button key={s.n} data-surah={s.n} aria-pressed={s.n === n} onClick={() => { setN(s.n); setFrom('1'); setTo(String(s.count)) }}
               className={cn('grid min-h-13 w-full cursor-pointer grid-cols-[2.75rem_1fr_auto] items-center gap-2 border-b border-white/10 px-2 text-start outline-none hover:bg-white/10 focus-visible:bg-white/20', s.n === n && 'bg-[#1462ad] hover:bg-[#1462ad]')}>
-              <span>{s.n}</span><span>{s.name}<span className="block text-sm text-white/75">{t('ayat', { n: s.count })}</span></span><span lang="ar" className="font-quran text-2xl leading-relaxed">{s.ar}</span>
+              <span>{s.n}</span><span>{s.name}<span className={cn('block text-sm', s.n !== n && 'text-white/75')}>{t('ayat', { n: s.count })}</span></span><span lang="ar" className="font-quran text-2xl leading-relaxed">{s.ar}</span>
             </button>
           ))}
           {!hits.length && <p className="py-4">{t('none')}</p>}

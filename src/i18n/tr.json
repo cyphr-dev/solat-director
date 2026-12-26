@@ -150,5 +150,8 @@
  "a_kursi": "Âyetü’l-Kürsî",
  "a_tasbih": "Tesbih, tahmid ve tekbir, 33’er",
  "a_tahlil": "Tehlil",
- "a_ainni": "Zikir, şükür ve ibadet duası"
+ "a_ainni": "Zikir, şükür ve ibadet duası",
+ "resume": "Devam et: {s}",
+ "undo": "Geri al",
+ "touchNote": "Dokunmatik ekranda ilerlemek için metne, geri dönmek için sol kenarına dokunun. Düğmeleri görmek için üst veya alt satıra dokunun."
 }

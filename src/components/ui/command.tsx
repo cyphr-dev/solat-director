@@ -17,7 +17,7 @@ export function CommandInput({ className, ...props }: React.ComponentProps<typeo
 }
 
 export function CommandList({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.List>) {
-  return <CommandPrimitive.List data-slot="command-list" className={cn('max-h-80 scroll-py-1 overflow-x-hidden overflow-y-auto p-1', className)} {...props} />
+  return <CommandPrimitive.List data-slot="command-list" className={cn('max-h-[min(20rem,calc(var(--radix-popover-content-available-height,100vh)-3.25rem))] scroll-py-1 overflow-x-hidden overflow-y-auto p-1', className)} {...props} />
 }
 
 export function CommandEmpty(props: React.ComponentProps<typeof CommandPrimitive.Empty>) {

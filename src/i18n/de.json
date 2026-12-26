@@ -150,5 +150,8 @@
  "a_kursi": "Thronvers",
  "a_tasbih": "Tasbih, Tahmid und Takbir, je 33",
  "a_tahlil": "Tahlil",
- "a_ainni": "Bittgebet um Gedenken, Dank und Anbetung"
+ "a_ainni": "Bittgebet um Gedenken, Dank und Anbetung",
+ "resume": "{s} fortsetzen",
+ "undo": "Rückgängig",
+ "touchNote": "Tippe auf einem Touchscreen auf den Text, um weiterzugehen, und auf den linken Rand, um zurückzugehen. Die Tasten erscheinen, wenn du die obere oder untere Zeile antippst."
 }

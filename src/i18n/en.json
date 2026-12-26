@@ -150,5 +150,8 @@
  "a_kursi": "Ayat al-Kursi",
  "a_tasbih": "Tasbih, tahmid and takbir, 33 each",
  "a_tahlil": "Tahlil",
- "a_ainni": "Doa to remember, thank and worship"
+ "a_ainni": "Doa to remember, thank and worship",
+ "resume": "Continue {s}",
+ "undo": "Undo",
+ "touchNote": "On a touch screen, tap the reading to go on and its left edge to go back. Tap the top or bottom line to see the buttons."
 }

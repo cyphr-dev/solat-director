@@ -12,7 +12,7 @@ export const words = (s: string) => s.split(' ').filter(Boolean)
 const PAUSE = /[\u06d6-\u06db]$/
 
 export function pageHtml(units: Unit[], size: number, step: Step, o: TextOptions) {
-  const ar = units.map((u) => u.minor ? `<span class="bas">${esc(u.ar)}</span>` : esc(u.ar) + (u.n && !u.cut ? ` <span class="no">\u06dd${digits(u.n)}</span>` : '')).join(' ')
+  const ar = units.map((u) => u.minor ? `<span class="bas">${esc(u.ar)}</span>` : esc(u.ar) + (u.n && !u.cut ? `\u00a0<span class="no">\u06dd${digits(u.n)}</span>` : '')).join(' ')
   const line = (k: 'tr' | 'mean') => {
     let last = ''
     return units.map((u) => {
@@ -23,8 +23,8 @@ export function pageHtml(units: Unit[], size: number, step: Step, o: TextOptions
   }
   // The words of the intention belong to the page. They take part in the measuring, so the space around the page never changes size.
   let h = `${step.say ? `<p class="say">${esc(step.say)}</p>` : ''}<div class="ar${step.doa ? ' d' : ''}" lang="ar" style="font-size:${size}px">${ar}</div>`
-  if (o.translit) h += `<div class="trl" lang="ar-Latn" dir="ltr" style="font-size:${Math.max(13, size * .4)}px">${line('tr')}</div>`
-  if (o.meaning) h += `<div class="mean" lang="${step.lang}" dir="${isRtl(step.lang) ? 'rtl' : 'ltr'}" style="font-size:${Math.max(13, size * .36)}px">${line('mean')}</div>`
+  if (o.translit) h += `<div class="trl" lang="ar-Latn" dir="ltr" style="font-size:${Math.max(15, size * .4)}px">${line('tr')}</div>`
+  if (o.meaning) h += `<div class="mean" lang="${step.lang}" dir="${isRtl(step.lang) ? 'rtl' : 'ltr'}" style="font-size:${Math.max(15, size * .36)}px">${line('mean')}</div>`
   return h
 }
 

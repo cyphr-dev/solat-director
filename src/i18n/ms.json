@@ -150,5 +150,8 @@
  "a_kursi": "Ayat al-Kursi",
  "a_tasbih": "Tasbih, tahmid dan takbir, 33 kali setiap satu",
  "a_tahlil": "Tahlil",
- "a_ainni": "Doa mengingati, bersyukur dan beribadah"
+ "a_ainni": "Doa mengingati, bersyukur dan beribadah",
+ "resume": "Sambung {s}",
+ "undo": "Buat asal",
+ "touchNote": "Pada skrin sentuh, sentuh bacaan untuk terus dan tepi kirinya untuk kembali. Sentuh baris atas atau bawah untuk melihat butang."
 }

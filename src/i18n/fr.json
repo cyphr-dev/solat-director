@@ -150,5 +150,8 @@
  "a_kursi": "Verset du Trône",
  "a_tasbih": "Tasbih, tahmid et takbir, 33 fois chacun",
  "a_tahlil": "Tahlil",
- "a_ainni": "Invocation pour l’évocation et la gratitude"
+ "a_ainni": "Invocation pour l’évocation et la gratitude",
+ "resume": "Reprendre {s}",
+ "undo": "Annuler",
+ "touchNote": "Sur un écran tactile, touchez le texte pour avancer et son bord gauche pour revenir. Touchez la ligne du haut ou du bas pour voir les boutons."
 }

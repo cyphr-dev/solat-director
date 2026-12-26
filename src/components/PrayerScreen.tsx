@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent, type RefObject } from 'react'
 import { Figure } from '@/components/Figure'
 import { ScaleButtons } from '@/components/ScaleButtons'
 import { cameraText } from '@/components/CameraTest'
@@ -33,8 +33,9 @@ function useSlides(order: number, html: string): Slide[] {
   return out ? [out, now] : [now]
 }
 
-export function PrayerScreen({ steps, s, set, t, onEnd }: { steps: Step[]; s: Settings; set: SetSettings; t: T; onEnd: () => void }) {
-  const [at, setAt] = useState({ i: 0, p: 0 })
+export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; at0: RefObject<{ i: number; p: number }>; s: Settings; set: SetSettings; t: T; onEnd: () => void }) {
+  const [at, setAt] = useState(at0.current)
+  useEffect(() => { at0.current = at }, [at, at0])
   const [box, setBox] = useState({ w: 0, h: 0 })
   const [laid, setLaid] = useState<Laid | null>(null)
   const [counts, setCounts] = useState<number[] | null>(null)
@@ -98,9 +99,12 @@ export function PrayerScreen({ steps, s, set, t, onEnd }: { steps: Step[]; s: Se
   }, [next, back, onEnd])
 
   const click = (e: MouseEvent) => {
-    if (s.bigButtons || (e.target as Element).closest('button')) return // with large buttons, a stray click moves nothing
-    const touch = (e.nativeEvent as globalThis.PointerEvent).pointerType === 'touch'
-    if (touch) showTools()
+    const on = e.target as Element, touch = (e.nativeEvent as globalThis.PointerEvent).pointerType === 'touch'
+    if (on.closest('button')) return
+    // By touch, the lines above and below the reading bring up the buttons. Tapping the reading only moves on, so nothing covers it.
+    if (touch && on.closest('#top, #foot')) { showTools(); return }
+    if (s.bigButtons) return // with large buttons, a stray click moves nothing
+    if (touch) setTools(false)
     const r = stage.current!.getBoundingClientRect(), y = (e.clientY - r.top) / r.height
     const x = s.rot === 90 ? y : s.rot === 270 ? 1 - y : (e.clientX - r.left) / r.width
     if (touch && x < .22) back(); else next()

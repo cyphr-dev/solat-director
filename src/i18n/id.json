@@ -150,5 +150,8 @@
  "a_kursi": "Ayat Kursi",
  "a_tasbih": "Tasbih, tahmid, dan takbir, masing-masing 33",
  "a_tahlil": "Tahlil",
- "a_ainni": "Doa untuk berzikir, bersyukur, dan beribadah"
+ "a_ainni": "Doa untuk berzikir, bersyukur, dan beribadah",
+ "resume": "Lanjutkan {s}",
+ "undo": "Urungkan",
+ "touchNote": "Di layar sentuh, ketuk bacaan untuk lanjut dan tepi kirinya untuk kembali. Ketuk baris atas atau bawah untuk melihat tombol."
 }

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeftIcon, XIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -10,7 +10,7 @@ import { About } from '@/components/About'
 import { CameraTest } from '@/components/CameraTest'
 import { LanguagePicker } from '@/components/LanguagePicker'
 import { SurahPicker } from '@/components/SurahPicker'
-import { ScaleButtons } from '@/components/ScaleButtons'
+import { BottomBar, useUndo } from '@/components/BottomBar'
 import { afterName, AFTERS, pickLabel, SHOWS, SOLAT, surahOf, type Pick, type Pose, type SolatId } from '@/lib/solat'
 import { planOf, showAll, type SetSettings, type Settings } from '@/lib/settings'
 import { MENUS, type T } from '@/lib/i18n'
@@ -28,6 +28,9 @@ export function Planner({ s, set, t, onBegin, onHome, busy, failed }: { s: Setti
   const [slot, setSlot] = useState<{ r: number; j: number } | null>(null)
   const [about, setAbout] = useState(false)
   const [testing, setTesting] = useState(false)
+  const [undo, setUndo] = useUndo()
+  const start = useRef<HTMLButtonElement>(null), [gone, setGone] = useState(false)
+  useEffect(() => { const o = new IntersectionObserver(([e]) => setGone(!e.isIntersecting)); o.observe(start.current!); return () => o.disconnect() }, [])
   const plan = planOf(s)
   const change = (f: (p: Pick[][]) => void) => { const p = plan.map((r) => [...r]); f(p); set({ plans: { ...s.plans, [s.solat]: p } }) }
   const preset = SHOWS.every((k) => s.show[k]) ? 'all' : SHOWS.every((k) => s.show[k] === (k === 'surah')) ? 'surah' : ''
@@ -40,10 +43,10 @@ export function Planner({ s, set, t, onBegin, onHome, busy, failed }: { s: Setti
         <div className={IN}>
           <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-6 pb-5">
             <div className="flex items-center gap-2"><Button id="home" variant="ghost" size="icon" aria-label={t('home')} onClick={onHome}><ArrowLeftIcon className="size-6 rtl:rotate-180" /></Button><h1 tabIndex={-1} className="text-[clamp(1.7rem,4vw,2.5rem)] leading-tight font-bold">{t('plan')}</h1></div>
-            <Button id="begin" size="lg" onClick={onBegin} disabled={busy}>{busy ? t('loading') : t('begin', { s: t(s.solat) })}</Button>
+            <Button id="begin" ref={start} size="lg" onClick={onBegin} disabled={busy}>{busy ? t('loading') : t('begin', { s: t(s.solat) })}</Button>
           </header>
           {failed && <p role="alert" className="mb-4 rounded-md bg-primary px-4 py-3 font-bold">{t('loadFail')}</p>}
-          <Choice<SolatId> label="Solat" value={s.solat} items={SOLAT.map((x) => [x.id, t(x.id)])} onChange={(solat) => set({ solat })} />
+          <Choice<SolatId> label="Solat" value={s.solat} items={SOLAT.map((x) => [x.id, t(x.id)])} onChange={(solat) => { set({ solat }); setUndo(null) }} />
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-5 py-7">
             {plan.map((row, r) => (
               <div key={r} data-rakaat={r + 1}>
@@ -55,7 +58,7 @@ export function Planner({ s, set, t, onBegin, onHome, busy, failed }: { s: Setti
                       <button onClick={() => setSlot({ r, j })} aria-label={t('change', { s: pickLabel(p) })} className="block w-full cursor-pointer rounded-md bg-slide px-3 pt-2 pb-3 text-center outline-none hover:brightness-150 focus-visible:ring-[3px] focus-visible:ring-ring">
                         <span lang="ar" className="block truncate font-quran text-4xl leading-[1.75]">{surahOf(p.s).ar}</span><span className="text-sm text-white/85">{pickLabel(p)}</span>
                       </button>
-                      <Button variant="ghost" size="icon" className="absolute end-0 top-0" aria-label={t('remove', { s: pickLabel(p) })} onClick={() => change((x) => { x[r].splice(j, 1) })}><XIcon /></Button>
+                      <Button variant="ghost" size="icon" className="absolute end-0 top-0" aria-label={t('remove', { s: pickLabel(p) })} onClick={() => { const was = s.plans; change((x) => { x[r].splice(j, 1) }); setUndo(() => set({ plans: was })) }}><XIcon /></Button>
                     </div>
                   ))}
                   <Button variant="outline" onClick={() => setSlot({ r, j: row.length })}>{t('addSurah')}</Button>
@@ -63,7 +66,7 @@ export function Planner({ s, set, t, onBegin, onHome, busy, failed }: { s: Setti
               </div>
             ))}
           </div>
-          <div dir="ltr" className="grid grid-cols-4 sm:grid-cols-8">
+          <div dir="ltr" className="grid grid-cols-4 gap-y-6 sm:grid-cols-8">
             {route.map(([pose, name], i) => <div key={i} className="flex flex-col justify-end text-center"><span className="px-1 text-sm">{name}</span><svg viewBox="0 0 110 114" className="block w-full" aria-hidden="true"><Body pose={pose} /></svg></div>)}
           </div>
         </div>
@@ -100,7 +103,7 @@ export function Planner({ s, set, t, onBegin, onHome, busy, failed }: { s: Setti
             <ul className="mt-3 text-[.95rem]">
               {[[t('next'), `${t('click')}, →, Space, Page Down`], [t('back'), `${t('rightClick')}, ←, Page Up`], [t('end'), 'Esc']].map(([a, b]) => <li key={a} className="flex justify-between gap-4 border-t border-white/25 py-2"><span>{a}</span><span className="text-end">{b}</span></li>)}
             </ul>
-            <Note>{t('keysNote')}</Note>
+            <Note>{t('keysNote')}</Note><Note>{t('touchNote')}</Note>
           </div>
           <div>
             <h2 className="mb-3.5 text-xl font-bold">{t('access')}</h2>
@@ -116,7 +119,9 @@ export function Planner({ s, set, t, onBegin, onHome, busy, failed }: { s: Setti
         </div>
       </section>
 
-      <div className="fixed end-3 bottom-3 z-30 rounded-lg bg-slide px-1 shadow-lg [&_.scale]:text-white"><ScaleButtons scale={s.scale} set={set} t={t} /></div>
+      <BottomBar scale={s.scale} set={set} t={t} undo={undo} onUndone={() => setUndo(null)}>
+        {gone && <Button id="begin2" className="min-h-12 shadow-lg" onClick={onBegin} disabled={busy}>{busy ? t('loading') : t('begin', { s: t(s.solat) })}</Button>}
+      </BottomBar>
       {slot && <SurahPicker rakaat={slot.r + 1} current={plan[slot.r][slot.j]} t={t} onClose={() => setSlot(null)} onPick={(p) => { change((x) => { x[slot.r][slot.j] = p }); setSlot(null) }} />}
       {about && <About t={t} onClose={() => setAbout(false)} />}
       {testing && <CameraTest rot={s.rot} t={t} onClose={() => setTesting(false)} />}

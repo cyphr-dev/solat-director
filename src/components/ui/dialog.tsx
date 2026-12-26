@@ -3,7 +3,18 @@ import { XIcon } from 'lucide-react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
 import { cn } from '@/lib/utils'
 
-export const Dialog = DialogPrimitive.Root
+/** The browser's Back button closes an open dialog instead of leaving the page behind it. */
+export function Dialog(props: React.ComponentProps<typeof DialogPrimitive.Root>) {
+  const close = React.useRef(props.onOpenChange); close.current = props.onOpenChange
+  React.useEffect(() => {
+    let mine = false
+    const id = setTimeout(() => { history.pushState({ ...history.state, dialog: true }, ''); mine = true })
+    const back = () => { if (mine && !history.state?.dialog) { mine = false; close.current?.(false) } }
+    addEventListener('popstate', back)
+    return () => { clearTimeout(id); removeEventListener('popstate', back); if (mine) history.back() }
+  }, [])
+  return <DialogPrimitive.Root {...props} />
+}
 
 export function DialogContent({ className, children, closeLabel, ...props }: React.ComponentProps<typeof DialogPrimitive.Content> & { closeLabel: string }) {
   return (

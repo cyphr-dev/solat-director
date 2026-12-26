@@ -7,10 +7,16 @@ import { isRtl, menuLang, translator } from '@/lib/i18n'
 import { planOf, remember, useSettings } from '@/lib/settings'
 import { buildSteps, type Step } from '@/lib/solat'
 
+/* The browser's own Back button moves through the app: home, planner, solat. `d` counts the pages below this one. */
+type View = 'home' | 'plan' | 'pray'
+const here = () => (history.state ?? {}) as { v?: View; d?: number }
+const open = (v: View) => history.pushState({ v, d: (here().d ?? 0) + 1 }, '')
+
 export default function App() {
   const [s, set] = useSettings()
   const [steps, setSteps] = useState<Step[] | null>(null)
-  const [page, setPage] = useState<'home' | 'plan'>('home')
+  const [view, setView] = useState<View>(() => (here().v === 'plan' ? 'plan' : 'home'))
+  const at = useRef({ i: 0, p: 0 }), begun = useRef(s.solat) // where the solat is, kept so that one ended by mistake can go on
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
   const lang = menuLang(s.lang), t = useMemo(() => translator(lang), [lang])
@@ -19,34 +25,46 @@ export default function App() {
     const h = document.documentElement
     h.lang = lang; h.dir = isRtl(lang) ? 'rtl' : 'ltr'; h.dataset.look = s.look
     h.toggleAttribute('data-contrast', s.contrast); h.toggleAttribute('data-dwell', s.dwell)
-    h.style.fontSize = steps ? '' : 16 * s.scale + 'px'
-  }, [lang, s.look, s.contrast, s.dwell, s.scale, steps])
+    h.style.fontSize = view === 'pray' ? '' : 16 * s.scale + 'px'
+  }, [lang, s.look, s.contrast, s.dwell, s.scale, view])
 
   // A new page is announced: its title changes and its heading takes the focus.
-  const view = steps ? 'pray' : page, last = useRef(view)
+  const last = useRef(view)
   useEffect(() => {
-    document.title = view === 'home' ? 'Solat Director' : `${t(view === 'pray' ? s.solat : 'plan')} · Solat Director`
+    document.title = view === 'home' ? 'Solat Director' : `${t(view === 'pray' ? begun.current : 'plan')} · Solat Director`
     if (last.current !== view) document.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true })
     last.current = view
-  }, [view, t, s.solat])
+  }, [view, t])
   useDwell(s.dwell)
-  useEffect(() => { scrollTo(0, 0) }, [page]) // braces matter: scrollTo now returns a promise in Chrome
+  useEffect(() => { scrollTo(0, 0) }, [view]) // braces matter: scrollTo now returns a promise in Chrome
+
+  const show = (v: View) => { open(v); setView(v) }
+  const built = useRef(false); built.current = !!steps
+  useEffect(() => {
+    history.scrollRestoration = 'manual' // every page opens at its top
+    if (here().v === 'pray') history.replaceState(null, '') // reloaded during a solat: its pages are gone
+    const moved = () => { const v = here().v ?? 'home'; setView(v === 'pray' && !built.current ? 'plan' : v) }
+    addEventListener('popstate', moved)
+    return () => removeEventListener('popstate', moved)
+  }, [])
+  useEffect(() => { if (view !== 'pray' && document.fullscreenElement) document.exitFullscreen().catch(() => {}) }, [view])
 
   const begin = async () => {
     setBusy(true); setFailed(false)
     document.documentElement.requestFullscreen?.().catch(() => {})
     try {
-      const [built] = await Promise.all([
+      const [made] = await Promise.all([
         buildSteps({ solat: s.solat, plan: planOf(s), show: s.show, lang: s.lang, meaning: s.meaning, after: s.after, t }),
         // Pages are measured with the real fonts, but a missing font never blocks the solat.
         Promise.race([Promise.all(['40px "Amiri Quran"', '40px Amiri'].map((f) => document.fonts.load(f, 'بسم الله'))), new Promise((r) => setTimeout(r, 4000))]).catch(() => {}),
       ])
-      set(remember); setSteps(built); setPage('home')
-    } catch { setFailed(true); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}) }
+      set(remember); at.current = { i: 0, p: 0 }; begun.current = s.solat; setSteps(made); show('pray')
+    } catch { setFailed(true); scrollTo(0, 0); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}) }
     setBusy(false)
   }
-  const end = useCallback(() => { setSteps(null); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}) }, [])
-  if (steps) return <PrayerScreen steps={steps} s={s} set={set} t={t} onEnd={end} />
-  if (page === 'plan') return <Planner s={s} set={set} t={t} onBegin={begin} onHome={() => setPage('home')} busy={busy} failed={failed} />
-  return <Home s={s} set={set} t={t} onPlan={() => setPage('plan')} />
+  const end = useCallback(() => history.go(-(here().d ?? 1)), []) // all the way home
+  if (view === 'pray' && steps) return <PrayerScreen steps={steps} at0={at} s={s} set={set} t={t} onEnd={end} />
+  if (view === 'plan') return <Planner s={s} set={set} t={t} onBegin={begin} onHome={end} busy={busy} failed={failed} />
+  const stop = steps?.[at.current.i], unfinished = stop && at.current.i > 0 && !stop.done && !stop.after
+  return <Home s={s} set={set} t={t} onPlan={() => show('plan')} unfinished={unfinished ? { solat: begun.current, r: stop.r } : null} onResume={() => { document.documentElement.requestFullscreen?.().catch(() => {}); show('pray') }} />
 }
