@@ -1,0 +1,440 @@
+[
+ {
+  "code": "af",
+  "name": "Afrikaans",
+  "by": "Imam M. A. Baker",
+  "url": ""
+ },
+ {
+  "code": "sq",
+  "name": "Albanian",
+  "by": "Hassan Nahi",
+  "url": "https://quranenc.com/en/browse/albanian_nahi"
+ },
+ {
+  "code": "am",
+  "name": "Amharic",
+  "by": "Muhammed Sadiq And Muhammed Sani Habib",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "as",
+  "name": "Assamese",
+  "by": "Shaykh Rafeequl Islam Habibur Rahman",
+  "url": "https://quranenc.com/en/browse/assamese_rafeeq"
+ },
+ {
+  "code": "az",
+  "name": "Azerbaijani",
+  "by": "Alikhan Musayev",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "nqo",
+  "name": "Bambara (N’Ko)",
+  "by": "Fodi Suliman Kanti",
+  "url": "https://quranenc.com/en/browse/ankobambara_foudi"
+ },
+ {
+  "code": "bn",
+  "name": "Bengali",
+  "by": "Muhiuddin Khan",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "ber",
+  "name": "Berber",
+  "by": "Ramdane At Mansour",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "bs",
+  "name": "Bosnian",
+  "by": "Besim Korkut",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "bg",
+  "name": "Bulgarian",
+  "by": "Tzvetan Theophanov",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "ny",
+  "name": "Chichewa",
+  "by": "Khaled Ibrahim Betala",
+  "url": "https://quranenc.com/en/browse/chichewa_betala"
+ },
+ {
+  "code": "zh-Hans",
+  "name": "Chinese (simplified)",
+  "by": "Ma Jian",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "zh-Hant",
+  "name": "Chinese (traditional)",
+  "by": "Ma Jian",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "cs",
+  "name": "Czech",
+  "by": "Preklad I. Hrbek",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "fa-AF",
+  "name": "Dari",
+  "by": "Mawlawi Muhammad Anwar Badkhashani",
+  "url": "https://quranenc.com/en/browse/dari_badkhashani"
+ },
+ {
+  "code": "dv",
+  "name": "Divehi",
+  "by": "Office Of The President Of Maldives",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "nl",
+  "name": "Dutch",
+  "by": "Sofian S. Siregar",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "en",
+  "name": "English",
+  "by": "Saheeh International (Umm Muhammad)",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "fil",
+  "name": "Filipino",
+  "by": "IslamHouse",
+  "url": "https://quranenc.com/en/browse/tagalog_rwwad"
+ },
+ {
+  "code": "fr",
+  "name": "French",
+  "by": "Muhammad Hamidullah",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "ff",
+  "name": "Fulah",
+  "by": "Rowad Translation Center And Islamhouse",
+  "url": "https://quranenc.com/en/browse/fulani_rwwad"
+ },
+ {
+  "code": "de",
+  "name": "German",
+  "by": "Frank Bubenheim And Nadeem Elyas",
+  "url": "https://quranenc.com/en/browse/german_bubenheim"
+ },
+ {
+  "code": "gu",
+  "name": "Gujarati",
+  "by": "Rabila Al Omari",
+  "url": "https://albirr.in/quran-pdf"
+ },
+ {
+  "code": "ha",
+  "name": "Hausa",
+  "by": "Abubakar Mahmoud Gumi",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "he",
+  "name": "Hebrew",
+  "by": "Darusalam House In Jerusalem",
+  "url": "https://quranenc.com/en/browse/hebrew_darussalam"
+ },
+ {
+  "code": "hi",
+  "name": "Hindi",
+  "by": "Maulana Azizul Haque Al Umari",
+  "url": "https://quranenc.com/en/browse/hindi_omari"
+ },
+ {
+  "code": "id",
+  "name": "Indonesian",
+  "by": "Indonesian Islamic Affairs Ministry",
+  "url": "https://quranenc.com/en/browse/indonesian_affairs"
+ },
+ {
+  "code": "it",
+  "name": "Italian",
+  "by": "Hamza Roberto Piccardo",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "ja",
+  "name": "Japanese",
+  "by": "Ryoichi Mita",
+  "url": "https://quranenc.com/en/browse/japanese_meta"
+ },
+ {
+  "code": "kn",
+  "name": "Kannada",
+  "by": "Abdussalam Puthige",
+  "url": "https://quraninkannada.com"
+ },
+ {
+  "code": "kk",
+  "name": "Kazakh",
+  "by": "Khalifah Altai",
+  "url": ""
+ },
+ {
+  "code": "km",
+  "name": "Khmer",
+  "by": "Cambodian Muslim Community Development",
+  "url": "https://quranenc.com/en/browse/khmer_cambodia"
+ },
+ {
+  "code": "rw",
+  "name": "Kinyarwanda",
+  "by": "Rwanda Muslims Association Team",
+  "url": "https://quranenc.com/en/browse/kinyarwanda_assoc"
+ },
+ {
+  "code": "ko",
+  "name": "Korean",
+  "by": "Unknown",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "ckb",
+  "name": "Kurdish",
+  "by": "Muhammad Saleh Bamoki",
+  "url": "https://quranenc.com/en/browse/kurdish_bamoki"
+ },
+ {
+  "code": "ln",
+  "name": "Lingala",
+  "by": "Zakariya Muhammed Balingongo",
+  "url": "https://quranenc.com/en/browse/lingala_zakaria"
+ },
+ {
+  "code": "mk",
+  "name": "Macedonian",
+  "by": "Macedonian Scholars",
+  "url": "https://quranenc.com/en/browse/macedonian_group"
+ },
+ {
+  "code": "ms",
+  "name": "Malay",
+  "by": "Abdullah Muhammad Basmeih",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "ml",
+  "name": "Malayalam",
+  "by": "Cheriyamundam Abdul Hameed And Kunhi Mohammed Parappoor",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "mr",
+  "name": "Marathi",
+  "by": "Muhammad Shafi I Ansari",
+  "url": "https://albirr.in/quran-pdf"
+ },
+ {
+  "code": "ne",
+  "name": "Nepali",
+  "by": "Ahl Al Hadith Central Society Of Nepal",
+  "url": ""
+ },
+ {
+  "code": "no",
+  "name": "Norwegian",
+  "by": "Einar Berg",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "om",
+  "name": "Oromo",
+  "by": "Ghali Apapur Apaghuna",
+  "url": "https://quranenc.com/en/browse/oromo_ababor"
+ },
+ {
+  "code": "ps",
+  "name": "Pashto",
+  "by": "Abdulwali Khan",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "fa",
+  "name": "Persian",
+  "by": "Dr. Hussien Tagi",
+  "url": "https://quranenc.com/en/browse/persian_tagi"
+ },
+ {
+  "code": "pl",
+  "name": "Polish",
+  "by": "Jozefa Bielawskiego",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "pt",
+  "name": "Portuguese",
+  "by": "Helmi Nasr",
+  "url": "https://quranenc.com/en/browse/portuguese_nasr"
+ },
+ {
+  "code": "ro",
+  "name": "Romanian",
+  "by": "George Grigore",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "ru",
+  "name": "Russian",
+  "by": "Elmir Kuliev",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "sr",
+  "name": "Serbian",
+  "by": "Rowwad Translation Center Islamhouse",
+  "url": "https://quranenc.com/en/browse/serbian_rwwad"
+ },
+ {
+  "code": "sd",
+  "name": "Sindhi",
+  "by": "Taj Mehmood Amroti",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "si",
+  "name": "Sinhala",
+  "by": "IslamHouse",
+  "url": "https://www.islamhouse.com"
+ },
+ {
+  "code": "so",
+  "name": "Somali",
+  "by": "Abdullah Hasan Jacob",
+  "url": "https://quranenc.com/en/browse/somali_yacob"
+ },
+ {
+  "code": "st",
+  "name": "Sotho",
+  "by": "Sheikh Elias Keketso Lelia",
+  "url": ""
+ },
+ {
+  "code": "es",
+  "name": "Spanish",
+  "by": "Muhammad Isa Garcia",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "sw",
+  "name": "Swahili",
+  "by": "Ali Muhsin Al Barwani",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "sv",
+  "name": "Swedish",
+  "by": "Knut Bernstrom",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "tg",
+  "name": "Tajik",
+  "by": "IslamHouse",
+  "url": "https://quranenc.com/en/browse/tajik_arifi"
+ },
+ {
+  "code": "ta",
+  "name": "Tamil",
+  "by": "Abdulhameed Baqavi",
+  "url": "https://quranenc.com/en/browse/tamil_baqavi"
+ },
+ {
+  "code": "tt",
+  "name": "Tatar",
+  "by": "Yakub Ibn Nugman",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "te",
+  "name": "Telugu",
+  "by": "Abdul Raheem Mohammad Moulana",
+  "url": "https://qurancomplex.gov.sa"
+ },
+ {
+  "code": "th",
+  "name": "Thai",
+  "by": "King Fahad Quran Complex",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "tr",
+  "name": "Turkish",
+  "by": "Diyanet Vakfi",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "tw",
+  "name": "Twi",
+  "by": "Sheikh Haroun Ismaeel",
+  "url": "https://quranenc.com/en/browse/asante_harun"
+ },
+ {
+  "code": "ug",
+  "name": "Uighur",
+  "by": "Muhammad Saleh",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "uk",
+  "name": "Ukrainian",
+  "by": "Dr. Mikhailo Yaqubovic",
+  "url": "https://quranenc.com/en/browse/ukrainian_yakubovych"
+ },
+ {
+  "code": "ur",
+  "name": "Urdu",
+  "by": "Muhammad Junagarhi",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "uz",
+  "name": "Uzbek",
+  "by": "Muhammad Sodik Muhammad Yusuf",
+  "url": "https://tanzil.net"
+ },
+ {
+  "code": "vi",
+  "name": "Vietnamese",
+  "by": "Rowwad Translation Center",
+  "url": "https://quranenc.com/en/browse/vietnamese_rwwad"
+ },
+ {
+  "code": "xh",
+  "name": "Xhosa",
+  "by": "Imaam Ismaaeel Ngqoyiyana",
+  "url": "https://www.alqurantranslation.com"
+ },
+ {
+  "code": "yao",
+  "name": "Yao",
+  "by": "Muhammad Bin Abdul Hamid Silika",
+  "url": "https://quranenc.com/en/browse/yaw_silika"
+ },
+ {
+  "code": "yo",
+  "name": "Yoruba",
+  "by": "Shaykh Abu Rahimah Mikael Aykyuni",
+  "url": "https://quranenc.com/en/browse/yoruba_mikail"
+ },
+ {
+  "code": "zu",
+  "name": "Zulu",
+  "by": "Iqembu Lezifundiswa, Mussa Muhammad Telela , Uthman Mfanafuthi Msomi, Moulana Abdur Rahman Chilipa, Haji Ibrahim Mondli Japhet Mthembu, Moulana Imran Ngcobo, Moulana Eshaaq Osman",
+  "url": "https://www.alqurantranslation.com"
+ }
+]

@@ -1,0 +1,6 @@
+node_modules
+dist
+public/t
+public/mp
+__pycache__
+.env*

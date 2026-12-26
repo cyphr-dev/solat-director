@@ -1,0 +1,787 @@
+{
+ "takbir": {
+  "ar": [
+   "اللَّهُ أَكْبَرُ"
+  ],
+  "tr": [
+   "Allāhu akbar"
+  ],
+  "mean": {
+   "en": [
+    "Allah is the Greatest."
+   ],
+   "ms": [
+    "Allah Maha Besar."
+   ],
+   "id": [
+    "Allah Mahabesar."
+   ],
+   "fr": [
+    "Allah est le Plus Grand."
+   ],
+   "es": [
+    "Alá es el Más Grande."
+   ],
+   "de": [
+    "Allah ist der Größte."
+   ],
+   "tr": [
+    "Allah en büyüktür."
+   ],
+   "ru": [
+    "Аллах велик."
+   ],
+   "zh": [
+    "真主至大。"
+   ],
+   "ur": [
+    "اللہ سب سے بڑا ہے۔"
+   ],
+   "bn": [
+    "আল্লাহ সবচেয়ে মহান।"
+   ]
+  },
+  "src": "Sahih Muslim 601"
+ },
+ "iftitah": {
+  "ar": [
+   "اللَّهُ أَكْبَرُ كَبِيرًا وَالْحَمْدُ لِلَّهِ كَثِيرًا وَسُبْحَانَ اللَّهِ بُكْرَةً وَأَصِيلاً",
+   "وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمَوَاتِ وَالأَرْضَ حَنِيفًا وَمَا أَنَا مِنَ الْمُشْرِكِينَ",
+   "إِنَّ صَلاَتِي وَنُسُكِي وَمَحْيَاىَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ لاَ شَرِيكَ لَهُ وَبِذَلِكَ أُمِرْتُ وَأَنَا مِنَ الْمُسْلِمِينَ"
+  ],
+  "tr": [
+   "Allāhu akbaru kabīrā, wal-ḥamdu lillāhi kathīrā, wa subḥānallāhi bukratan wa aṣīlā.",
+   "Wajjahtu wajhiya lilladhī faṭaras-samāwāti wal-arḍa ḥanīfan wa mā ana minal-mushrikīn.",
+   "Inna ṣalātī wa nusukī wa maḥyāya wa mamātī lillāhi rabbil-‘ālamīn, lā sharīka lahū wa bidhālika umirtu wa ana minal-muslimīn."
+  ],
+  "mean": {
+   "en": [
+    "Allah is the Greatest, truly great; praise be to Allah in abundance; glory be to Allah morning and evening.",
+    "I turn my face to the One who created the heavens and the earth, in pure faith, and I am not of those who associate partners with Him.",
+    "My prayer, my worship, my life and my death are for Allah, Lord of the worlds. He has no partner. So I am commanded, and I am of the Muslims."
+   ],
+   "ms": [
+    "Allah Maha Besar sebesar-besarnya, segala puji bagi Allah sebanyak-banyaknya, Maha Suci Allah pagi dan petang.",
+    "Aku hadapkan wajahku kepada Tuhan yang menciptakan langit dan bumi, dengan lurus, dan aku bukan daripada golongan musyrik.",
+    "Sesungguhnya solatku, ibadahku, hidupku dan matiku adalah untuk Allah, Tuhan sekalian alam. Tiada sekutu bagi-Nya. Demikianlah aku diperintahkan, dan aku daripada golongan Muslim."
+   ],
+   "id": [
+    "Allah Mahabesar dengan sebesar-besarnya, segala puji bagi Allah sebanyak-banyaknya, Mahasuci Allah pada waktu pagi dan petang.",
+    "Aku hadapkan wajahku kepada Zat yang menciptakan langit dan bumi dengan lurus, dan aku bukan termasuk orang-orang musyrik.",
+    "Sesungguhnya salatku, ibadahku, hidupku dan matiku hanya untuk Allah, Tuhan seluruh alam. Tidak ada sekutu bagi-Nya. Demikianlah aku diperintahkan, dan aku termasuk orang-orang Muslim."
+   ],
+   "fr": [
+    "Allah est le Plus Grand, infiniment grand ; louange à Allah en abondance ; gloire à Allah matin et soir.",
+    "Je tourne mon visage vers Celui qui a créé les cieux et la terre, en pur monothéiste, et je ne suis pas de ceux qui Lui donnent des associés.",
+    "Ma prière, mes actes de dévotion, ma vie et ma mort appartiennent à Allah, Seigneur des mondes. Il n’a pas d’associé. C’est ce qui m’a été ordonné, et je suis du nombre des musulmans."
+   ],
+   "es": [
+    "Alá es el Más Grande, inmensamente grande; abundantes alabanzas a Alá; gloria a Alá por la mañana y por la tarde.",
+    "Dirijo mi rostro a Quien creó los cielos y la tierra, con fe pura, y no soy de los que Le asocian copartícipes.",
+    "Mi oración, mi adoración, mi vida y mi muerte pertenecen a Alá, Señor de los mundos. No tiene copartícipe. Así se me ha ordenado, y soy de los musulmanes."
+   ],
+   "de": [
+    "Allah ist der Allergrößte, alles Lob gebührt Allah in Fülle, und gepriesen sei Allah am Morgen und am Abend.",
+    "Ich wende mein Gesicht Dem zu, Der die Himmel und die Erde erschaffen hat, als reiner Monotheist, und ich gehöre nicht zu denen, die Ihm Partner beigesellen.",
+    "Mein Gebet, mein Gottesdienst, mein Leben und mein Sterben gehören Allah, dem Herrn der Welten. Er hat keinen Partner. So ist es mir befohlen, und ich gehöre zu den Muslimen."
+   ],
+   "tr": [
+    "Allah büyüktür, en büyüktür; Allah’a çokça hamdolsun; sabah akşam Allah’ı tenzih ederim.",
+    "Hanif olarak yüzümü gökleri ve yeri yaratana çevirdim ve ben müşriklerden değilim.",
+    "Şüphesiz namazım, ibadetim, hayatım ve ölümüm âlemlerin Rabbi Allah içindir. O’nun ortağı yoktur. Bana böyle emredildi ve ben Müslümanlardanım."
+   ],
+   "ru": [
+    "Аллах превыше всего велик, обильная хвала Аллаху, пречист Аллах утром и вечером.",
+    "Я обратил своё лицо к Тому, Кто сотворил небеса и землю, будучи единобожником, и я не из числа многобожников.",
+    "Воистину, мой намаз, моё поклонение, моя жизнь и моя смерть принадлежат Аллаху, Господу миров. Нет у Него сотоварища. Это мне велено, и я из числа мусульман."
+   ],
+   "zh": [
+    "真主至大，無比偉大；一切讚頌全歸真主；朝夕讚真主清淨。",
+    "我誠心誠意地將我的臉轉向創造天地的主，我不是以物配主的人。",
+    "我的禮拜、我的功修、我的生與死，全歸真主，眾世界的主。他沒有夥伴。我奉命如此，我是穆斯林中的一員。"
+   ],
+   "ur": [
+    "اللہ سب سے بڑا ہے، بہت بڑا؛ اللہ کے لیے بے شمار تعریف ہے؛ صبح و شام اللہ کی پاکی ہے۔",
+    "میں نے یکسو ہو کر اپنا رخ اس کی طرف کیا جس نے آسمانوں اور زمین کو پیدا کیا، اور میں مشرکوں میں سے نہیں ہوں۔",
+    "بے شک میری نماز، میری عبادت، میرا جینا اور میرا مرنا اللہ کے لیے ہے جو تمام جہانوں کا رب ہے۔ اس کا کوئی شریک نہیں۔ مجھے اسی کا حکم دیا گیا ہے اور میں مسلمانوں میں سے ہوں۔"
+   ],
+   "bn": [
+    "আল্লাহ অতি মহান, আল্লাহর জন্য অগণিত প্রশংসা, সকাল ও সন্ধ্যায় আল্লাহর পবিত্রতা ঘোষণা করি।",
+    "আমি একনিষ্ঠভাবে আমার মুখ তাঁর দিকে ফিরালাম যিনি আসমানসমূহ ও জমিন সৃষ্টি করেছেন, এবং আমি মুশরিকদের অন্তর্ভুক্ত নই।",
+    "নিশ্চয় আমার সালাত, আমার ইবাদত, আমার জীবন ও আমার মরণ সকল জগতের রব আল্লাহর জন্য। তাঁর কোনো শরিক নেই। আমাকে এরই আদেশ দেওয়া হয়েছে এবং আমি মুসলিমদের অন্তর্ভুক্ত।"
+   ]
+  },
+  "src": "Sahih Muslim 601 and 771"
+ },
+ "ruku": {
+  "ar": [
+   "سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهِ"
+  ],
+  "tr": [
+   "Subḥāna rabbiyal-‘aẓīmi wa biḥamdih"
+  ],
+  "mean": {
+   "en": [
+    "Glory be to my Lord, the Magnificent, and praise be to Him."
+   ],
+   "ms": [
+    "Maha Suci Tuhanku Yang Maha Agung, dan dengan memuji-Nya."
+   ],
+   "id": [
+    "Mahasuci Tuhanku Yang Mahaagung, dan dengan memuji-Nya."
+   ],
+   "fr": [
+    "Gloire et louange à mon Seigneur, le Très Grand."
+   ],
+   "es": [
+    "Gloria y alabanza a mi Señor, el Inmenso."
+   ],
+   "de": [
+    "Preis und Lob sei meinem gewaltigen Herrn."
+   ],
+   "tr": [
+    "Yüce Rabbimi hamd ile tenzih ederim."
+   ],
+   "ru": [
+    "Пречист мой Великий Господь, и хвала Ему."
+   ],
+   "zh": [
+    "讚我偉大的主清淨，並讚頌他。"
+   ],
+   "ur": [
+    "میرا عظمت والا رب پاک ہے اور اسی کی تعریف ہے۔"
+   ],
+   "bn": [
+    "আমার মহান রবের পবিত্রতা ও প্রশংসা ঘোষণা করি।"
+   ]
+  },
+  "src": "Sunan Abi Dawud 870"
+ },
+ "itidal": {
+  "ar": [
+   "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ",
+   "رَبَّنَا لَكَ الْحَمْدُ مِلْءَ السَّمَوَاتِ وَمِلْءَ الأَرْضِ وَمِلْءَ مَا شِئْتَ مِنْ شَىْءٍ بَعْدُ"
+  ],
+  "tr": [
+   "Sami‘allāhu liman ḥamidah",
+   "Rabbanā lakal-ḥamdu mil’as-samāwāti wa mil’al-arḍi wa mil’a mā shi’ta min shay’in ba‘d"
+  ],
+  "mean": {
+   "en": [
+    "Allah hears the one who praises Him.",
+    "Our Lord, all praise is Yours, filling the heavens, filling the earth, and filling whatever You will beyond them."
+   ],
+   "ms": [
+    "Allah mendengar orang yang memuji-Nya.",
+    "Wahai Tuhan kami, bagi-Mu segala puji, sepenuh langit, sepenuh bumi, dan sepenuh apa yang Engkau kehendaki selepas itu."
+   ],
+   "id": [
+    "Allah mendengar orang yang memuji-Nya.",
+    "Ya Tuhan kami, bagi-Mu segala puji, sepenuh langit, sepenuh bumi, dan sepenuh apa pun yang Engkau kehendaki setelah itu."
+   ],
+   "fr": [
+    "Allah entend celui qui Le loue.",
+    "Notre Seigneur, à Toi la louange, qui emplit les cieux, emplit la terre et emplit tout ce que Tu veux au-delà."
+   ],
+   "es": [
+    "Alá escucha a quien Lo alaba.",
+    "Señor nuestro, Tuya es la alabanza que llena los cielos, llena la tierra y llena todo lo que Tú quieras más allá."
+   ],
+   "de": [
+    "Allah erhört den, der Ihn lobt.",
+    "Unser Herr, Dir gebührt das Lob, das die Himmel füllt, die Erde füllt und alles füllt, was Du darüber hinaus willst."
+   ],
+   "tr": [
+    "Allah kendisine hamd edeni işitir.",
+    "Rabbimiz, gökler dolusu, yer dolusu ve bunlardan başka dilediğin her şey dolusu hamd Sanadır."
+   ],
+   "ru": [
+    "Аллах слышит того, кто восхваляет Его.",
+    "Господь наш, Тебе хвала, наполняющая небеса, наполняющая землю и наполняющая всё, что Ты пожелаешь сверх этого."
+   ],
+   "zh": [
+    "真主聽見讚頌他的人。",
+    "我們的主啊，一切讚頌都歸於你，充滿諸天，充滿大地，並充滿此後你所意欲的一切。"
+   ],
+   "ur": [
+    "اللہ نے اس کی سن لی جس نے اس کی تعریف کی۔",
+    "اے ہمارے رب، تیرے ہی لیے تعریف ہے، آسمانوں بھر، زمین بھر، اور اس کے بعد ہر اس چیز بھر جو تو چاہے۔"
+   ],
+   "bn": [
+    "আল্লাহ তার কথা শোনেন যে তাঁর প্রশংসা করে।",
+    "হে আমাদের রব, সকল প্রশংসা আপনারই, আসমানসমূহ পূর্ণ করে, জমিন পূর্ণ করে এবং এর পর আপনি যা চান তা পূর্ণ করে।"
+   ]
+  },
+  "src": "Sunan Abi Dawud 846"
+ },
+ "sujud": {
+  "ar": [
+   "سُبْحَانَ رَبِّيَ الأَعْلَى وَبِحَمْدِهِ"
+  ],
+  "tr": [
+   "Subḥāna rabbiyal-a‘lā wa biḥamdih"
+  ],
+  "mean": {
+   "en": [
+    "Glory be to my Lord, the Most High, and praise be to Him."
+   ],
+   "ms": [
+    "Maha Suci Tuhanku Yang Maha Tinggi, dan dengan memuji-Nya."
+   ],
+   "id": [
+    "Mahasuci Tuhanku Yang Mahatinggi, dan dengan memuji-Nya."
+   ],
+   "fr": [
+    "Gloire et louange à mon Seigneur, le Très Haut."
+   ],
+   "es": [
+    "Gloria y alabanza a mi Señor, el Altísimo."
+   ],
+   "de": [
+    "Preis und Lob sei meinem höchsten Herrn."
+   ],
+   "tr": [
+    "En yüce Rabbimi hamd ile tenzih ederim."
+   ],
+   "ru": [
+    "Пречист мой Всевышний Господь, и хвала Ему."
+   ],
+   "zh": [
+    "讚我至高的主清淨，並讚頌他。"
+   ],
+   "ur": [
+    "میرا بلند و برتر رب پاک ہے اور اسی کی تعریف ہے۔"
+   ],
+   "bn": [
+    "আমার সুউচ্চ রবের পবিত্রতা ও প্রশংসা ঘোষণা করি।"
+   ]
+  },
+  "src": "Sunan Abi Dawud 870"
+ },
+ "duduk": {
+  "ar": [
+   "رَبِّ اغْفِرْ لِي وَارْحَمْنِي وَاجْبُرْنِي وَارْزُقْنِي وَارْفَعْنِي",
+   "وَاهْدِنِي",
+   "وَعَافِنِي"
+  ],
+  "tr": [
+   "Rabbighfir lī, warḥamnī, wajburnī, warzuqnī, warfa‘nī,",
+   "wahdinī,",
+   "wa ‘āfinī"
+  ],
+  "mean": {
+   "en": [
+    "My Lord, forgive me, have mercy on me, mend me, provide for me, raise me,",
+    "guide me,",
+    "and grant me well-being."
+   ],
+   "ms": [
+    "Wahai Tuhanku, ampunilah aku, rahmatilah aku, cukupkanlah kekuranganku, berilah aku rezeki, angkatlah darjatku,",
+    "berilah aku petunjuk,",
+    "dan sihatkanlah aku."
+   ],
+   "id": [
+    "Ya Tuhanku, ampunilah aku, rahmatilah aku, cukupkanlah kekuranganku, berilah aku rezeki, angkatlah derajatku,",
+    "berilah aku petunjuk,",
+    "dan berilah aku kesehatan."
+   ],
+   "fr": [
+    "Mon Seigneur, pardonne-moi, fais-moi miséricorde, répare mes manques, accorde-moi ma subsistance, élève-moi,",
+    "guide-moi",
+    "et accorde-moi le bien-être."
+   ],
+   "es": [
+    "Señor mío, perdóname, ten misericordia de mí, repara mis faltas, dame sustento, elévame,",
+    "guíame",
+    "y concédeme bienestar."
+   ],
+   "de": [
+    "Mein Herr, vergib mir, erbarme Dich meiner, richte mich auf, versorge mich, erhöhe mich,",
+    "leite mich",
+    "und gib mir Wohlergehen."
+   ],
+   "tr": [
+    "Rabbim, beni bağışla, bana merhamet et, eksiklerimi gider, bana rızık ver, beni yücelt,",
+    "bana hidayet ver",
+    "ve bana afiyet ver."
+   ],
+   "ru": [
+    "Господь мой, прости меня, помилуй меня, восполни мои недостатки, даруй мне удел, возвысь меня,",
+    "веди меня прямым путём",
+    "и даруй мне благополучие."
+   ],
+   "zh": [
+    "我的主啊，求你饒恕我，憐憫我，補足我，供給我，提升我，",
+    "引導我，",
+    "並賜我安康。"
+   ],
+   "ur": [
+    "اے میرے رب، مجھے بخش دے، مجھ پر رحم فرما، میری کمی پوری کر دے، مجھے رزق دے، مجھے بلندی دے،",
+    "مجھے ہدایت دے",
+    "اور مجھے عافیت دے۔"
+   ],
+   "bn": [
+    "হে আমার রব, আমাকে ক্ষমা করুন, আমার প্রতি দয়া করুন, আমার ঘাটতি পূরণ করুন, আমাকে রিজিক দিন, আমাকে উন্নীত করুন,",
+    "আমাকে পথ দেখান",
+    "এবং আমাকে সুস্থতা দিন।"
+   ]
+  },
+  "src": "Ibn Majah 898, Tirmidhi 284, Abi Dawud 850"
+ },
+ "tahiyat": {
+  "ar": [
+   "التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلَّهِ",
+   "السَّلاَمُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ",
+   "السَّلاَمُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ",
+   "أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ"
+  ],
+  "tr": [
+   "At-taḥiyyātul-mubārakātuṣ-ṣalawātuṭ-ṭayyibātu lillāh.",
+   "As-salāmu ‘alayka ayyuhan-nabiyyu wa raḥmatullāhi wa barakātuh.",
+   "As-salāmu ‘alaynā wa ‘alā ‘ibādillāhiṣ-ṣāliḥīn.",
+   "Ash-hadu an lā ilāha illallāh, wa ash-hadu anna Muḥammadar-rasūlullāh."
+  ],
+  "mean": {
+   "en": [
+    "All blessed greetings, prayers and good things are for Allah.",
+    "Peace be upon you, O Prophet, and the mercy of Allah and His blessings.",
+    "Peace be upon us and upon the righteous servants of Allah.",
+    "I bear witness that there is no god but Allah, and I bear witness that Muhammad is the Messenger of Allah."
+   ],
+   "ms": [
+    "Segala penghormatan yang berkat, segala selawat dan segala yang baik adalah bagi Allah.",
+    "Salam sejahtera ke atasmu wahai Nabi, serta rahmat Allah dan keberkatan-Nya.",
+    "Salam sejahtera ke atas kami dan ke atas hamba-hamba Allah yang soleh.",
+    "Aku bersaksi bahawa tiada Tuhan melainkan Allah, dan aku bersaksi bahawa Muhammad itu pesuruh Allah."
+   ],
+   "id": [
+    "Segala penghormatan yang penuh berkah, segala selawat dan kebaikan adalah milik Allah.",
+    "Semoga keselamatan tercurah kepadamu, wahai Nabi, beserta rahmat Allah dan berkah-Nya.",
+    "Semoga keselamatan tercurah kepada kami dan kepada hamba-hamba Allah yang saleh.",
+    "Aku bersaksi bahwa tidak ada tuhan selain Allah, dan aku bersaksi bahwa Muhammad adalah utusan Allah."
+   ],
+   "fr": [
+    "Les salutations bénies, les prières et les bonnes choses sont pour Allah.",
+    "Que la paix soit sur toi, ô Prophète, ainsi que la miséricorde d’Allah et Ses bénédictions.",
+    "Que la paix soit sur nous et sur les serviteurs vertueux d’Allah.",
+    "J’atteste qu’il n’y a de divinité qu’Allah, et j’atteste que Muhammad est le Messager d’Allah."
+   ],
+   "es": [
+    "Los saludos benditos, las oraciones y las cosas buenas son para Alá.",
+    "La paz sea contigo, oh Profeta, y la misericordia de Alá y Sus bendiciones.",
+    "La paz sea con nosotros y con los siervos rectos de Alá.",
+    "Atestiguo que no hay más divinidad que Alá, y atestiguo que Muhammad es el Mensajero de Alá."
+   ],
+   "de": [
+    "Alle gesegneten Grüße, Gebete und guten Dinge gebühren Allah.",
+    "Friede sei auf dir, o Prophet, und die Barmherzigkeit Allahs und Seine Segnungen.",
+    "Friede sei auf uns und auf den rechtschaffenen Dienern Allahs.",
+    "Ich bezeuge, dass es keinen Gott gibt außer Allah, und ich bezeuge, dass Muhammad der Gesandte Allahs ist."
+   ],
+   "tr": [
+    "Bütün mübarek selamlar, dualar ve güzel şeyler Allah içindir.",
+    "Ey Peygamber, selam, Allah’ın rahmeti ve bereketi senin üzerine olsun.",
+    "Selam bizim üzerimize ve Allah’ın salih kullarının üzerine olsun.",
+    "Şahitlik ederim ki Allah’tan başka ilah yoktur ve şahitlik ederim ki Muhammed Allah’ın elçisidir."
+   ],
+   "ru": [
+    "Благословенные приветствия, молитвы и всё благое — Аллаху.",
+    "Мир тебе, о Пророк, милость Аллаха и Его благословения.",
+    "Мир нам и праведным рабам Аллаха.",
+    "Свидетельствую, что нет божества, кроме Аллаха, и свидетельствую, что Мухаммад — Посланник Аллаха."
+   ],
+   "zh": [
+    "一切吉慶的祝賀、禮拜和美好的事物都歸於真主。",
+    "先知啊，願平安、真主的慈憫與吉慶降於你。",
+    "願平安降於我們，並降於真主的善良僕人。",
+    "我作證：除真主外，絕無應受崇拜的；我作證：穆罕默德是真主的使者。"
+   ],
+   "ur": [
+    "تمام بابرکت سلام، دعائیں اور پاکیزہ چیزیں اللہ کے لیے ہیں۔",
+    "اے نبی، آپ پر سلام ہو اور اللہ کی رحمت اور اس کی برکتیں ہوں۔",
+    "سلام ہو ہم پر اور اللہ کے نیک بندوں پر۔",
+    "میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی معبود نہیں، اور میں گواہی دیتا ہوں کہ محمد اللہ کے رسول ہیں۔"
+   ],
+   "bn": [
+    "সকল বরকতময় অভিবাদন, সালাত ও উত্তম বিষয় আল্লাহর জন্য।",
+    "হে নবী, আপনার প্রতি শান্তি, আল্লাহর রহমত ও তাঁর বরকত বর্ষিত হোক।",
+    "শান্তি বর্ষিত হোক আমাদের উপর এবং আল্লাহর নেক বান্দাদের উপর।",
+    "আমি সাক্ষ্য দিচ্ছি যে আল্লাহ ছাড়া কোনো ইলাহ নেই এবং আমি সাক্ষ্য দিচ্ছি যে মুহাম্মাদ আল্লাহর রাসূল।"
+   ]
+  },
+  "src": "Sahih Muslim 403"
+ },
+ "selawatAwal": {
+  "ar": [
+   "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ"
+  ],
+  "tr": [
+   "Allāhumma ṣalli ‘alā Muḥammad"
+  ],
+  "mean": {
+   "en": [
+    "O Allah, send blessings upon Muhammad."
+   ],
+   "ms": [
+    "Ya Allah, limpahkanlah selawat ke atas Muhammad."
+   ],
+   "id": [
+    "Ya Allah, limpahkanlah selawat kepada Muhammad."
+   ],
+   "fr": [
+    "Ô Allah, prie sur Muhammad."
+   ],
+   "es": [
+    "Oh Alá, bendice a Muhammad."
+   ],
+   "de": [
+    "O Allah, segne Muhammad."
+   ],
+   "tr": [
+    "Allah’ım, Muhammed’e salat eyle."
+   ],
+   "ru": [
+    "О Аллах, благослови Мухаммада."
+   ],
+   "zh": [
+    "真主啊，求你賜福穆罕默德。"
+   ],
+   "ur": [
+    "اے اللہ، محمد پر رحمت نازل فرما۔"
+   ],
+   "bn": [
+    "হে আল্লাহ, মুহাম্মাদের উপর রহমত বর্ষণ করুন।"
+   ]
+  },
+  "src": "Sahih al-Bukhari 3370"
+ },
+ "selawat": {
+  "ar": [
+   "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
+   "اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ"
+  ],
+  "tr": [
+   "Allāhumma ṣalli ‘alā Muḥammad, wa ‘alā āli Muḥammad, kamā ṣallayta ‘alā Ibrāhīm, wa ‘alā āli Ibrāhīm, innaka ḥamīdum majīd.",
+   "Allāhumma bārik ‘alā Muḥammad, wa ‘alā āli Muḥammad, kamā bārakta ‘alā Ibrāhīm, wa ‘alā āli Ibrāhīm, innaka ḥamīdum majīd."
+  ],
+  "mean": {
+   "en": [
+    "O Allah, send blessings upon Muhammad and the family of Muhammad, as You sent blessings upon Ibrahim and the family of Ibrahim. You are Praiseworthy, Glorious.",
+    "O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim. You are Praiseworthy, Glorious."
+   ],
+   "ms": [
+    "Ya Allah, limpahkanlah selawat ke atas Muhammad dan keluarga Muhammad, sebagaimana Engkau limpahkan selawat ke atas Ibrahim dan keluarga Ibrahim. Sesungguhnya Engkau Maha Terpuji lagi Maha Mulia.",
+    "Ya Allah, berkatilah Muhammad dan keluarga Muhammad, sebagaimana Engkau berkati Ibrahim dan keluarga Ibrahim. Sesungguhnya Engkau Maha Terpuji lagi Maha Mulia."
+   ],
+   "id": [
+    "Ya Allah, limpahkanlah selawat kepada Muhammad dan keluarga Muhammad, sebagaimana Engkau melimpahkan selawat kepada Ibrahim dan keluarga Ibrahim. Sesungguhnya Engkau Maha Terpuji lagi Mahamulia.",
+    "Ya Allah, berkahilah Muhammad dan keluarga Muhammad, sebagaimana Engkau memberkahi Ibrahim dan keluarga Ibrahim. Sesungguhnya Engkau Maha Terpuji lagi Mahamulia."
+   ],
+   "fr": [
+    "Ô Allah, prie sur Muhammad et sur la famille de Muhammad, comme Tu as prié sur Ibrahim et sur la famille d’Ibrahim. Tu es Digne de louange et de gloire.",
+    "Ô Allah, bénis Muhammad et la famille de Muhammad, comme Tu as béni Ibrahim et la famille d’Ibrahim. Tu es Digne de louange et de gloire."
+   ],
+   "es": [
+    "Oh Alá, exalta a Muhammad y a la familia de Muhammad, como exaltaste a Ibrahim y a la familia de Ibrahim. Tú eres Digno de alabanza, Glorioso.",
+    "Oh Alá, bendice a Muhammad y a la familia de Muhammad, como bendijiste a Ibrahim y a la familia de Ibrahim. Tú eres Digno de alabanza, Glorioso."
+   ],
+   "de": [
+    "O Allah, segne Muhammad und die Familie Muhammads, wie Du Ibrahim und die Familie Ibrahims gesegnet hast. Du bist der Lobenswürdige, der Ruhmreiche.",
+    "O Allah, schenke Muhammad und der Familie Muhammads Segen, wie Du Ibrahim und der Familie Ibrahims Segen geschenkt hast. Du bist der Lobenswürdige, der Ruhmreiche."
+   ],
+   "tr": [
+    "Allah’ım, İbrahim’e ve İbrahim’in ailesine salat eylediğin gibi Muhammed’e ve Muhammed’in ailesine de salat eyle. Şüphesiz Sen övülmeye layıksın, şanı yücesin.",
+    "Allah’ım, İbrahim’i ve İbrahim’in ailesini mübarek kıldığın gibi Muhammed’i ve Muhammed’in ailesini de mübarek kıl. Şüphesiz Sen övülmeye layıksın, şanı yücesin."
+   ],
+   "ru": [
+    "О Аллах, благослови Мухаммада и семейство Мухаммада, как Ты благословил Ибрахима и семейство Ибрахима. Воистину, Ты Достохвальный, Славный.",
+    "О Аллах, ниспошли благодать Мухаммаду и семейству Мухаммада, как Ты ниспослал её Ибрахиму и семейству Ибрахима. Воистину, Ты Достохвальный, Славный."
+   ],
+   "zh": [
+    "真主啊，求你賜福穆罕默德和穆罕默德的家屬，如同你賜福易卜拉欣和易卜拉欣的家屬。你確是可讚的，光榮的。",
+    "真主啊，求你降吉慶於穆罕默德和穆罕默德的家屬，如同你降吉慶於易卜拉欣和易卜拉欣的家屬。你確是可讚的，光榮的。"
+   ],
+   "ur": [
+    "اے اللہ، محمد اور آلِ محمد پر رحمت نازل فرما جس طرح تو نے ابراہیم اور آلِ ابراہیم پر رحمت نازل فرمائی۔ بے شک تو تعریف والا، بزرگی والا ہے۔",
+    "اے اللہ، محمد اور آلِ محمد پر برکت نازل فرما جس طرح تو نے ابراہیم اور آلِ ابراہیم پر برکت نازل فرمائی۔ بے شک تو تعریف والا، بزرگی والا ہے۔"
+   ],
+   "bn": [
+    "হে আল্লাহ, মুহাম্মাদ ও মুহাম্মাদের পরিবারের উপর রহমত বর্ষণ করুন, যেমন আপনি ইবরাহীম ও ইবরাহীমের পরিবারের উপর রহমত বর্ষণ করেছেন। নিশ্চয় আপনি প্রশংসিত, মহিমান্বিত।",
+    "হে আল্লাহ, মুহাম্মাদ ও মুহাম্মাদের পরিবারের উপর বরকত নাযিল করুন, যেমন আপনি ইবরাহীম ও ইবরাহীমের পরিবারের উপর বরকত নাযিল করেছেন। নিশ্চয় আপনি প্রশংসিত, মহিমান্বিত।"
+   ]
+  },
+  "src": "Sahih al-Bukhari 3370"
+ },
+ "doa": {
+  "ar": [
+   "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ جَهَنَّمَ وَمِنْ عَذَابِ الْقَبْرِ وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ"
+  ],
+  "tr": [
+   "Allāhumma innī a‘ūdhu bika min ‘adhābi jahannam, wa min ‘adhābil-qabr, wa min fitnatil-maḥyā wal-mamāt, wa min sharri fitnatil-masīḥid-dajjāl"
+  ],
+  "mean": {
+   "en": [
+    "O Allah, I seek refuge in You from the punishment of Hell, from the punishment of the grave, from the trials of life and death, and from the evil of the trial of the False Messiah."
+   ],
+   "ms": [
+    "Ya Allah, aku berlindung dengan-Mu daripada azab neraka, azab kubur, fitnah kehidupan dan kematian, dan kejahatan fitnah al-Masih Dajjal."
+   ],
+   "id": [
+    "Ya Allah, aku berlindung kepada-Mu dari azab Jahanam, dari azab kubur, dari fitnah kehidupan dan kematian, dan dari kejahatan fitnah al-Masih Dajal."
+   ],
+   "fr": [
+    "Ô Allah, je cherche refuge auprès de Toi contre le châtiment de l’Enfer, contre le châtiment de la tombe, contre l’épreuve de la vie et de la mort, et contre le mal de l’épreuve du faux Messie."
+   ],
+   "es": [
+    "Oh Alá, me refugio en Ti del castigo del Infierno, del castigo de la tumba, de la prueba de la vida y de la muerte, y del mal de la prueba del falso Mesías."
+   ],
+   "de": [
+    "O Allah, ich suche Zuflucht bei Dir vor der Strafe der Hölle, vor der Strafe des Grabes, vor der Prüfung des Lebens und des Todes und vor dem Übel der Prüfung des falschen Messias."
+   ],
+   "tr": [
+    "Allah’ım, cehennem azabından, kabir azabından, hayatın ve ölümün fitnesinden ve Mesih Deccal’in fitnesinin şerrinden Sana sığınırım."
+   ],
+   "ru": [
+    "О Аллах, я прибегаю к Твоей защите от мучений ада, от мучений могилы, от испытаний жизни и смерти и от зла искушения Лжемессии."
+   ],
+   "zh": [
+    "真主啊，我求你護佑，免遭火獄的刑罰、墳墓的刑罰、生與死的考驗，以及偽救世主旦扎里考驗的傷害。"
+   ],
+   "ur": [
+    "اے اللہ، میں تیری پناہ مانگتا ہوں جہنم کے عذاب سے، قبر کے عذاب سے، زندگی اور موت کے فتنے سے، اور مسیح دجال کے فتنے کے شر سے۔"
+   ],
+   "bn": [
+    "হে আল্লাহ, আমি আপনার কাছে আশ্রয় চাই জাহান্নামের আযাব থেকে, কবরের আযাব থেকে, জীবন ও মৃত্যুর ফিতনা থেকে এবং মসীহ দাজ্জালের ফিতনার অনিষ্ট থেকে।"
+   ]
+  },
+  "src": "Sahih Muslim 588"
+ },
+ "qunut": {
+  "ar": [
+   "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ وَعَافِنِي فِيمَنْ عَافَيْتَ وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ",
+   "وَبَارِكْ لِي فِيمَا أَعْطَيْتَ وَقِنِي شَرَّ مَا قَضَيْتَ",
+   "إِنَّكَ تَقْضِي وَلاَ يُقْضَى عَلَيْكَ وَإِنَّهُ لاَ يَذِلُّ مَنْ وَالَيْتَ وَلاَ يَعِزُّ مَنْ عَادَيْتَ",
+   "تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ",
+   "وَصَلَّى اللَّهُ عَلَى النَّبِيِّ مُحَمَّدٍ"
+  ],
+  "tr": [
+   "Allāhummahdinī fīman hadayt, wa ‘āfinī fīman ‘āfayt, wa tawallanī fīman tawallayt,",
+   "wa bārik lī fīmā a‘ṭayt, wa qinī sharra mā qaḍayt.",
+   "Innaka taqḍī wa lā yuqḍā ‘alayk, wa innahū lā yadhillu man wālayt, wa lā ya‘izzu man ‘ādayt.",
+   "Tabārakta rabbanā wa ta‘ālayt.",
+   "Wa ṣallallāhu ‘alan-nabiyyi Muḥammad."
+  ],
+  "mean": {
+   "en": [
+    "O Allah, guide me among those You have guided, grant me well-being among those You have granted it, take me into Your care among those in Your care,",
+    "bless me in what You have given, and protect me from the evil of what You have decreed.",
+    "You decree and none decrees over You. None You befriend is humiliated, and none You oppose is honoured.",
+    "Blessed are You, our Lord, and Exalted.",
+    "And may Allah send blessings upon the Prophet Muhammad."
+   ],
+   "ms": [
+    "Ya Allah, berilah aku petunjuk bersama orang yang Engkau beri petunjuk, sejahterakanlah aku bersama orang yang Engkau sejahterakan, peliharalah aku bersama orang yang Engkau pelihara,",
+    "berkatilah bagiku apa yang Engkau kurniakan, dan lindungilah aku daripada kejahatan apa yang Engkau tetapkan.",
+    "Sesungguhnya Engkau yang menetapkan dan tiada yang menetapkan ke atas-Mu. Tidak hina orang yang Engkau pimpin dan tidak mulia orang yang Engkau musuhi.",
+    "Maha Berkat Engkau wahai Tuhan kami dan Maha Tinggi.",
+    "Semoga Allah melimpahkan selawat ke atas Nabi Muhammad."
+   ],
+   "id": [
+    "Ya Allah, berilah aku petunjuk bersama orang yang Engkau beri petunjuk, berilah aku keselamatan bersama orang yang Engkau beri keselamatan, lindungilah aku bersama orang yang Engkau lindungi,",
+    "berkahilah untukku apa yang Engkau berikan, dan jagalah aku dari keburukan apa yang Engkau tetapkan.",
+    "Sesungguhnya Engkau yang menetapkan dan tidak ada yang menetapkan atas-Mu. Tidak akan hina orang yang Engkau bela, dan tidak akan mulia orang yang Engkau musuhi.",
+    "Mahaberkah Engkau, wahai Tuhan kami, dan Mahatinggi.",
+    "Semoga Allah melimpahkan selawat kepada Nabi Muhammad."
+   ],
+   "fr": [
+    "Ô Allah, guide-moi parmi ceux que Tu as guidés, préserve-moi parmi ceux que Tu as préservés, prends-moi sous Ta protection parmi ceux que Tu protèges,",
+    "bénis ce que Tu m’as donné et protège-moi du mal de ce que Tu as décrété.",
+    "C’est Toi qui décrètes et nul ne décrète contre Toi. Celui que Tu soutiens n’est jamais humilié, et celui que Tu prends pour ennemi n’est jamais honoré.",
+    "Béni sois-Tu, notre Seigneur, et Très Haut.",
+    "Et qu’Allah prie sur le Prophète Muhammad."
+   ],
+   "es": [
+    "Oh Alá, guíame entre los que has guiado, concédeme bienestar entre los que se lo has concedido, protégeme entre los que has protegido,",
+    "bendice lo que me has dado y líbrame del mal de lo que has decretado.",
+    "Tú decretas y nadie decreta sobre Ti. No es humillado quien Tú proteges, ni es honrado quien Tú tomas por enemigo.",
+    "Bendito seas, Señor nuestro, y Exaltado.",
+    "Y que Alá bendiga al Profeta Muhammad."
+   ],
+   "de": [
+    "O Allah, leite mich mit denen, die Du geleitet hast, gib mir Wohlergehen mit denen, denen Du Wohlergehen gegeben hast, nimm Dich meiner an mit denen, deren Du Dich angenommen hast,",
+    "segne mir, was Du gegeben hast, und bewahre mich vor dem Übel dessen, was Du bestimmt hast.",
+    "Du bestimmst, und niemand bestimmt über Dich. Wem Du beistehst, der wird nicht erniedrigt, und wen Du Dir zum Feind nimmst, der wird nicht geehrt.",
+    "Gesegnet bist Du, unser Herr, und erhaben.",
+    "Und Allahs Segen sei auf dem Propheten Muhammad."
+   ],
+   "tr": [
+    "Allah’ım, hidayet verdiklerinle birlikte bana da hidayet ver, afiyet verdiklerinle birlikte bana da afiyet ver, himaye ettiklerinle birlikte beni de himaye et,",
+    "verdiğin şeyleri benim için bereketli kıl ve hükmettiğin şeylerin şerrinden beni koru.",
+    "Şüphesiz Sen hükmedersin, Sana hükmedilmez. Senin dost edindiğin zelil olmaz, düşman edindiğin aziz olmaz.",
+    "Rabbimiz, Sen mübareksin ve yücesin.",
+    "Allah, Peygamber Muhammed’e salat eylesin."
+   ],
+   "ru": [
+    "О Аллах, веди меня прямым путём среди тех, кого Ты повёл, даруй мне благополучие среди тех, кому Ты его даровал, опекай меня среди тех, кого Ты опекаешь,",
+    "благослови то, что Ты даровал мне, и защити меня от зла того, что Ты предопределил.",
+    "Поистине, Ты решаешь, и никто не решает за Тебя. Не будет унижен тот, кого Ты поддержал, и не будет возвеличен тот, с кем Ты враждуешь.",
+    "Благословен Ты, Господь наш, и Всевышен.",
+    "И да благословит Аллах Пророка Мухаммада."
+   ],
+   "zh": [
+    "真主啊，求你使我列於你所引導的人中，使我列於你賜予安康的人中，使我列於你所護佑的人中，",
+    "在你所賜予我的事物中降福於我，並保護我免受你所判定之事的傷害。",
+    "你判決，沒有誰能判決你。你所護佑的人不會受辱，你所敵對的人不會尊榮。",
+    "我們的主啊，你是多福的，你是至高的。",
+    "願真主賜福先知穆罕默德。"
+   ],
+   "ur": [
+    "اے اللہ، مجھے ان لوگوں کے ساتھ ہدایت دے جنہیں تو نے ہدایت دی، مجھے ان کے ساتھ عافیت دے جنہیں تو نے عافیت دی، مجھے ان کے ساتھ اپنی نگہبانی میں لے جنہیں تو نے نگہبانی میں لیا،",
+    "جو تو نے مجھے دیا اس میں برکت دے، اور جو تو نے فیصلہ کیا اس کے شر سے مجھے بچا۔",
+    "بے شک تو ہی فیصلہ کرتا ہے اور تیرے خلاف فیصلہ نہیں کیا جا سکتا۔ جسے تو دوست رکھے وہ ذلیل نہیں ہوتا، اور جس سے تو دشمنی رکھے وہ عزت نہیں پاتا۔",
+    "اے ہمارے رب، تو برکت والا اور بلند ہے۔",
+    "اور اللہ نبی محمد پر رحمت نازل فرمائے۔"
+   ],
+   "bn": [
+    "হে আল্লাহ, আপনি যাদের হিদায়াত দিয়েছেন তাদের সাথে আমাকেও হিদায়াত দিন, যাদের নিরাপত্তা দিয়েছেন তাদের সাথে আমাকেও নিরাপত্তা দিন, যাদের অভিভাবক হয়েছেন তাদের সাথে আমারও অভিভাবক হোন,",
+    "আপনি আমাকে যা দিয়েছেন তাতে বরকত দিন এবং আপনি যা ফয়সালা করেছেন তার অনিষ্ট থেকে আমাকে রক্ষা করুন।",
+    "নিশ্চয় আপনিই ফয়সালা করেন, আপনার উপর কেউ ফয়সালা করতে পারে না। আপনি যার বন্ধু সে অপমানিত হয় না, এবং আপনি যার শত্রু সে সম্মানিত হয় না।",
+    "হে আমাদের রব, আপনি বরকতময় ও সুউচ্চ।",
+    "আর আল্লাহ নবী মুহাম্মাদের উপর রহমত বর্ষণ করুন।"
+   ]
+  },
+  "src": "Sunan Abi Dawud 1425, Nasa’i 1746"
+ },
+ "salam": {
+  "ar": [
+   "السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ"
+  ],
+  "tr": [
+   "As-salāmu ‘alaykum wa raḥmatullāh"
+  ],
+  "mean": {
+   "en": [
+    "Peace be upon you, and the mercy of Allah."
+   ],
+   "ms": [
+    "Salam sejahtera ke atas kamu, dan rahmat Allah."
+   ],
+   "id": [
+    "Semoga keselamatan dan rahmat Allah tercurah kepada kalian."
+   ],
+   "fr": [
+    "Que la paix et la miséricorde d’Allah soient sur vous."
+   ],
+   "es": [
+    "La paz y la misericordia de Alá sean con vosotros."
+   ],
+   "de": [
+    "Friede sei auf euch und die Barmherzigkeit Allahs."
+   ],
+   "tr": [
+    "Selam ve Allah’ın rahmeti üzerinize olsun."
+   ],
+   "ru": [
+    "Мир вам и милость Аллаха."
+   ],
+   "zh": [
+    "願平安與真主的慈憫降於你們。"
+   ],
+   "ur": [
+    "تم پر سلام ہو اور اللہ کی رحمت ہو۔"
+   ],
+   "bn": [
+    "তোমাদের উপর শান্তি ও আল্লাহর রহমত বর্ষিত হোক।"
+   ]
+  },
+  "src": "Sunan Abi Dawud 996"
+ },
+ "taawwudh": {
+  "ar": [
+   "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ"
+  ],
+  "tr": [
+   "A‘ūdhu billāhi minash-shayṭānir-rajīm"
+  ],
+  "mean": {
+   "en": [
+    "I seek refuge in Allah from Satan, the outcast."
+   ],
+   "ms": [
+    "Aku berlindung dengan Allah daripada syaitan yang direjam."
+   ],
+   "id": [
+    "Aku berlindung kepada Allah dari setan yang terkutuk."
+   ],
+   "fr": [
+    "Je cherche refuge auprès d’Allah contre Satan le banni."
+   ],
+   "es": [
+    "Me refugio en Alá de Satanás, el expulsado."
+   ],
+   "de": [
+    "Ich suche Zuflucht bei Allah vor dem verstoßenen Satan."
+   ],
+   "tr": [
+    "Kovulmuş şeytandan Allah’a sığınırım."
+   ],
+   "ru": [
+    "Прибегаю к защите Аллаха от изгнанного шайтана."
+   ],
+   "zh": [
+    "我求真主護佑，免遭被驅逐的惡魔的侵害。"
+   ],
+   "ur": [
+    "میں اللہ کی پناہ مانگتا ہوں شیطان مردود سے۔"
+   ],
+   "bn": [
+    "আমি বিতাড়িত শয়তান থেকে আল্লাহর কাছে আশ্রয় চাই।"
+   ]
+  },
+  "src": "Sahih al-Bukhari 6115"
+ },
+ "amin": {
+  "ar": [
+   "آمِينَ"
+  ],
+  "tr": [
+   "Āmīn"
+  ],
+  "mean": {
+   "en": [
+    "Amen."
+   ],
+   "ms": [
+    "Perkenankanlah."
+   ],
+   "id": [
+    "Kabulkanlah."
+   ],
+   "fr": [
+    "Exauce."
+   ],
+   "es": [
+    "Acepta nuestra súplica."
+   ],
+   "de": [
+    "Erhöre uns."
+   ],
+   "tr": [
+    "Kabul eyle."
+   ],
+   "ru": [
+    "Внемли мольбе."
+   ],
+   "zh": [
+    "求主應允。"
+   ],
+   "ur": [
+    "قبول فرما۔"
+   ],
+   "bn": [
+    "কবুল করুন।"
+   ]
+  },
+  "src": "Sahih al-Bukhari 780"
+ }
+}

@@ -1,0 +1,123 @@
+import { useState, type ReactNode } from 'react'
+import { ArrowLeftIcon, XIcon } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
+import { Label } from '@/components/ui/label'
+import { Slider } from '@/components/ui/slider'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { Body } from '@/components/Figure'
+import { About } from '@/components/About'
+import { CameraTest } from '@/components/CameraTest'
+import { LanguagePicker } from '@/components/LanguagePicker'
+import { SurahPicker } from '@/components/SurahPicker'
+import { ScaleButtons } from '@/components/ScaleButtons'
+import { pickLabel, SHOWS, SOLAT, surahOf, type Pick, type Pose, type SolatId } from '@/lib/solat'
+import { planOf, showAll, type SetSettings, type Settings } from '@/lib/settings'
+import { MENUS, type T } from '@/lib/i18n'
+
+const IN = 'mx-auto w-full max-w-[1240px] px-[max(16px,4vw)]'
+
+function Choice<V extends string>({ label, value, items, onChange }: { label: string; value: V | ''; items: [V, string][]; onChange: (v: V) => void }) {
+  return <ToggleGroup type="single" aria-label={label} value={value} onValueChange={(v) => v && onChange(v as V)}>{items.map(([v, text]) => <ToggleGroupItem key={v} value={v}>{text}</ToggleGroupItem>)}</ToggleGroup>
+}
+const Check = ({ id, on, set, children }: { id: string; on: boolean; set: (v: boolean) => void; children: ReactNode }) => <Label htmlFor={id} className="min-h-11"><Checkbox id={id} checked={on} onCheckedChange={(v) => set(v === true)} />{children}</Label>
+const H = ({ children }: { children: ReactNode }) => <h3 className="mt-5 mb-2 font-bold">{children}</h3>
+const Note = ({ children }: { children: ReactNode }) => <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-white/90">{children}</p>
+
+export function Planner({ s, set, t, onBegin, onHome, busy, failed }: { s: Settings; set: SetSettings; t: T; onBegin: () => void; onHome: () => void; busy: boolean; failed: boolean }) {
+  const [slot, setSlot] = useState<{ r: number; j: number } | null>(null)
+  const [about, setAbout] = useState(false)
+  const [testing, setTesting] = useState(false)
+  const plan = planOf(s)
+  const change = (f: (p: Pick[][]) => void) => { const p = plan.map((r) => [...r]); f(p); set({ plans: { ...s.plans, [s.solat]: p } }) }
+  const preset = SHOWS.every((k) => s.show[k]) ? 'all' : SHOWS.every((k) => s.show[k] === (k === 'surah')) ? 'surah' : ''
+  const showText = { iftitah: t('p_iftitah'), fatihah: surahOf(1).name, surah: t('r_surah'), ruku: t('r_ruku'), sujud: t('r_sujud'), tahiyat: t('r_tahiyat'), doa: t('r_doa'), qunut: t('r_qunut') }
+  const route: [Pose, string][] = [['takbir', 'Takbir'], ['stand', t('sUp')], ['ruku', t('p_ruku')], ['rise', t('p_itidal')], ['sujud', t('p_sujud')], ['sit', t('s_sitting')], ['sujud', t('p_sujud')], ['sit', t('s_sitting')]]
+
+  return (
+    <main>
+      <section className="border-b-4 border-white bg-[linear-gradient(var(--sky-top),var(--sky)_70%,var(--sky-low))]">
+        <div className={IN}>
+          <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-6 pb-5">
+            <div className="flex items-center gap-2"><Button id="home" variant="ghost" size="icon" aria-label={t('home')} onClick={onHome}><ArrowLeftIcon className="size-6 rtl:rotate-180" /></Button><h1 tabIndex={-1} className="text-[clamp(1.7rem,4vw,2.5rem)] leading-tight font-bold">{t('plan')}</h1></div>
+            <Button id="begin" size="lg" onClick={onBegin} disabled={busy}>{busy ? t('loading') : t('begin', { s: t(s.solat) })}</Button>
+          </header>
+          {failed && <p role="alert" className="mb-4 rounded-md bg-primary px-4 py-3 font-bold">{t('loadFail')}</p>}
+          <Choice<SolatId> label="Solat" value={s.solat} items={SOLAT.map((x) => [x.id, t(x.id)])} onChange={(solat) => set({ solat })} />
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-5 py-7">
+            {plan.map((row, r) => (
+              <div key={r} data-rakaat={r + 1}>
+                <h2 className="mb-2.5 flex items-center gap-2.5 text-lg font-bold after:h-0.5 after:flex-1 after:bg-white/40">{t('rakaatN', { n: r + 1 })}</h2>
+                <div className="grid gap-2">
+                  <div className="rounded-md bg-slide px-3 pt-1.5 pb-2 text-center"><span lang="ar" className="block font-quran text-xl leading-relaxed text-white/75">{surahOf(1).ar}</span><span className="text-sm text-white/85">{surahOf(1).name}</span></div>
+                  {row.map((p, j) => (
+                    <div key={j} className="relative">
+                      <button onClick={() => setSlot({ r, j })} aria-label={t('change', { s: pickLabel(p) })} className="block w-full cursor-pointer rounded-md bg-slide px-3 pt-2 pb-3 text-center outline-none hover:brightness-150 focus-visible:ring-[3px] focus-visible:ring-ring">
+                        <span lang="ar" className="block truncate font-quran text-4xl leading-[1.75]">{surahOf(p.s).ar}</span><span className="text-sm text-white/85">{pickLabel(p)}</span>
+                      </button>
+                      <Button variant="ghost" size="icon" className="absolute end-0 top-0" aria-label={t('remove', { s: pickLabel(p) })} onClick={() => change((x) => { x[r].splice(j, 1) })}><XIcon /></Button>
+                    </div>
+                  ))}
+                  <Button variant="outline" onClick={() => setSlot({ r, j: row.length })}>{t('addSurah')}</Button>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div dir="ltr" className="grid grid-cols-4 sm:grid-cols-8">
+            {route.map(([pose, name], i) => <div key={i} className="flex flex-col justify-end text-center"><span className="px-1 text-sm">{name}</span><svg viewBox="0 0 110 114" className="block w-full" aria-hidden="true"><Body pose={pose} /></svg></div>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[linear-gradient(var(--earth-top),var(--earth)_60%)] pt-8 pb-28">
+        <div className={`${IN} grid grid-cols-[repeat(auto-fit,minmax(min(100%,19rem),1fr))] items-start gap-x-12 gap-y-10`}>
+          <div>
+            <h2 className="mb-3.5 text-xl font-bold">{t('show')}</h2>
+            <Choice label={t('show')} value={preset} items={[['all', t('everything')], ['surah', t('surahsOnly')]]} onChange={(v) => set({ show: showAll(v === 'all') })} />
+            <div className="mt-3">{SHOWS.map((k) => <Check key={k} id={`show-${k}`} on={s.show[k]} set={(v) => set({ show: { ...s.show, [k]: v } })}>{showText[k]}</Check>)}</div>
+          </div>
+          <div>
+            <h2 className="mb-3.5 text-xl font-bold">{t('looks')}</h2>
+            <H>{t('language')}</H>
+            <LanguagePicker value={s.lang} onChange={(lang) => set({ lang })} t={t} />
+            {!MENUS[s.lang] && <Note>{t('enOnly')}</Note>}
+            <div className="mt-2"><Check id="meaning" on={s.meaning} set={(meaning) => set({ meaning })}>{t('meaning')}</Check><Check id="translit" on={s.translit} set={(translit) => set({ translit })}>{t('translit')}</Check></div>
+            <H>{t('colours')}</H>
+            <Choice label={t('colours')} value={s.look} items={[['light', t('light')], ['dark', t('dark')], ['pure', t('pure')]]} onChange={(look) => set({ look })} />
+            <Check id="contrast" on={s.contrast} set={(contrast) => set({ contrast })}>{t('contrast')}</Check>
+            <H>{t('screen')}</H>
+            <Choice label={t('screen')} value={String(s.rot) as '0' | '90' | '270'} items={[['0', t('normal')], ['90', t('turnedR')], ['270', t('turnedL')]]} onChange={(v) => set({ rot: +v as Settings['rot'] })} />
+            <Note>{t('screenNote')}</Note>
+          </div>
+          <div>
+            <h2 className="mb-3.5 text-xl font-bold">{t('moves')}</h2>
+            <Check id="camera" on={s.camera} set={(camera) => set({ camera })}>{t('useCam')}</Check>
+            <Button id="testCam" variant="secondary" className="my-1" onClick={() => setTesting(true)}>{t('testCam')}</Button>
+            <Check id="timed" on={s.timed} set={(timed) => set({ timed })}>{t('timed')}</Check>
+            {s.timed && <><p>{t('pace', { n: s.pace })}</p><Slider aria-label={t('pace', { n: s.pace })} min={15} max={110} step={5} value={[s.pace]} onValueChange={([pace]) => set({ pace })} /></>}
+            <ul className="mt-3 text-[.95rem]">
+              {[[t('next'), `${t('click')}, →, Space, Page Down`], [t('back'), `${t('rightClick')}, ←, Page Up`], [t('end'), 'Esc']].map(([a, b]) => <li key={a} className="flex justify-between gap-4 border-t border-white/25 py-2"><span>{a}</span><span className="text-end">{b}</span></li>)}
+            </ul>
+            <Note>{t('keysNote')}</Note>
+          </div>
+          <div>
+            <h2 className="mb-3.5 text-xl font-bold">{t('access')}</h2>
+            <Check id="bigButtons" on={s.bigButtons} set={(bigButtons) => set({ bigButtons })}>{t('bigButtons')}</Check>
+            <Check id="dwell" on={s.dwell} set={(dwell) => set({ dwell })}>{t('dwell')}</Check>
+            <Note>{t('accessNote')}</Note>
+          </div>
+          <div>
+            <h2 className="mb-3.5 text-xl font-bold">{t('about')}</h2>
+            <Note>{t('aboutNote')}</Note><Note>{t('aboutAI')}</Note>
+            <Button id="about" variant="secondary" className="mt-3" onClick={() => setAbout(true)}>{t('behind')}</Button>
+          </div>
+        </div>
+      </section>
+
+      <div className="fixed end-3 bottom-3 z-30 rounded-lg bg-slide px-1 shadow-lg [&_.scale]:text-white"><ScaleButtons scale={s.scale} set={set} t={t} /></div>
+      {slot && <SurahPicker rakaat={slot.r + 1} current={plan[slot.r][slot.j]} t={t} onClose={() => setSlot(null)} onPick={(p) => { change((x) => { x[slot.r][slot.j] = p }); setSlot(null) }} />}
+      {about && <About t={t} onClose={() => setAbout(false)} />}
+      {testing && <CameraTest rot={s.rot} t={t} onClose={() => setTesting(false)} />}
+    </main>
+  )
+}

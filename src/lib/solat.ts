@@ -1,0 +1,94 @@
+import readings from '@/data/readings.json'
+import surahList from '@/data/surahs.json'
+import languageList from '@/data/languages.json'
+import type { T } from '@/lib/i18n'
+
+export interface Surah { n: number; ar: string; name: string; count: number }
+export interface Pick { s: number; a: number; b: number }
+interface Reading { ar: string[]; tr: string[]; mean: Record<string, string[]>; src: string }
+
+export const READINGS = readings as Record<string, Reading>
+export const SURAHS = surahList as Surah[]
+export const LANGUAGES = languageList as { code: string; name: string; by: string; url: string }[]
+const START = SURAHS.reduce<number[]>((at, s, i) => { at[s.n] = i ? at[s.n - 1] + SURAHS[i - 1].count : 0; return at }, [])
+export const surahOf = (n: number) => SURAHS[n - 1]
+
+export type SolatId = 'subuh' | 'zohor' | 'asar' | 'maghrib' | 'isyak' | 'sunat' | 'qasar' | 'witir'
+export const SOLAT: { id: SolatId; r: number; start: number[][] }[] = [
+  { id: 'subuh', r: 2, start: [[93], [94]] },
+  { id: 'zohor', r: 4, start: [[107], [108], [], []] },
+  { id: 'asar', r: 4, start: [[103], [105], [], []] },
+  { id: 'maghrib', r: 3, start: [[109], [112], []] },
+  { id: 'isyak', r: 4, start: [[95], [97], [], []] },
+  { id: 'sunat', r: 2, start: [[109], [112]] },
+  { id: 'qasar', r: 2, start: [[108], [112]] },
+  { id: 'witir', r: 1, start: [[112, 113, 114]] },
+]
+export const SHOWS = ['iftitah', 'fatihah', 'surah', 'ruku', 'sujud', 'tahiyat', 'doa', 'qunut'] as const
+export type Show = Record<(typeof SHOWS)[number], boolean>
+
+export const whole = (s: number): Pick => ({ s, a: 1, b: surahOf(s).count })
+export const pickLabel = (p: Pick) => surahOf(p.s).name + (p.a === 1 && p.b === surahOf(p.s).count ? '' : p.a === p.b ? ` ${p.a}` : ` ${p.a}–${p.b}`)
+
+/** One piece of a reading: an ayah, or a line of a doa. */
+export interface Unit { ar: string; tr: string; mean: string; n?: number; minor?: boolean; cut?: boolean }
+export type Pose = 'takbir' | 'stand' | 'ruku' | 'rise' | 'sujud' | 'sit'
+/** Body height the camera looks for. */
+export type Height = 'up' | 'mid' | 'down'
+export interface Step {
+  r: number; pose: Pose; name: string; sub: string; cls: Height
+  /** null shows only the position's name */
+  units: Unit[] | null
+  doa?: boolean; say?: string; move?: boolean; times?: number
+  start?: boolean; sujud?: 1 | 2; last?: boolean; salam?: 1 | -1; done?: boolean
+  /** language the meaning is written in */
+  lang: string
+}
+
+const files: Record<string, Promise<unknown>> = {}
+function load<X>(path: string): Promise<X> {
+  files[path] ??= fetch(new URL(path, document.baseURI)).then((r) => { if (!r.ok) throw new Error(path); return r.json() }).catch((e) => { delete files[path]; throw e })
+  return files[path] as Promise<X>
+}
+
+export async function buildSteps(o: { solat: SolatId; plan: Pick[][]; show: Show; lang: string; meaning: boolean; t: T }): Promise<Step[]> {
+  const { show: W, t, plan } = o
+  const N = SOLAT.find((s) => s.id === o.solat)!.r
+  const doaLang = READINGS.takbir.mean[o.lang] ? o.lang : 'en'
+  const means = o.meaning ? await load<string[]>(`t/${o.lang}.json`) : null
+
+  const doa = (k: string, minor = false): Unit[] => READINGS[k].ar.map((ar, i) => ({ ar, tr: READINGS[k].tr[i], mean: READINGS[k].mean[doaLang][i], minor }))
+  const ayat = async (p: Pick): Promise<Unit[]> => {
+    const rows = await load<{ n: number; ar: string; tr: string }[]>(`q/${p.s}.json`)
+    return rows.slice(p.a - 1, p.b).map((v) => ({ ...v, mean: means?.[START[p.s] + v.n - 1] ?? '' }))
+  }
+  const steps: Step[] = []
+  const add = (r: number, pose: Pose, name: string, sub: string, cls: Height, units: Unit[] | null, x: Partial<Step> = {}) =>
+    steps.push({ r, pose, name, sub, cls, units, lang: x.doa ? doaLang : o.lang, ...x })
+
+  const [bas] = await ayat({ s: 1, a: 1, b: 1 })
+  add(1, 'takbir', t('p_takbir'), t('s_hands'), 'up', doa('takbir'), { doa: true, start: true, say: t('niat', { s: t(o.solat), n: N }) })
+  if (W.iftitah) add(1, 'stand', t('p_iftitah'), t('s_standing'), 'up', doa('iftitah'), { doa: true })
+  for (let r = 1; r <= N; r++) {
+    const picks = W.surah ? plan[r - 1] : []
+    if (W.fatihah || !picks.length) add(r, 'stand', surahOf(1).name, t('s_standing'), 'up', W.fatihah ? [...doa('taawwudh', true), ...(await ayat(whole(1))), ...doa('amin', true)] : null)
+    for (const p of picks) {
+      const v = await ayat(p)
+      if (p.a === 1 && p.s !== 1 && p.s !== 9) v.unshift({ ...bas, n: undefined, minor: true })
+      add(r, 'stand', pickLabel(p), t('s_standing'), 'up', v)
+    }
+    add(r, 'ruku', t('p_ruku'), t('s_bowing'), 'mid', W.ruku ? doa('ruku') : null, { doa: true, move: true, times: 3 })
+    add(r, 'rise', t('p_itidal'), t('s_rising'), 'up', W.ruku ? doa('itidal') : null, { doa: true })
+    if (o.solat === 'subuh' && r === 2 && W.qunut) add(r, 'takbir', t('p_qunut'), t('s_standing'), 'up', doa('qunut'), { doa: true })
+    add(r, 'sujud', t('p_sujud'), t('s_first'), 'down', W.sujud ? doa('sujud') : null, { doa: true, move: true, times: 3, sujud: 1 })
+    add(r, 'sit', t('p_duduk'), t('s_between'), 'mid', W.sujud ? doa('duduk') : null, { doa: true, move: true })
+    add(r, 'sujud', t('p_sujud'), t('s_second'), 'down', W.sujud ? doa('sujud') : null, { doa: true, move: true, times: 3, sujud: 2 })
+    if (r === N) {
+      add(r, 'sit', t('p_akhir'), t('s_sitting'), 'mid', W.tahiyat ? [...doa('tahiyat'), ...doa('selawat'), ...(W.doa ? doa('doa') : [])] : null, { doa: true, move: true, last: true })
+      add(r, 'sit', t('p_salam'), t('s_right'), 'mid', W.tahiyat ? doa('salam') : null, { doa: true, salam: 1 })
+      add(r, 'sit', t('p_salam'), t('s_left'), 'mid', W.tahiyat ? doa('salam') : null, { doa: true, salam: -1 })
+      add(r, 'sit', t('done'), 'Alhamdulillah', 'mid', null, { done: true })
+    } else if (r === 2) add(r, 'sit', t('p_awal'), t('s_sitting'), 'mid', W.tahiyat ? [...doa('tahiyat'), ...doa('selawatAwal')] : null, { doa: true, move: true })
+  }
+  return steps
+}

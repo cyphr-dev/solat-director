@@ -1,0 +1,62 @@
+import type { ReactNode } from 'react'
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
+import about from '@/data/about.json'
+import { LANGUAGES, READINGS } from '@/lib/solat'
+import type { T } from '@/lib/i18n'
+
+const A = ({ href, children }: { href: string; children: ReactNode }) => <a href={href} target="_blank" rel="noreferrer" className="underline underline-offset-4 outline-none hover:no-underline focus-visible:ring-[3px] focus-visible:ring-ring">{children}</a>
+export const BuiltBy = ({ t }: { t: T }) => { const [a, b] = t('love', { s: '\u0000' }).split('\u0000'); return <>{a}<A href="https://cyphr.my">cyphrlabs</A>{b}</> }
+const TOOLS: [name: string, by: string, licence: string, url: string][] = [
+  ['Amiri, Amiri Quran', 'Khaled Hosny', 'OFL', 'https://github.com/aliftype/amiri'],
+  ['B612', 'Airbus and Intactile Design', 'OFL', 'https://github.com/polarsys/b612'],
+  ['Noto Sans', 'Google', 'OFL', 'https://github.com/notofonts/latin-greek-cyrillic'],
+  ['MediaPipe', 'Google', 'Apache 2.0', 'https://github.com/google-ai-edge/mediapipe'],
+  ['Adhan', 'Batoul Apps', 'MIT', 'https://github.com/batoulapps/adhan-js'],
+  ['city-timezones', 'Kevin Roberts and contributors', 'MIT', 'https://github.com/kevinroberts/city-timezones'],
+  ['React', 'Meta and contributors', 'MIT', 'https://react.dev'],
+  ['shadcn/ui', 'shadcn', 'MIT', 'https://ui.shadcn.com'],
+  ['Radix UI', 'WorkOS', 'MIT', 'https://www.radix-ui.com'],
+  ['cmdk', 'Paco Coursey', 'MIT', 'https://github.com/pacocoursey/cmdk'],
+  ['Lucide', 'Lucide contributors', 'ISC', 'https://lucide.dev'],
+  ['Tailwind CSS', 'Tailwind Labs', 'MIT', 'https://tailwindcss.com'],
+  ['Vite', 'VoidZero and contributors', 'MIT', 'https://vite.dev'],
+  ['TypeScript', 'Microsoft', 'Apache 2.0', 'https://www.typescriptlang.org'],
+]
+const PARTS = [['p_takbir', 'takbir'], ['p_iftitah', 'iftitah'], ['p_ruku', 'ruku'], ['p_itidal', 'itidal'], ['p_sujud', 'sujud'], ['p_duduk', 'duduk'], ['p_awal', 'tahiyat'], ['p_akhir', 'selawat'], ['r_doa', 'doa'], ['p_qunut', 'qunut'], ['p_salam', 'salam']] as const
+const H = ({ children }: { children: ReactNode }) => <h3 className="mt-3 text-lg font-bold">{children}</h3>
+const LIST = 'grid gap-2 leading-relaxed'
+
+export function About({ t, onClose }: { t: T; onClose: () => void }) {
+  return (
+    <Dialog open onOpenChange={(o) => !o && onClose()}>
+      <DialogContent closeLabel={t('close')} className="gap-3 leading-relaxed [&>*]:shrink-0">
+        <DialogTitle>{t('behind')}</DialogTitle>
+        {about.story.map((p) => <p key={p} lang="en" dir="ltr" className="text-lg">{p}</p>)}
+        <p className="text-lg"><BuiltBy t={t} /></p>
+        <p>{t('claude')}</p>
+        <H>{t('cQuran')}</H>
+        <ul lang="en" dir="ltr" className={LIST}>
+          <li>Uthmani text typeset by Khaled Hosny for the Amiri font, compared letter by letter with the text of <A href="https://quranenc.com">QuranEnc</A>.</li>
+          <li>Transliteration from <A href="https://tanzil.net">Tanzil</A>, through <A href="https://github.com/risan/quran-json">quran-json</A> by Risan Bagja Pradana (CC BY 4.0).</li>
+          <li>Collected in <A href="https://github.com/fawazahmed0/quran-api">quran-api</A> by Fawaz Ahmed.</li>
+        </ul>
+        <H>{t('cHadith')}</H>
+        <p>{t('aboutNote')}</p><p>{t('aboutAI')}</p>
+        <ul lang="en" dir="ltr" className={LIST}>
+          {PARTS.map(([name, k]) => <li key={k}><bdi>{t(name)}</bdi>: {READINGS[k].src}</li>)}
+          <li>Home page hadith in English: M. Muhsin Khan (Sahih al-Bukhari), Abdul Hamid Siddiqui (Sahih Muslim).</li>
+          <li>Collected in <A href="https://github.com/fawazahmed0/hadith-api">hadith-api</A> by Fawaz Ahmed.</li>
+        </ul>
+        <H>{t('cTrans')}</H>
+        <p lang="en" dir="ltr">Used as published, except that verse numbers and footnote marks are left out.</p>
+        <ul lang="en" dir="ltr" className={LIST}>
+          {LANGUAGES.map((l) => <li key={l.code}>{l.name}: {l.url ? <A href={l.url}>{l.by}</A> : l.by}</li>)}
+        </ul>
+        <H>{t('cTools')}</H>
+        <ul lang="en" dir="ltr" className={LIST}>
+          {TOOLS.map(([name, by, licence, url]) => <li key={name}><A href={url}>{name}</A>: {by} ({licence})</li>)}
+        </ul>
+      </DialogContent>
+    </Dialog>
+  )
+}

@@ -1,0 +1,114 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* Sky above, ground below, a white horizon between them, and magenta for what comes next. */
+:root {
+  --sky: #1462ad; --sky-top: #0f4f90; --sky-low: #2f82cf; --earth: #573519; --earth-top: #6d4422;
+  --slide: #0a0d10; --cue: #dd1286;
+  --background: var(--earth); --foreground: #fff;
+  --primary: var(--cue); --primary-foreground: #fff;
+  --secondary: #fff; --secondary-foreground: #16212c;
+  --muted: #00000052; --muted-foreground: #fff;
+  --popover: #10181f; --popover-foreground: #fff;
+  --input: #5b6b7a; --ring: #fff;
+  /* reading screen */
+  --pg: #fff; --pg-ink: #0a0d10; --pg-say: #4a5966; --pg-soft: #33414e; --pg-no: #1462ad; --pg-tr: #0f4f90; --pg-mean: #3f4b56; --pg-line: #dbe3ea; --pg-fill: #6f8598;
+  color-scheme: dark;
+}
+:root[data-look='dark'] {
+  --sky: #0d3f70; --sky-top: #0a2c50; --sky-low: #17598f; --earth: #2e1c0c; --earth-top: #3d2611; --muted: #ffffff1c;
+  --pg: #0a0d10; --pg-ink: #fff; --pg-say: #9fb0bf; --pg-soft: #cfd9e2; --pg-no: #8fc4f5; --pg-tr: #cfe4f8; --pg-mean: #aeb9c3; --pg-line: #1e2831; --pg-fill: #5d7488;
+}
+:root[data-look='pure'] {
+  --sky: #000; --sky-top: #000; --sky-low: #000; --earth: #000; --earth-top: #000; --slide: #141a1f; --muted: #ffffff24; --popover: #0b0e11;
+  --pg: #000; --pg-ink: #fff; --pg-say: #9fb0bf; --pg-soft: #cfd9e2; --pg-no: #8fc4f5; --pg-tr: #cfe4f8; --pg-mean: #aeb9c3; --pg-line: #1a2127; --pg-fill: #5d7488;
+}
+/* high contrast: works with each of the three looks */
+:root[data-contrast] { --muted-foreground: #fff; --input: #fff; --cue: #b8006b; --pg-line: transparent; }
+:root[data-contrast]:not([data-look='light']) { --cue: #c00072; --pg: #000; --pg-ink: #fff; --pg-say: #fff; --pg-soft: #fff; --pg-no: #ffe600; --pg-tr: #ffe600; --pg-mean: #fff; --pg-fill: #fff; }
+:root[data-contrast][data-look='light'] { --pg: #fff; --pg-ink: #000; --pg-say: #000; --pg-soft: #000; --pg-no: #00429e; --pg-tr: #00429e; --pg-mean: #000; --pg-fill: #000; }
+:root[data-contrast] { --sky: #002b57; --sky-top: #002b57; --sky-low: #002b57; --earth: #241204; --earth-top: #241204; --slide: #000; --popover: #000; --muted: #000; }
+:root[data-contrast][data-look='pure'] { --sky: #000; --sky-top: #000; --sky-low: #000; --earth: #000; --earth-top: #000; }
+:root[data-contrast] :is([class*='text-white/'], .title + p) { color: inherit; }
+:root[data-contrast] :is([data-slot='toggle-group-item'], [data-slot='button'], [data-slot='dialog-content'], [data-slot='popover-content'], .bg-slide, #tools button, #nav button) { border: 2px solid #fff; }
+:root[data-contrast] [data-slot='toggle-group-item'][data-state='on'] { text-decoration: underline; text-underline-offset: 4px; }
+:root[data-dwell] .dwelling { background-image: linear-gradient(#ffffff59, #ffffff59); background-repeat: no-repeat; background-size: var(--dwell, 0%) 100%; }
+
+@theme inline {
+  --color-background: var(--background); --color-foreground: var(--foreground);
+  --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground);
+  --color-popover: var(--popover); --color-popover-foreground: var(--popover-foreground);
+  --color-input: var(--input); --color-ring: var(--ring); --color-slide: var(--slide);
+  --font-sans: 'B612', 'Noto Sans Variable', 'Segoe UI', sans-serif;
+  --font-quran: 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif;
+}
+@layer base {
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--earth); color: var(--foreground); font-family: var(--font-sans); overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; }
+}
+
+h1[tabindex='-1'] { outline: none; }
+/* ---- reading screen: nothing but the reading, with small facts in the corners.
+   Sized from its own box, so it also works turned on its side. ---- */
+#pray { position: fixed; inset: 0; z-index: 40; overflow: hidden; background: var(--pg); color: var(--pg-ink); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+#stage { --k: 1; --fs: max(13px, min(1.7cqmax, 3cqmin)); position: absolute; left: 50%; top: 50%; width: 100vw; height: 100dvh; transform: translate(-50%, -50%); container-type: size; cursor: none; }
+#stage.show { cursor: default; }
+#stage[data-rot='90'] { width: 100dvh; height: 100vw; transform: translate(-50%, -50%) rotate(90deg); }
+#stage[data-rot='270'] { width: 100dvh; height: 100vw; transform: translate(-50%, -50%) rotate(-90deg); }
+#deck { position: absolute; inset: 0; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); padding: 1.6cqh 2.6cqw 1cqh; }
+#top { --t: max(14px, min(2cqmax, 3.6cqmin)); display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: var(--t); line-height: 1.2; }
+#count { display: flex; align-items: center; gap: .5em; color: var(--pg-say); }
+#big { font-size: 2.9em; line-height: 1; font-weight: 700; color: var(--pg-ink); }
+#big small { font-size: .5em; font-weight: 400; color: var(--pg-say); }
+#dots { display: flex; gap: .3em; margin-top: .35em; }
+#dots i { width: 1.5em; height: .4em; border-radius: 2px; background: var(--pg-line); box-shadow: inset 0 0 0 1px var(--pg-fill); }
+#dots i.on { background: var(--pg-fill); } #dots i.now { background: var(--cue); box-shadow: none; }
+#pos { display: flex; align-items: center; gap: .6em; text-align: end; }
+#pos h1 { font-size: inherit; font-weight: 700; } #pos span { display: block; font-size: max(13px, .75em); color: var(--pg-say); }
+#pos svg { width: 3.6em; height: 3.4em; flex: none; } 
+#main { position: relative; min-width: 0; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; }
+#say { height: 1.5em; font: calc(max(15px, min(1.9cqmax, 3.6cqmin)) * min(var(--k), 1.3))/1.4 'Noto Sans Variable', sans-serif; color: var(--pg-say); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.say { font: calc(max(15px, min(1.9cqmax, 3.6cqmin)) * min(var(--k), 1.3))/1.4 'Noto Sans Variable', sans-serif; color: var(--pg-say); margin-bottom: .5em; }
+#say em { font-style: normal; color: var(--pg-ink); }
+#text { position: relative; overflow: hidden; min-width: 0; }
+.slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+#probe { position: absolute; left: 0; top: 0; visibility: hidden; text-align: center; }
+@keyframes from-right { from { transform: translateX(100%); } } @keyframes from-left { from { transform: translateX(-100%); } }
+@keyframes to-left { to { transform: translateX(-100%); } } @keyframes to-right { to { transform: translateX(100%); } }
+.slide.in.fwd { animation: from-right .28s ease-out; } .slide.in.bwd { animation: from-left .28s ease-out; }
+.slide.out.fwd { animation: to-left .28s ease-out forwards; } .slide.out.bwd { animation: to-right .28s ease-out forwards; }
+.ar { direction: rtl; font-family: var(--font-quran); line-height: 2.05; overflow-wrap: break-word; }
+.ar.d { font-family: 'Amiri', 'Traditional Arabic', serif; line-height: 1.85; padding-top: .18em; }
+.ar .bas { display: block; font-size: .72em; color: var(--pg-soft); }
+.ar .no { font-size: .55em; color: var(--pg-no); white-space: nowrap; font-family: var(--font-quran); }
+.trl, .mean { font-family: 'Noto Sans Variable', 'Segoe UI', sans-serif; line-height: 1.42; }
+.trl { font-style: italic; color: var(--pg-tr); margin-top: .35em; }
+.mean { color: var(--pg-mean); margin-top: .45em; }
+.trl sup, .mean sup { font-style: normal; font-size: .68em; color: var(--pg-no); margin-inline-end: .25em; }
+.title { font-size: min(9cqw, 16cqh); line-height: 1.15; font-weight: 700; }
+.title + p { font: max(16px, min(3cqmax, 5cqmin))/1.4 'Noto Sans Variable', sans-serif; color: var(--pg-mean); margin-top: 2cqh; }
+#foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 44px; font-size: var(--fs); color: var(--pg-say); }
+#eye::before { content: ''; display: inline-block; width: .7em; height: .7em; border-radius: 50%; background: var(--pg-fill); margin-inline-end: .45em; }
+#eye.on::before { background: #1fb866; }
+#foot .scale { opacity: .9; } #foot .scale:hover, #foot .scale:focus-within, [data-contrast] #foot .scale { opacity: 1; }
+#warn { position: absolute; inset: auto 0 0 0; z-index: 1; background: var(--cue); color: #fff; font-size: max(20px, min(4cqw, 7cqh)); line-height: 1.2; font-weight: 700; text-align: center; padding: 2.4cqh 2cqw; }
+/* large buttons: a third of the short side deep, across the bottom, where a pointer or gaze can't miss them */
+#nav { display: grid; grid-template-columns: 1fr 2fr .7fr; gap: 1.4cqw; padding-bottom: .6cqh; }
+#nav button { min-height: max(72px, 17cqmin); border-radius: 10px; font-size: max(18px, 4.4cqmin); font-weight: 700; color: #fff; background: #2a3a48; border: 3px solid #7f93a4; cursor: pointer; overflow-wrap: anywhere; line-height: 1.15; }
+#nav button.go { background: var(--cue); border-color: var(--cue); }
+#nav button:hover { border-color: var(--pg-ink); } #nav button:focus-visible { outline: 4px solid var(--pg-ink); outline-offset: 2px; }
+.scale { display: flex; align-items: center; font-size: 15px; }
+.scale button { min-width: 44px; min-height: 44px; border-radius: 6px; cursor: pointer; font-weight: 700; }
+.scale button:hover { background: #7f93a433; }
+.scale button:focus-visible { outline: 3px solid currentColor; }
+#tools { position: absolute; left: 50%; bottom: 60px; translate: -50% 0; width: max-content; max-width: 96cqw; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; opacity: 0; pointer-events: none; z-index: 2; }
+/* on a wide screen they sit in the empty middle of the top line, clear of the reading */
+@container (min-width: 900px) { #tools { bottom: auto; top: 10px; max-width: 58cqw; } }
+#stage.show #tools, #tools:focus-within { opacity: 1; pointer-events: auto; }
+#tools button { min-height: 44px; padding: 0 14px; color: #fff; background: #2a3a48; border-radius: 6px; font-size: 15px; cursor: pointer; }
+#tools button:hover { background: #3b5063; }
+@media (prefers-reduced-motion: no-preference) { #tools { transition: opacity .2s; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition: none !important; } }
