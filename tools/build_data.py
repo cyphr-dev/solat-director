@@ -3,7 +3,7 @@ published source between a first and a last word, and the build stops if the sou
 Usage: python3 build_data.py <quran-json chapters/en dir> <dir of hadith and quran editions> <project dir>
 Editions come from github.com/fawazahmed0/hadith-api and quran-api, and from the npm package quran-json."""
 import json,re,sys
-from meanings import KEYS,M,EDITIONS,FATIHAH,H as HADITH
+from meanings import KEYS,M,EDITIONS,FATIHAH,H as HADITH,AFTER,AFTER_KEYS
 QJ,H,ROOT=sys.argv[1:4]; OUT=ROOT+'/public'
 MARK='[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u08d0-\u08ff\u0640\u200e\u200f]'
 def bare(s): return re.sub('[إأآٱ]','ا',re.sub(MARK,'',s)).replace('ی','ي').replace('ى','ي')
@@ -58,6 +58,16 @@ for k,v in R.items():
     assert len(v['ar'])==len(v['tr'])==len(v['mean']['en'])==len(v['mean']['ms']),k
     print(k,'|',v['src']); [print('   ',a) for a in v['ar']]
 add('amin',[('bukhari',780,'امين','امين')],['Āmīn'],['Amen.'],['Perkenankanlah.'],'Sahih al-Bukhari 780')
+# Readings after salam
+def rest(book,num,first,last): return src(book,num,first,last).removeprefix('وَ') # joined to the words before it by "and"
+for (k,_),ar,tr,cite in zip(AFTER_KEYS,[
+  src('muslim',1334,'استغفر الله','الله'),src('muslim',1334,'اللهم انت السلام','والاكرام'),
+  src('bukhari',843,'سبحان الله','الله'),rest('bukhari',843,'والحمد لله','لله'),rest('bukhari',843,'والله اكبر','اكبر'),
+  src('muslim',1352,'لا اله الا','قدير'),src('abudawud',1522,'اللهم اعني','عبادتك')],[
+  'Astaghfirullāh','Allāhumma antas-salāmu wa minkas-salām, tabārakta dhal-jalāli wal-ikrām','Subḥānallāh','Al-ḥamdu lillāh','Allāhu akbar',
+  'Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ‘alā kulli shay’in qadīr','Allāhumma a‘innī ‘alā dhikrika wa shukrika wa ḥusni ‘ibādatik'],
+  ['Sahih Muslim 591']*2+['Sahih al-Bukhari 843']*3+['Sahih Muslim 597','Sunan Abi Dawud 1522']):
+    i=[x for x,_ in AFTER_KEYS].index(k); R[k]=dict(ar=[ar],tr=[tr],mean={l:[v[i]] for l,v in AFTER.items()},src=cite); print(k,ar)
 # Hadith for the home page: Arabic and English cut from the published books
 HAD=[('muslim',1083,'اقرب ما يكون','الدعاء','The nearest a servant','supplication','Sahih Muslim 482'),
  ('bukhari',528,'ارايتم لو','الخطايا','"If there was a river','evil deeds','Sahih al-Bukhari 528'),

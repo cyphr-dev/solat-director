@@ -8,7 +8,7 @@ export class Follower {
   private frontAt = 0
   next(steps: Step[], i: number, r: Reading, t: number): { go?: number; warn?: { stand: number } | { sit: string } | null } {
     const s = steps[i]
-    if (!r.ready || s.done) return {}
+    if (!r.ready || s.done || s.after) return {}
     if (s.start) return r.hands ? { go: i + 1 } : {}
     const j = steps.findIndex((x, k) => k > i && x.cls !== s.cls), want = steps[j] as Step | undefined
     if (r.changed) {

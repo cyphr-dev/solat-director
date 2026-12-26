@@ -22,7 +22,7 @@ const TOOLS: [name: string, by: string, licence: string, url: string][] = [
   ['Vite', 'VoidZero and contributors', 'MIT', 'https://vite.dev'],
   ['TypeScript', 'Microsoft', 'Apache 2.0', 'https://www.typescriptlang.org'],
 ]
-const PARTS = [['p_takbir', 'takbir'], ['p_iftitah', 'iftitah'], ['p_ruku', 'ruku'], ['p_itidal', 'itidal'], ['p_sujud', 'sujud'], ['p_duduk', 'duduk'], ['p_awal', 'tahiyat'], ['p_akhir', 'selawat'], ['r_doa', 'doa'], ['p_qunut', 'qunut'], ['p_salam', 'salam']] as const
+const PARTS = [['p_takbir', 'takbir'], ['p_iftitah', 'iftitah'], ['p_ruku', 'ruku'], ['p_itidal', 'itidal'], ['p_sujud', 'sujud'], ['p_duduk', 'duduk'], ['p_awal', 'tahiyat'], ['p_akhir', 'selawat'], ['r_doa', 'doa'], ['p_qunut', 'qunut'], ['p_salam', 'salam'], ['a_istighfar', 'istighfar'], ['a_antas', 'antas'], ['a_tasbih', 'tasbih'], ['a_tahlil', 'tahlil'], ['a_ainni', 'ainni']] as const
 const H = ({ children }: { children: ReactNode }) => <h3 className="mt-3 text-lg font-bold">{children}</h3>
 const LIST = 'grid gap-2 leading-relaxed'
 

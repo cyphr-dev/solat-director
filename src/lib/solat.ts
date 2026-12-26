@@ -27,6 +27,12 @@ export const SOLAT: { id: SolatId; r: number; start: number[][] }[] = [
 export const SHOWS = ['iftitah', 'fatihah', 'surah', 'ruku', 'sujud', 'tahiyat', 'doa', 'qunut'] as const
 export type Show = Record<(typeof SHOWS)[number], boolean>
 
+/** Readings after salam, in this order, for those who choose them. */
+export const AFTERS = ['istighfar', 'antas', 'kursi', 'tasbih', 'tahlil', 'quls', 'ainni', 'ayat'] as const
+export type After = (typeof AFTERS)[number]
+const QULS: Pick[] = [112, 113, 114].map((s) => ({ s, a: 1, b: SURAHS[s - 1].count })), AYAT: Pick[] = [{ s: 3, a: 8, b: 8 }, { s: 14, a: 40, b: 41 }]
+export const afterName = (k: After, t: T) => (k === 'quls' ? QULS.map(pickLabel).join(', ') : k === 'ayat' ? AYAT.map(pickLabel).join(', ') : t(`a_${k}`))
+
 export const whole = (s: number): Pick => ({ s, a: 1, b: surahOf(s).count })
 export const pickLabel = (p: Pick) => surahOf(p.s).name + (p.a === 1 && p.b === surahOf(p.s).count ? '' : p.a === p.b ? ` ${p.a}` : ` ${p.a}–${p.b}`)
 
@@ -40,7 +46,7 @@ export interface Step {
   /** null shows only the position's name */
   units: Unit[] | null
   doa?: boolean; say?: string; move?: boolean; times?: number
-  start?: boolean; sujud?: 1 | 2; last?: boolean; salam?: 1 | -1; done?: boolean
+  start?: boolean; sujud?: 1 | 2; last?: boolean; salam?: 1 | -1; after?: boolean; done?: boolean
   /** language the meaning is written in */
   lang: string
 }
@@ -51,7 +57,7 @@ function load<X>(path: string): Promise<X> {
   return files[path] as Promise<X>
 }
 
-export async function buildSteps(o: { solat: SolatId; plan: Pick[][]; show: Show; lang: string; meaning: boolean; t: T }): Promise<Step[]> {
+export async function buildSteps(o: { solat: SolatId; plan: Pick[][]; show: Show; lang: string; meaning: boolean; after: After[]; t: T }): Promise<Step[]> {
   const { show: W, t, plan } = o
   const N = SOLAT.find((s) => s.id === o.solat)!.r
   const doaLang = READINGS.takbir.mean[o.lang] ? o.lang : 'en'
@@ -87,6 +93,15 @@ export async function buildSteps(o: { solat: SolatId; plan: Pick[][]; show: Show
       add(r, 'sit', t('p_akhir'), t('s_sitting'), 'mid', W.tahiyat ? [...doa('tahiyat'), ...doa('selawat'), ...(W.doa ? doa('doa') : [])] : null, { doa: true, move: true, last: true })
       add(r, 'sit', t('p_salam'), t('s_right'), 'mid', W.tahiyat ? doa('salam') : null, { doa: true, salam: 1 })
       add(r, 'sit', t('p_salam'), t('s_left'), 'mid', W.tahiyat ? doa('salam') : null, { doa: true, salam: -1 })
+      const more = (name: string, units: Unit[], x: Partial<Step> = {}) => add(r, 'sit', name, t('after'), 'mid', units, { after: true, ...x })
+      for (const k of AFTERS.filter((k) => o.after.includes(k))) {
+        const name = afterName(k, t)
+        if (k === 'kursi') more(name, await ayat({ s: 2, a: 255, b: 255 }))
+        else if (k === 'quls') for (const p of QULS) more(pickLabel(p), [{ ...bas, n: undefined, minor: true }, ...(await ayat(p))])
+        else if (k === 'ayat') for (const p of AYAT) more(pickLabel(p), await ayat(p))
+        else if (k === 'tasbih') for (const d of ['tasbih', 'tahmid', 'takbir33']) more(READINGS[d].tr[0], doa(d), { doa: true, times: 33 })
+        else more(name, doa(k), { doa: true, times: k === 'istighfar' ? 3 : undefined })
+      }
       add(r, 'sit', t('done'), 'Alhamdulillah', 'mid', null, { done: true })
     } else if (r === 2) add(r, 'sit', t('p_awal'), t('s_sitting'), 'mid', W.tahiyat ? [...doa('tahiyat'), ...doa('selawatAwal')] : null, { doa: true, move: true })
   }

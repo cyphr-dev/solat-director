@@ -143,5 +143,12 @@
  "cTrans": "Übersetzungen der Bedeutung",
  "cHadith": "Hadithe und Rezitationen",
  "cTools": "Schriften und Werkzeuge",
- "solatTimes": "Gebetszeiten"
+ "solatTimes": "Gebetszeiten",
+ "after": "Nach dem Salam",
+ "a_istighfar": "Istighfar",
+ "a_antas": "Bittgebet um Frieden",
+ "a_kursi": "Thronvers",
+ "a_tasbih": "Tasbih, Tahmid und Takbir, je 33",
+ "a_tahlil": "Tahlil",
+ "a_ainni": "Bittgebet um Gedenken, Dank und Anbetung"
 }

@@ -143,5 +143,12 @@
  "cTrans": "Translations of the meaning",
  "cHadith": "Hadith and readings",
  "cTools": "Fonts and tools",
- "solatTimes": "Solat times"
+ "solatTimes": "Solat times",
+ "after": "After salam",
+ "a_istighfar": "Istighfar",
+ "a_antas": "Doa of peace",
+ "a_kursi": "Ayat al-Kursi",
+ "a_tasbih": "Tasbih, tahmid and takbir, 33 each",
+ "a_tahlil": "Tahlil",
+ "a_ainni": "Doa to remember, thank and worship"
 }

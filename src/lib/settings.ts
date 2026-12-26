@@ -1,10 +1,10 @@
 import { useCallback, useState } from 'react'
 import type { Place } from '@/lib/times'
-import { LANGUAGES, SHOWS, SOLAT, whole, type Pick, type Show, type SolatId } from '@/lib/solat'
+import { LANGUAGES, SHOWS, SOLAT, whole, type After, type Pick, type Show, type SolatId } from '@/lib/solat'
 
 export interface Settings {
   solat: SolatId; plans: Partial<Record<SolatId, Pick[][]>>; show: Show
-  lang: string; meaning: boolean; translit: boolean
+  after: After[]; lang: string; meaning: boolean; translit: boolean
   look: 'light' | 'dark' | 'pure'; scale: number; rot: 0 | 90 | 270
   contrast: boolean; bigButtons: boolean; dwell: boolean
   recent: { solat: SolatId; plan: Pick[][]; at: number }[]
@@ -21,7 +21,7 @@ const firstLang = () => {
   return 'en'
 }
 function read(): Settings {
-  const s: Settings = { solat: 'subuh', plans: {}, show: showAll(true), lang: firstLang(), meaning: true, translit: true, look: 'dark', scale: 1, rot: 0, contrast: false, bigButtons: false, dwell: false, recent: [], place: null, method: '', hanafi: false, camera: false, timed: true, pace: 45 }
+  const s: Settings = { solat: 'subuh', plans: {}, show: showAll(true), after: [], lang: firstLang(), meaning: true, translit: true, look: 'dark', scale: 1, rot: 0, contrast: false, bigButtons: false, dwell: false, recent: [], place: null, method: '', hanafi: false, camera: false, timed: true, pace: 45 }
   try { const o = JSON.parse(localStorage.getItem(KEY) ?? 'null'); if (o) return { ...s, ...o, show: { ...s.show, ...o.show } } } catch { /* private window: start fresh */ }
   return s
 }

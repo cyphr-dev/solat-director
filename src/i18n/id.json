@@ -143,5 +143,12 @@
  "cTrans": "Terjemahan makna",
  "cHadith": "Hadis dan bacaan",
  "cTools": "Fon dan alat",
- "solatTimes": "Waktu salat"
+ "solatTimes": "Waktu salat",
+ "after": "Setelah salam",
+ "a_istighfar": "Istigfar",
+ "a_antas": "Doa keselamatan",
+ "a_kursi": "Ayat Kursi",
+ "a_tasbih": "Tasbih, tahmid, dan takbir, masing-masing 33",
+ "a_tahlil": "Tahlil",
+ "a_ainni": "Doa untuk berzikir, bersyukur, dan beribadah"
 }

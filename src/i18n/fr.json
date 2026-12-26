@@ -143,5 +143,12 @@
  "cTrans": "Traductions du sens",
  "cHadith": "Hadiths et récitations",
  "cTools": "Polices et outils",
- "solatTimes": "Horaires de prière"
+ "solatTimes": "Horaires de prière",
+ "after": "Après le salam",
+ "a_istighfar": "Istighfar",
+ "a_antas": "Invocation de la paix",
+ "a_kursi": "Verset du Trône",
+ "a_tasbih": "Tasbih, tahmid et takbir, 33 fois chacun",
+ "a_tahlil": "Tahlil",
+ "a_ainni": "Invocation pour l’évocation et la gratitude"
 }

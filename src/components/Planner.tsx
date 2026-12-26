@@ -11,7 +11,7 @@ import { CameraTest } from '@/components/CameraTest'
 import { LanguagePicker } from '@/components/LanguagePicker'
 import { SurahPicker } from '@/components/SurahPicker'
 import { ScaleButtons } from '@/components/ScaleButtons'
-import { pickLabel, SHOWS, SOLAT, surahOf, type Pick, type Pose, type SolatId } from '@/lib/solat'
+import { afterName, AFTERS, pickLabel, SHOWS, SOLAT, surahOf, type Pick, type Pose, type SolatId } from '@/lib/solat'
 import { planOf, showAll, type SetSettings, type Settings } from '@/lib/settings'
 import { MENUS, type T } from '@/lib/i18n'
 
@@ -75,6 +75,8 @@ export function Planner({ s, set, t, onBegin, onHome, busy, failed }: { s: Setti
             <h2 className="mb-3.5 text-xl font-bold">{t('show')}</h2>
             <Choice label={t('show')} value={preset} items={[['all', t('everything')], ['surah', t('surahsOnly')]]} onChange={(v) => set({ show: showAll(v === 'all') })} />
             <div className="mt-3">{SHOWS.map((k) => <Check key={k} id={`show-${k}`} on={s.show[k]} set={(v) => set({ show: { ...s.show, [k]: v } })}>{showText[k]}</Check>)}</div>
+            <H>{t('after')}</H>
+            {AFTERS.map((k) => <Check key={k} id={`after-${k}`} on={s.after.includes(k)} set={(v) => set({ after: AFTERS.filter((x) => (x === k ? v : s.after.includes(x))) })}>{afterName(k, t)}</Check>)}
           </div>
           <div>
             <h2 className="mb-3.5 text-xl font-bold">{t('looks')}</h2>

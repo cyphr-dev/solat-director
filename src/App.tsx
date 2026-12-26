@@ -37,7 +37,7 @@ export default function App() {
     document.documentElement.requestFullscreen?.().catch(() => {})
     try {
       const [built] = await Promise.all([
-        buildSteps({ solat: s.solat, plan: planOf(s), show: s.show, lang: s.lang, meaning: s.meaning, t }),
+        buildSteps({ solat: s.solat, plan: planOf(s), show: s.show, lang: s.lang, meaning: s.meaning, after: s.after, t }),
         // Pages are measured with the real fonts, but a missing font never blocks the solat.
         Promise.race([Promise.all(['40px "Amiri Quran"', '40px Amiri'].map((f) => document.fonts.load(f, 'بسم الله'))), new Promise((r) => setTimeout(r, 4000))]).catch(() => {}),
       ])

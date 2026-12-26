@@ -783,5 +783,313 @@
    ]
   },
   "src": "Sahih al-Bukhari 780"
+ },
+ "istighfar": {
+  "ar": [
+   "أَسْتَغْفِرُ اللَّهَ"
+  ],
+  "tr": [
+   "Astaghfirullāh"
+  ],
+  "mean": {
+   "en": [
+    "I ask Allah for forgiveness."
+   ],
+   "ms": [
+    "Aku memohon keampunan Allah."
+   ],
+   "id": [
+    "Aku memohon ampun kepada Allah."
+   ],
+   "fr": [
+    "Je demande pardon à Allah."
+   ],
+   "es": [
+    "Pido perdón a Alá."
+   ],
+   "de": [
+    "Ich bitte Allah um Vergebung."
+   ],
+   "tr": [
+    "Allah’tan bağışlanma dilerim."
+   ],
+   "ru": [
+    "Прошу прощения у Аллаха."
+   ],
+   "zh": [
+    "我求真主寬恕。"
+   ],
+   "ur": [
+    "میں اللہ سے بخشش مانگتا ہوں۔"
+   ],
+   "bn": [
+    "আমি আল্লাহর কাছে ক্ষমা চাই।"
+   ]
+  },
+  "src": "Sahih Muslim 591"
+ },
+ "antas": {
+  "ar": [
+   "اللَّهُمَّ أَنْتَ السَّلاَمُ وَمِنْكَ السَّلاَمُ تَبَارَكْتَ ذَا الْجَلاَلِ وَالإِكْرَامِ"
+  ],
+  "tr": [
+   "Allāhumma antas-salāmu wa minkas-salām, tabārakta dhal-jalāli wal-ikrām"
+  ],
+  "mean": {
+   "en": [
+    "O Allah, You are Peace, and from You comes peace. Blessed are You, Possessor of majesty and honour."
+   ],
+   "ms": [
+    "Ya Allah, Engkaulah Yang Maha Sejahtera dan daripada-Mu datangnya kesejahteraan. Maha Berkat Engkau, wahai Tuhan yang memiliki keagungan dan kemuliaan."
+   ],
+   "id": [
+    "Ya Allah, Engkaulah Yang Mahasejahtera dan dari-Mu datang kesejahteraan. Mahaberkah Engkau, wahai Pemilik keagungan dan kemuliaan."
+   ],
+   "fr": [
+    "Ô Allah, Tu es la Paix et de Toi vient la paix. Béni sois-Tu, Détenteur de la majesté et de la générosité."
+   ],
+   "es": [
+    "¡Oh, Alá! Tú eres la Paz y de Ti viene la paz. Bendito seas, Dueño de la majestad y el honor."
+   ],
+   "de": [
+    "O Allah, Du bist der Friede, und von Dir kommt der Friede. Segensreich bist Du, Besitzer der Majestät und der Ehre."
+   ],
+   "tr": [
+    "Allah’ım, Sen Selâm’sın, selâmet Sendendir. Ey celâl ve ikram sahibi, Sen ne yücesin."
+   ],
+   "ru": [
+    "О Аллах, Ты — Мир, и от Тебя мир. Благословен Ты, Обладатель величия и почёта."
+   ],
+   "zh": [
+    "真主啊！你是和平，和平來自你。具有尊嚴與榮耀的主啊，你真多福。"
+   ],
+   "ur": [
+    "اے اللہ! تو سلامتی والا ہے اور تجھ ہی سے سلامتی ہے۔ اے بزرگی اور عزت والے، تو بڑی برکت والا ہے۔"
+   ],
+   "bn": [
+    "হে আল্লাহ! আপনি শান্তিময় এবং আপনার কাছ থেকেই শান্তি আসে। হে মহিমা ও সম্মানের অধিকারী, আপনি বরকতময়।"
+   ]
+  },
+  "src": "Sahih Muslim 591"
+ },
+ "tasbih": {
+  "ar": [
+   "سُبْحَانَ اللَّهِ"
+  ],
+  "tr": [
+   "Subḥānallāh"
+  ],
+  "mean": {
+   "en": [
+    "Glory be to Allah."
+   ],
+   "ms": [
+    "Maha Suci Allah."
+   ],
+   "id": [
+    "Mahasuci Allah."
+   ],
+   "fr": [
+    "Gloire à Allah."
+   ],
+   "es": [
+    "Gloria a Alá."
+   ],
+   "de": [
+    "Gepriesen sei Allah."
+   ],
+   "tr": [
+    "Allah’ı tenzih ederim."
+   ],
+   "ru": [
+    "Пречист Аллах."
+   ],
+   "zh": [
+    "讚真主清淨。"
+   ],
+   "ur": [
+    "اللہ پاک ہے۔"
+   ],
+   "bn": [
+    "আল্লাহ পবিত্র।"
+   ]
+  },
+  "src": "Sahih al-Bukhari 843"
+ },
+ "tahmid": {
+  "ar": [
+   "الْحَمْدُ لِلَّهِ"
+  ],
+  "tr": [
+   "Al-ḥamdu lillāh"
+  ],
+  "mean": {
+   "en": [
+    "All praise is for Allah."
+   ],
+   "ms": [
+    "Segala puji bagi Allah."
+   ],
+   "id": [
+    "Segala puji bagi Allah."
+   ],
+   "fr": [
+    "Louange à Allah."
+   ],
+   "es": [
+    "Alabado sea Alá."
+   ],
+   "de": [
+    "Alles Lob gebührt Allah."
+   ],
+   "tr": [
+    "Hamd Allah’a mahsustur."
+   ],
+   "ru": [
+    "Хвала Аллаху."
+   ],
+   "zh": [
+    "一切讚頌全歸真主。"
+   ],
+   "ur": [
+    "تمام تعریف اللہ کے لیے ہے۔"
+   ],
+   "bn": [
+    "সকল প্রশংসা আল্লাহর জন্য।"
+   ]
+  },
+  "src": "Sahih al-Bukhari 843"
+ },
+ "takbir33": {
+  "ar": [
+   "اللَّهُ أَكْبَرُ"
+  ],
+  "tr": [
+   "Allāhu akbar"
+  ],
+  "mean": {
+   "en": [
+    "Allah is the Greatest."
+   ],
+   "ms": [
+    "Allah Maha Besar."
+   ],
+   "id": [
+    "Allah Mahabesar."
+   ],
+   "fr": [
+    "Allah est le Plus Grand."
+   ],
+   "es": [
+    "Alá es el Más Grande."
+   ],
+   "de": [
+    "Allah ist der Größte."
+   ],
+   "tr": [
+    "Allah en büyüktür."
+   ],
+   "ru": [
+    "Аллах велик."
+   ],
+   "zh": [
+    "真主至大。"
+   ],
+   "ur": [
+    "اللہ سب سے بڑا ہے۔"
+   ],
+   "bn": [
+    "আল্লাহ সবচেয়ে মহান।"
+   ]
+  },
+  "src": "Sahih al-Bukhari 843"
+ },
+ "tahlil": {
+  "ar": [
+   "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ"
+  ],
+  "tr": [
+   "Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ‘alā kulli shay’in qadīr"
+  ],
+  "mean": {
+   "en": [
+    "There is no god but Allah alone, without partner. His is the dominion and His is the praise, and He has power over all things."
+   ],
+   "ms": [
+    "Tiada Tuhan melainkan Allah semata-mata, tiada sekutu bagi-Nya. Bagi-Nya kerajaan dan bagi-Nya segala puji, dan Dia Maha Berkuasa atas segala sesuatu."
+   ],
+   "id": [
+    "Tidak ada tuhan selain Allah semata, tidak ada sekutu bagi-Nya. Milik-Nya kerajaan dan bagi-Nya segala puji, dan Dia Mahakuasa atas segala sesuatu."
+   ],
+   "fr": [
+    "Il n’y a de divinité qu’Allah, Seul, sans associé. À Lui la royauté, à Lui la louange, et Il est capable de toute chose."
+   ],
+   "es": [
+    "No hay más dios que Alá, Único, sin copartícipe. Suya es la soberanía y Suya la alabanza, y tiene poder sobre todas las cosas."
+   ],
+   "de": [
+    "Es gibt keinen Gott außer Allah allein, Er hat keinen Partner. Ihm gehört die Herrschaft und Ihm gebührt das Lob, und Er hat Macht über alle Dinge."
+   ],
+   "tr": [
+    "Allah’tan başka ilah yoktur, O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır ve O’nun gücü her şeye yeter."
+   ],
+   "ru": [
+    "Нет божества, кроме одного Аллаха, у Которого нет сотоварища. Ему принадлежит власть и Ему хвала, и Он способен на всякую вещь."
+   ],
+   "zh": [
+    "除真主外，別無應受崇拜的，他獨一無偶。國權歸他，讚頌歸他，他對萬事是全能的。"
+   ],
+   "ur": [
+    "اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔ اسی کی بادشاہی ہے اور اسی کے لیے تعریف ہے، اور وہ ہر چیز پر قادر ہے۔"
+   ],
+   "bn": [
+    "আল্লাহ ছাড়া কোনো ইলাহ নেই, তিনি একক, তাঁর কোনো শরিক নেই। রাজত্ব তাঁরই, প্রশংসাও তাঁরই, এবং তিনি সবকিছুর উপর ক্ষমতাবান।"
+   ]
+  },
+  "src": "Sahih Muslim 597"
+ },
+ "ainni": {
+  "ar": [
+   "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ"
+  ],
+  "tr": [
+   "Allāhumma a‘innī ‘alā dhikrika wa shukrika wa ḥusni ‘ibādatik"
+  ],
+  "mean": {
+   "en": [
+    "O Allah, help me to remember You, to thank You, and to worship You well."
+   ],
+   "ms": [
+    "Ya Allah, bantulah aku untuk mengingati-Mu, bersyukur kepada-Mu dan beribadah kepada-Mu dengan sebaik-baiknya."
+   ],
+   "id": [
+    "Ya Allah, tolonglah aku untuk mengingat-Mu, bersyukur kepada-Mu, dan beribadah kepada-Mu dengan baik."
+   ],
+   "fr": [
+    "Ô Allah, aide-moi à T’évoquer, à Te remercier et à T’adorer de la meilleure façon."
+   ],
+   "es": [
+    "¡Oh, Alá! Ayúdame a recordarte, a agradecerte y a adorarte de la mejor manera."
+   ],
+   "de": [
+    "O Allah, hilf mir, Deiner zu gedenken, Dir zu danken und Dir auf beste Weise zu dienen."
+   ],
+   "tr": [
+    "Allah’ım, Seni anmak, Sana şükretmek ve Sana güzelce ibadet etmek için bana yardım et."
+   ],
+   "ru": [
+    "О Аллах, помоги мне поминать Тебя, благодарить Тебя и наилучшим образом поклоняться Тебе."
+   ],
+   "zh": [
+    "真主啊！求你幫助我記念你、感謝你，並以最好的方式崇拜你。"
+   ],
+   "ur": [
+    "اے اللہ! اپنے ذکر، اپنے شکر اور اپنی اچھی عبادت پر میری مدد فرما۔"
+   ],
+   "bn": [
+    "হে আল্লাহ! আপনাকে স্মরণ করতে, আপনার শোকর আদায় করতে এবং সুন্দরভাবে আপনার ইবাদত করতে আমাকে সাহায্য করুন।"
+   ]
+  },
+  "src": "Sunan Abi Dawud 1522"
  }
 }

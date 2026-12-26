@@ -107,9 +107,14 @@ export function PrayerScreen({ steps, s, set, t, onEnd }: { steps: Step[]; s: Se
   }
 
   /* Time turns pages only while the body keeps its position. It never moves on to the next position. */
-  const timed = s.timed && !!ready && !step.start && !step.done && (p < count - 1 || steps[at.i + 1]?.cls === step.cls)
-  const pageMs = 2000 + ((page ? page.reduce((a, u) => a + words(u.ar).length, 0) : 4) / s.pace) * 60000
+  const timed = s.timed && !(step.after && step.times) && !!ready && !step.start && !step.done && (p < count - 1 || steps[at.i + 1]?.cls === step.cls)
   const nextRef = useRef(next); nextRef.current = next
+  // A repeated tasbih counts itself, one every second and a half. With the timer off, only the number of times shows.
+  const counting = s.timed && !!step.after && !!step.times && !!ready
+  const [said, setSaid] = useState(1)
+  useEffect(() => { setSaid(1); if (!counting) return; const id = setInterval(() => setSaid((n) => n + 1), 1500); return () => clearInterval(id) }, [counting, at.i])
+  useEffect(() => { if (counting && said > step.times!) nextRef.current() }, [counting, said, step])
+  const pageMs = 2000 + ((page ? page.reduce((a, u) => a + words(u.ar).length, 0) : 4) / s.pace) * 60000
   useEffect(() => {
     if (!timed) return
     const id = setTimeout(() => nextRef.current(), pageMs)
@@ -152,7 +157,7 @@ export function PrayerScreen({ steps, s, set, t, onEnd }: { steps: Step[]; s: Se
             <div id="pos"><div><h1 tabIndex={-1}>{step.name}</h1><span>{step.sub}</span></div><Figure pose={step.pose} color="var(--pg-ink)" edge="var(--pg)" /></div>
           </header>
           <main id="main">
-            <div id="say">{(step.units && step.move ? <>{t('asMove')} <em lang="ar-Latn">Allāhu akbar</em>{step.times && <> · <em>{t('times', { n: step.times })}</em></>}</> : '\u00a0')}</div>
+            <div id="say">{(step.units && step.move ? <>{t('asMove')} <em lang="ar-Latn">Allāhu akbar</em>{step.times && <> · <em>{t('times', { n: step.times })}</em></>}</> : step.times ? <em className="tabular-nums">{counting ? <bdi dir="ltr">{Math.min(said, step.times)} / {step.times}</bdi> : t('times', { n: step.times })}</em> : '\u00a0')}</div>
             <div id="text" ref={text}>{slides.map((x) => <div key={x.key} className={`slide ${x.role} ${x.dir}`} aria-hidden={x.role === 'out'} dangerouslySetInnerHTML={{ __html: x.html }} />)}</div>
             <div id="probe" ref={probe} aria-hidden="true" />
           </main>
