@@ -6,7 +6,8 @@
 	root * /srv
 	encode zstd gzip
 	# Files in assets/ carry a hash in their name. Everything else is checked for a newer version each time.
-	header Cache-Control no-cache
+	@rest not path /assets/*
+	header @rest Cache-Control no-cache
 	header /assets/* Cache-Control "public, max-age=31536000, immutable"
 	header X-Content-Type-Options nosniff
 	header Referrer-Policy no-referrer
