@@ -144,10 +144,12 @@ export function Spot({ pose }: { pose: Pose }) {
   )
 }
 
+/** Where the floor begins in a doorway to a solat, with room below it for the name. */
+export const horizon = (h: number) => Math.min(h * .68, h - 3.5 * parseFloat(getComputedStyle(document.documentElement).fontSize))
 const SUN: Record<string, [number, number]> = { zohor: [.5, .24], asar: [.72, .28], maghrib: [.5, .57] }
 /** A doorway to one solat, with the sun or the moon where it stands at that time. Draws the sky named by data-sky on its button. */
 export function SolatDoor({ id: solat }: { id: string }) {
-  const [ref, { w, h }] = useSize<HTMLDivElement>(), id = useId(), a = arch(w / 2, w / 2 - 2.5, Math.min(h * .44, w * .9), 3, h - 2), sun = SUN[solat], low = Math.min(h * .68, h - 3.5 * parseFloat(getComputedStyle(document.documentElement).fontSize)), k = Math.min(w, h * .85)
+  const [ref, { w, h }] = useSize<HTMLDivElement>(), id = useId(), a = arch(w / 2, w / 2 - 2.5, Math.min(h * .44, w * .9), 3, h - 2), sun = SUN[solat], low = horizon(h), k = Math.min(w, h * .85)
   return (
     <div ref={ref} aria-hidden="true" className="absolute inset-0 -z-10 rounded-t-[45%] group-hover:brightness-115 group-focus-visible:ring-[3px] group-focus-visible:ring-ring">
       {w > 0 && <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} className="block">
