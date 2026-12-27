@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent, type RefObject } from 'react'
+import { ChevronLeftIcon, ChevronRightIcon, MenuIcon, XIcon } from 'lucide-react'
 import { Figure } from '@/components/Figure'
 import { ScaleButtons } from '@/components/ScaleButtons'
 import { cameraText } from '@/components/CameraTest'
@@ -41,8 +42,9 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
   const [counts, setCounts] = useState<number[] | null>(null)
   const [warn, setWarn] = useState('')
   const [eye, setEye] = useState({ text: '', on: false })
-  const [tools, setTools] = useState(true)
-  const text = useRef<HTMLDivElement>(null), probe = useRef<HTMLDivElement>(null), main = useRef<HTMLElement>(null), hide = useRef(0)
+  const [pointer, setPointer] = useState(true) // hides the resting mouse pointer, nothing else
+  const [menu, setMenu] = useState(false)
+  const text = useRef<HTMLDivElement>(null), probe = useRef<HTMLDivElement>(null), main = useRef<HTMLElement>(null), hide = useRef(0), menuButton = useRef<HTMLButtonElement>(null), panel = useRef<HTMLElement>(null)
   const step = steps[at.i], N = steps[steps.length - 1].r
   const opts = useMemo(() => ({ translit: s.translit, meaning: s.meaning, scale: s.scale }), [s.translit, s.meaning, s.scale])
 
@@ -78,13 +80,16 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
   const total = counts?.reduce((a, b) => a + b, 0), slide = counts && counts.slice(0, at.i).reduce((a, b) => a + b, 0) + p + 1
 
   /* moving */
-  const go = useCallback((i: number, page = 0) => { setWarn(''); setAt({ i: Math.max(0, Math.min(steps.length - 1, i)), p: page }) }, [steps])
+  const go = useCallback((i: number, page = 0) => { setWarn(''); setMenu(false); setAt({ i: Math.max(0, Math.min(steps.length - 1, i)), p: page }) }, [steps])
   const order = at.i * 10000 + p, html = step.units ? (page ? pageHtml(page, ready!.size, step, opts) : '') : `<div class="title">${esc(step.name)}</div><p>${esc(step.sub)}</p>`
   const slides = useSlides(order, html)
   const next = useCallback(() => { if (step.done) onEnd(); else if (p < count - 1) setAt({ i: at.i, p: p + 1 }); else go(at.i + 1) }, [step, p, count, at.i, go, onEnd])
   const back = useCallback(() => { if (p > 0) setAt({ i: at.i, p: p - 1 }); else if (at.i > 0) go(at.i - 1, LAST) }, [p, at.i, go])
-  const showTools = useCallback(() => { setTools(true); clearTimeout(hide.current); hide.current = window.setTimeout(() => setTools(false), 3000) }, [])
-  useEffect(() => { showTools(); return () => clearTimeout(hide.current) }, [showTools])
+  const showPointer = useCallback(() => { setPointer(true); clearTimeout(hide.current); hide.current = window.setTimeout(() => setPointer(false), 3000) }, [])
+  useEffect(() => { showPointer(); return () => clearTimeout(hide.current) }, [showPointer])
+
+  useEffect(() => { if (menu) panel.current?.querySelector('button')?.focus() }, [menu])
+  const closeMenu = useCallback(() => { setMenu(false); menuButton.current?.focus() }, [])
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -92,19 +97,18 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
       const onButton = (document.activeElement as HTMLElement | null)?.matches?.('button:focus-visible')
       if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key) || ([' ', 'Enter'].includes(e.key) && !onButton)) { e.preventDefault(); next() }
       else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); back() }
-      else if (e.key === 'Escape') onEnd()
+      else if (e.key === 'Escape') { if (menu) closeMenu(); else onEnd() }
     }
     addEventListener('keydown', key)
     return () => removeEventListener('keydown', key)
-  }, [next, back, onEnd])
+  }, [next, back, onEnd, menu, closeMenu])
 
   const click = (e: MouseEvent) => {
     const on = e.target as Element, touch = (e.nativeEvent as globalThis.PointerEvent).pointerType === 'touch'
     if (on.closest('button')) return
-    // By touch, the cards beside the reading bring up the buttons. Tapping the reading only moves on, so nothing covers it.
-    if (touch && on.closest('#info')) { showTools(); return }
+    if (menu) { setMenu(false); return }
+    if (touch && on.closest('#info')) return // a finger that just missed a button
     if (s.bigButtons) return // with large buttons, a stray click moves nothing
-    if (touch) setTools(false)
     const r = main.current!.getBoundingClientRect(), y = (e.clientY - r.top) / r.height
     const x = s.rot === 90 ? y : s.rot === 270 ? 1 - y : (e.clientX - r.left) / r.width
     if (touch && x < .22) back(); else next()
@@ -152,12 +156,14 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
   const full = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}) }
   return (
     <div id="pray" onClick={click} onContextMenu={(e) => { e.preventDefault(); if ((e.nativeEvent as globalThis.PointerEvent).pointerType !== 'touch') back() }}
-      onPointerMove={(e: PointerEvent) => { if (e.pointerType === 'mouse' && Math.abs(e.movementX) + Math.abs(e.movementY) > 1) showTools() }}>
-      <div id="stage" data-rot={s.rot} data-step={at.i} data-page={p} data-pages={count} className={tools || s.bigButtons ? 'show' : ''} style={{ '--k': s.scale } as React.CSSProperties}>
+      onPointerMove={(e: PointerEvent) => { if (e.pointerType === 'mouse' && Math.abs(e.movementX) + Math.abs(e.movementY) > 1) showPointer() }}>
+      <div id="stage" data-rot={s.rot} data-step={at.i} data-page={p} data-pages={count} className={pointer || s.bigButtons ? 'show' : ''} style={{ '--k': s.scale } as React.CSSProperties}>
         <p className="sr-only" role="status">{`${t('rakaatN', { n: step.r })} ${t('ofN', { n: N })}. ${step.name}, ${step.sub}.${slide ? ` ${t('page', { a: slide, b: total! })}.` : ''}`}</p>
         <div id="deck">
           <aside id="info" aria-label={t('rakaat')}>
-            <div id="count" className="card" dir="ltr" role="group" aria-label={`${t('rakaatN', { n: step.r })} ${t('ofN', { n: N })}`}><span id="big">{step.r}<small>/{N}</small></span><div><div>{t('rakaat')}</div><div id="dots">{Array.from({ length: N }, (_, k) => <i key={k} className={step.done || k + 1 < step.r ? 'on' : k + 1 === step.r ? 'now' : ''} />)}</div></div></div>
+            <div id="count" className="card" dir="ltr" role="group" aria-label={`${t('rakaatN', { n: step.r })} ${t('ofN', { n: N })}`}><span id="big">{step.r}<small>/{N}</small></span>
+              <button id="menu" ref={menuButton} aria-label={t('menu')} title={t('menu')} aria-expanded={menu} aria-controls="tools" onClick={() => setMenu(!menu)}><MenuIcon aria-hidden="true" /></button>
+              <div><div>{t('rakaat')}</div><div id="dots">{Array.from({ length: N }, (_, k) => <i key={k} className={step.done || k + 1 < step.r ? 'on' : k + 1 === step.r ? 'now' : ''} />)}</div></div></div>
             <div id="pos" className="card">
               <Figure pose={step.pose} color="var(--pg-ink)" edge="var(--pg-card)" />
               <div><h1 tabIndex={-1}>{step.name}</h1><span>{step.sub}</span>
@@ -165,7 +171,11 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
               </div>
             </div>
             <div id="foot" className="card">
-              <span id="slide" dir="ltr" className="tabular-nums" aria-label={slide ? t('page', { a: slide, b: total! }) : undefined}>{slide ? `${slide} / ${total}` : ''}</span>
+              <div id="pager" dir="ltr">
+                {!s.bigButtons && <button aria-label={t('back')} title={t('back')} onClick={back}><ChevronLeftIcon aria-hidden="true" /></button>}
+                <span id="slide" className="tabular-nums" aria-label={slide ? t('page', { a: slide, b: total! }) : undefined}>{slide ? `${slide} / ${total}` : ''}</span>
+                {!s.bigButtons && <button aria-label={t('next')} title={t('next')} onClick={next}><ChevronRightIcon aria-hidden="true" /></button>}
+              </div>
               {s.camera && <span id="eye" className={eye.on ? 'on' : ''}>{eye.text}</span>}
               <ScaleButtons scale={s.scale} set={set} t={t} />
             </div>
@@ -174,12 +184,12 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
             <div id="text" ref={text}>{slides.map((x) => <div key={x.key} className={`slide ${x.role} ${x.dir}`} aria-hidden={x.role === 'out'} dangerouslySetInnerHTML={{ __html: x.html }} />)}</div>
             <div id="probe" ref={probe} aria-hidden="true" />
           </main>
-          {(tools || !s.bigButtons) && <nav id="tools" aria-label={t('looks')}>
-            {!s.bigButtons && <><button onClick={back}>{t('back')}</button><button onClick={next}>{t('next')}</button></>}
+          {menu && <nav id="tools" ref={panel} aria-label={t('menu')}>
             <button onClick={() => set((o) => ({ look: ({ light: 'dark', dark: 'pure', pure: 'light' } as const)[o.look] }))}>{t('colours')}</button>
             <button onClick={() => set((o) => ({ rot: ({ 0: 90, 90: 270, 270: 0 } as const)[o.rot] }))}>{t('turnScreen')}</button>
-            <button onClick={full}>{t('fullScreen')}</button>
-            {!s.bigButtons && <button onClick={onEnd}>{t('end')}</button>}
+            <button onClick={() => { full(); setMenu(false) }}>{t('fullScreen')}</button>
+            <button onClick={onEnd}>{t('end')}</button>
+            <button onClick={closeMenu}><XIcon aria-hidden="true" />{t('close')}</button>
           </nav>}
           {s.bigButtons && <nav id="nav" aria-label={t('moves')}><button onClick={back}>{t('back')}</button><button className="go" onClick={next}>{step.done ? t('end') : t('next')}</button><button onClick={onEnd}>{t('end')}</button></nav>}
         </div>
