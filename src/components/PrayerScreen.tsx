@@ -42,7 +42,7 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
   const [warn, setWarn] = useState('')
   const [eye, setEye] = useState({ text: '', on: false })
   const [tools, setTools] = useState(true)
-  const text = useRef<HTMLDivElement>(null), probe = useRef<HTMLDivElement>(null), stage = useRef<HTMLDivElement>(null), hide = useRef(0)
+  const text = useRef<HTMLDivElement>(null), probe = useRef<HTMLDivElement>(null), main = useRef<HTMLElement>(null), hide = useRef(0)
   const step = steps[at.i], N = steps[steps.length - 1].r
   const opts = useMemo(() => ({ translit: s.translit, meaning: s.meaning, scale: s.scale }), [s.translit, s.meaning, s.scale])
 
@@ -101,11 +101,11 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
   const click = (e: MouseEvent) => {
     const on = e.target as Element, touch = (e.nativeEvent as globalThis.PointerEvent).pointerType === 'touch'
     if (on.closest('button')) return
-    // By touch, the lines above and below the reading bring up the buttons. Tapping the reading only moves on, so nothing covers it.
-    if (touch && on.closest('#top, #foot')) { showTools(); return }
+    // By touch, the cards beside the reading bring up the buttons. Tapping the reading only moves on, so nothing covers it.
+    if (touch && on.closest('#info')) { showTools(); return }
     if (s.bigButtons) return // with large buttons, a stray click moves nothing
     if (touch) setTools(false)
-    const r = stage.current!.getBoundingClientRect(), y = (e.clientY - r.top) / r.height
+    const r = main.current!.getBoundingClientRect(), y = (e.clientY - r.top) / r.height
     const x = s.rot === 90 ? y : s.rot === 270 ? 1 - y : (e.clientX - r.left) / r.width
     if (touch && x < .22) back(); else next()
   }
@@ -153,35 +153,37 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
   return (
     <div id="pray" onClick={click} onContextMenu={(e) => { e.preventDefault(); if ((e.nativeEvent as globalThis.PointerEvent).pointerType !== 'touch') back() }}
       onPointerMove={(e: PointerEvent) => { if (e.pointerType === 'mouse' && Math.abs(e.movementX) + Math.abs(e.movementY) > 1) showTools() }}>
-      <div id="stage" ref={stage} data-rot={s.rot} data-step={at.i} data-page={p} data-pages={count} className={tools || s.bigButtons ? 'show' : ''} style={{ '--k': s.scale } as React.CSSProperties}>
+      <div id="stage" data-rot={s.rot} data-step={at.i} data-page={p} data-pages={count} className={tools || s.bigButtons ? 'show' : ''} style={{ '--k': s.scale } as React.CSSProperties}>
         <p className="sr-only" role="status">{`${t('rakaatN', { n: step.r })} ${t('ofN', { n: N })}. ${step.name}, ${step.sub}.${slide ? ` ${t('page', { a: slide, b: total! })}.` : ''}`}</p>
         <div id="deck">
-          <header id="top">
-            <div id="count" dir="ltr" role="group" aria-label={`${t('rakaatN', { n: step.r })} ${t('ofN', { n: N })}`}><span id="big">{step.r}<small>/{N}</small></span><div><div>{t('rakaat')}</div><div id="dots">{Array.from({ length: N }, (_, k) => <i key={k} className={step.done || k + 1 < step.r ? 'on' : k + 1 === step.r ? 'now' : ''} />)}</div></div></div>
-            <div id="pos"><div><h1 tabIndex={-1}>{step.name}</h1><span>{step.sub}</span></div><Figure pose={step.pose} color="var(--pg-ink)" edge="var(--pg)" /></div>
-          </header>
-          <main id="main">
-            <div id="say">{(step.units && step.move ? <>{t('asMove')} <em lang="ar-Latn">Allāhu akbar</em>{step.times && <> · <em>{t('times', { n: step.times })}</em></>}</> : step.times ? <em className="tabular-nums">{counting ? <bdi dir="ltr">{Math.min(said, step.times)} / {step.times}</bdi> : t('times', { n: step.times })}</em> : '\u00a0')}</div>
-            <div id="text" ref={text}>{slides.map((x) => <div key={x.key} className={`slide ${x.role} ${x.dir}`} aria-hidden={x.role === 'out'} dangerouslySetInnerHTML={{ __html: x.html }} />)}</div>
-            <div id="probe" ref={probe} aria-hidden="true" />
-          </main>
-          <div>
-            <footer id="foot">
+          <aside id="info" aria-label={t('rakaat')}>
+            <div id="count" className="card" dir="ltr" role="group" aria-label={`${t('rakaatN', { n: step.r })} ${t('ofN', { n: N })}`}><span id="big">{step.r}<small>/{N}</small></span><div><div>{t('rakaat')}</div><div id="dots">{Array.from({ length: N }, (_, k) => <i key={k} className={step.done || k + 1 < step.r ? 'on' : k + 1 === step.r ? 'now' : ''} />)}</div></div></div>
+            <div id="pos" className="card">
+              <Figure pose={step.pose} color="var(--pg-ink)" edge="var(--pg-card)" />
+              <div><h1 tabIndex={-1}>{step.name}</h1><span>{step.sub}</span>
+                <p id="say">{step.units && step.move ? <>{t('asMove')} <em lang="ar-Latn">Allāhu akbar</em>{step.times && <> · <em>{t('times', { n: step.times })}</em></>}</> : step.times ? <em className="tabular-nums">{counting ? <bdi dir="ltr">{Math.min(said, step.times)} / {step.times}</bdi> : t('times', { n: step.times })}</em> : null}</p>
+              </div>
+            </div>
+            <div id="foot" className="card">
               <span id="slide" dir="ltr" className="tabular-nums" aria-label={slide ? t('page', { a: slide, b: total! }) : undefined}>{slide ? `${slide} / ${total}` : ''}</span>
               {s.camera && <span id="eye" className={eye.on ? 'on' : ''}>{eye.text}</span>}
               <ScaleButtons scale={s.scale} set={set} t={t} />
-            </footer>
-            {s.bigButtons && <nav id="nav" aria-label={t('moves')}><button onClick={back}>{t('back')}</button><button className="go" onClick={next}>{step.done ? t('end') : t('next')}</button><button onClick={onEnd}>{t('end')}</button></nav>}
-          </div>
+            </div>
+          </aside>
+          <main id="main" ref={main}>
+            <div id="text" ref={text}>{slides.map((x) => <div key={x.key} className={`slide ${x.role} ${x.dir}`} aria-hidden={x.role === 'out'} dangerouslySetInnerHTML={{ __html: x.html }} />)}</div>
+            <div id="probe" ref={probe} aria-hidden="true" />
+          </main>
+          {(tools || !s.bigButtons) && <nav id="tools" aria-label={t('looks')}>
+            {!s.bigButtons && <><button onClick={back}>{t('back')}</button><button onClick={next}>{t('next')}</button></>}
+            <button onClick={() => set((o) => ({ look: ({ light: 'dark', dark: 'pure', pure: 'light' } as const)[o.look] }))}>{t('colours')}</button>
+            <button onClick={() => set((o) => ({ rot: ({ 0: 90, 90: 270, 270: 0 } as const)[o.rot] }))}>{t('turnScreen')}</button>
+            <button onClick={full}>{t('fullScreen')}</button>
+            {!s.bigButtons && <button onClick={onEnd}>{t('end')}</button>}
+          </nav>}
+          {s.bigButtons && <nav id="nav" aria-label={t('moves')}><button onClick={back}>{t('back')}</button><button className="go" onClick={next}>{step.done ? t('end') : t('next')}</button><button onClick={onEnd}>{t('end')}</button></nav>}
         </div>
         {warn && <div id="warn" role="alert">{warn}</div>}
-        {(tools || !s.bigButtons) && <nav id="tools" aria-label={t('looks')}>
-          {!s.bigButtons && <><button onClick={back}>{t('back')}</button><button onClick={next}>{t('next')}</button></>}
-          <button onClick={() => set((o) => ({ look: ({ light: 'dark', dark: 'pure', pure: 'light' } as const)[o.look] }))}>{t('colours')}</button>
-          <button onClick={() => set((o) => ({ rot: ({ 0: 90, 90: 270, 270: 0 } as const)[o.rot] }))}>{t('turnScreen')}</button>
-          <button onClick={full}>{t('fullScreen')}</button>
-          {!s.bigButtons && <button onClick={onEnd}>{t('end')}</button>}
-        </nav>}
       </div>
     </div>
   )
