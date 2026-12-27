@@ -116,9 +116,11 @@ export function Skyline({ masjid, className, size, stars = 90 }: { masjid: Masji
   )
 }
 
-/** The sky of one rakaat or solat, seen through a doorway. It fills its parent. */
+/** How deep the pointed part of a doorway is. */
+export const rise = (w: number, h: number) => Math.min(197, w * .44, h * .38)
+/** The sky of one rakaat, seen through a doorway. It fills its parent. */
 export function Doorway({ seed, className }: { seed: number; className?: string }) {
-  const [ref, { w, h }] = useSize<HTMLDivElement>(), id = useId(), spring = Math.min(197, w * .44)
+  const [ref, { w, h }] = useSize<HTMLDivElement>(), id = useId(), spring = rise(w, h)
   return (
     <div ref={ref} aria-hidden="true" className={cn('absolute inset-0 -z-10', className)}>
       {w > 0 && <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} className="block">
@@ -145,7 +147,7 @@ export function Spot({ pose }: { pose: Pose }) {
 const SUN: Record<string, [number, number]> = { zohor: [.5, .24], asar: [.72, .28], maghrib: [.5, .57] }
 /** A doorway to one solat, with the sun or the moon where it stands at that time. Draws the sky named by data-sky on its button. */
 export function SolatDoor({ id: solat }: { id: string }) {
-  const [ref, { w, h }] = useSize<HTMLDivElement>(), id = useId(), a = arch(w / 2, w / 2 - 2.5, Math.min(h * .44, w * .9), 3, h - 2), sun = SUN[solat], low = h * .68
+  const [ref, { w, h }] = useSize<HTMLDivElement>(), id = useId(), a = arch(w / 2, w / 2 - 2.5, Math.min(h * .44, w * .9), 3, h - 2), sun = SUN[solat], low = Math.min(h * .68, h - 3.5 * parseFloat(getComputedStyle(document.documentElement).fontSize)), k = Math.min(w, h * .85)
   return (
     <div ref={ref} aria-hidden="true" className="absolute inset-0 -z-10 rounded-t-[45%] group-hover:brightness-115 group-focus-visible:ring-[3px] group-focus-visible:ring-ring">
       {w > 0 && <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} className="block">
@@ -153,7 +155,7 @@ export function SolatDoor({ id: solat }: { id: string }) {
         <g clipPath={`url(#${id}c)`}>
           <rect width={w} height={h} fill={`url(#${id}s)`} /><Stars w={w} h={h * .5} n={Math.round(w / 8)} seed={solat.length * 31 + 232} />
           {solat === 'isyak' && <path d={`M${w * .53} ${h * .14}a${w * .085} ${w * .085} 0 1 0 ${w * .05} ${w * .115}a${w * .075} ${w * .075} 0 0 1 ${-w * .05} ${-w * .115}`} fill="#fff" />}
-          {sun && <g fill={solat === 'zohor' ? '#fff' : solat === 'asar' ? '#fff0c4' : '#ffe3a6'}><circle cx={w * sun[0]} cy={h * sun[1]} r={w * .17} opacity=".25" /><circle cx={w * sun[0]} cy={h * sun[1]} r={w * .095} /></g>}
+          {sun && <g fill={solat === 'zohor' ? '#fff' : solat === 'asar' ? '#fff0c4' : '#ffe3a6'}><circle cx={w * sun[0]} cy={h * sun[1]} r={k * .15} opacity=".25" /><circle cx={w * sun[0]} cy={h * sun[1]} r={k * .085} /></g>}
           <rect y={low} width={w} height={h - low} fill="#0c1226" /><path d={`M${w * .3} ${low}H${w * .7}L${w} ${h}H0Z`} opacity=".12" style={{ fill: 'var(--s3)' }} />
         </g>
         <path d={a} fill="none" style={{ stroke: 'var(--door, var(--line))', strokeWidth: 'var(--door-w, 2)' }} />

@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
+import { Tiles } from '@/components/Pages'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { SURAHS, surahOf, type Pick } from '@/lib/solat'
@@ -17,8 +18,6 @@ export function SurahPicker({ rakaat, current, onPick, onClose, t }: { rakaat: n
   const [from, setFrom] = useState(String(current?.a ?? 1))
   const [to, setTo] = useState(String(current?.b ?? 1))
   const key = plain(q), hits = key ? SURAHS.filter((s) => String(s.n) === key || plain(s.name).includes(key)) : SORTED
-  const list = useRef<HTMLDivElement>(null)
-  useEffect(() => { list.current?.querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'center' }) }, []) // open at the surah in use
   const use = () => {
     const max = surahOf(n!).count, clamp = (v: string) => Math.min(max, Math.max(1, Math.round(+v) || 1))
     const a = clamp(from), b = clamp(to)
@@ -26,22 +25,20 @@ export function SurahPicker({ rakaat, current, onPick, onClose, t }: { rakaat: n
   }
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent closeLabel={t('close')}>
-        <DialogTitle>{t('pickTitle', { n: rakaat })}</DialogTitle>
-        <Input id="q" type="search" autoComplete="off" placeholder={t('search')} aria-label={t('search')} value={q} onChange={(e) => setQ(e.target.value)} />
-        <div ref={list} className="h-[min(46vh,420px)] shrink overflow-auto">
-          {hits.map((s) => (
-            <button key={s.n} data-surah={s.n} aria-pressed={s.n === n} onClick={() => { setN(s.n); setFrom('1'); setTo(String(s.count)) }}
-              className={cn('grid min-h-13 w-full cursor-pointer grid-cols-[2.75rem_1fr_auto] items-center gap-2 rounded-xl px-3 text-start outline-none hover:bg-foreground/10 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset', s.n === n && 'bg-linear-to-r from-(--s0) to-(--s1) text-white inset-ring-2 inset-ring-ring')}>
-              <span>{s.n}</span><span className="font-bold">{s.name}<span className={cn('block text-sm font-normal', s.n !== n && 'text-soft')}>{t('ayat', { n: s.count })}</span></span><span lang="ar" className="font-quran text-2xl leading-relaxed">{s.ar}</span>
-            </button>
-          ))}
-          {!hits.length && <p className="py-4">{t('none')}</p>}
+      <DialogContent closeLabel={t('close')} className="h-[min(100dvh-24px,46rem)] short:gap-2">
+        <div className="flex shrink-0 flex-col gap-3 short:flex-row short:items-center short:pe-12">
+          <DialogTitle className="short:max-w-1/2 short:pe-2">{t('pickTitle', { n: rakaat })}</DialogTitle>
+          <Input id="q" type="search" autoComplete="off" placeholder={t('search')} aria-label={t('search')} value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
-        {n && <div className="flex flex-wrap items-end gap-3 border-t border-line pt-4">
-          <Label htmlFor="from" className="flex-col items-start gap-1">{t('from')}<Input id="from" type="number" inputMode="numeric" min={1} max={surahOf(n).count} className="w-24" value={from} onChange={(e) => setFrom(e.target.value)} /></Label>
-          <Label htmlFor="to" className="flex-col items-start gap-1">{t('to')}<Input id="to" type="number" inputMode="numeric" min={1} max={surahOf(n).count} className="w-24" value={to} onChange={(e) => setTo(e.target.value)} /></Label>
-          <Button id="use" className="min-h-12 flex-1" onClick={use}>{t('use', { s: surahOf(n).name })}</Button>
+        {hits.length ? <Tiles items={hits} minW={16} minH={3.4} gap={.3} at={Math.max(0, hits.findIndex((s) => s.n === n))} reset={key} t={t} render={(s) => (
+          <button key={s.n} data-surah={s.n} aria-pressed={s.n === n} onClick={() => { setN(s.n); setFrom('1'); setTo(String(s.count)) }}
+            className={cn('grid min-w-0 cursor-pointer grid-cols-[2rem_1fr_auto] items-center gap-2 rounded-xl px-3 text-start leading-tight outline-none hover:bg-foreground/10 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset', s.n === n && 'bg-linear-to-r from-(--s0) to-(--s1) text-white inset-ring-2 inset-ring-ring')}>
+            <span>{s.n}</span><span className="min-w-0 font-bold"><span className="line-clamp-1">{s.name}</span><span className={cn('block text-sm font-normal', s.n !== n && 'text-soft')}>{t('ayat', { n: s.count })}</span></span><span lang="ar" className="font-quran text-2xl leading-relaxed whitespace-nowrap">{s.ar}</span>
+          </button>)} /> : <p className="flex-1 py-4">{t('none')}</p>}
+        {n && <div className="flex shrink-0 flex-wrap items-end gap-3 border-t border-line pt-3">
+          <Label htmlFor="from" className="flex-col items-start gap-1 short:wide:flex-row short:wide:items-center short:wide:gap-2">{t('from')}<Input id="from" type="number" inputMode="numeric" min={1} max={surahOf(n).count} className="w-20" value={from} onChange={(e) => setFrom(e.target.value)} /></Label>
+          <Label htmlFor="to" className="flex-col items-start gap-1 short:wide:flex-row short:wide:items-center short:wide:gap-2">{t('to')}<Input id="to" type="number" inputMode="numeric" min={1} max={surahOf(n).count} className="w-20" value={to} onChange={(e) => setTo(e.target.value)} /></Label>
+          <Button id="use" className="min-h-12 flex-1 leading-tight" onClick={use}>{t('use', { s: surahOf(n).name })}</Button>
         </div>}
       </DialogContent>
     </Dialog>

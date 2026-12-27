@@ -8,7 +8,7 @@ import { Label } from '@/components/ui/label'
 import { NativeSelect } from '@/components/ui/native-select'
 import type { SetSettings, Settings } from '@/lib/settings'
 import type { T } from '@/lib/i18n'
-import type { SolatId } from '@/lib/solat'
+import { Tiles } from '@/components/Pages'
 import { autoMethod, deviceZone, guessPlace, loadCities, METHODS, solatTimes, type City } from '@/lib/times'
 import { cn } from '@/lib/utils'
 
@@ -27,24 +27,25 @@ export function useTimes(s: Settings, set: SetSettings) {
   return { got, now }
 }
 
-/** The next solat with a button to plan it, then the day's times. */
-export function SolatTimes({ s, t, lang, times: { got, now }, onPlan }: { s: Settings; t: T; lang: string; times: ReturnType<typeof useTimes>; onPlan: (id: SolatId) => void }) {
+type Times = ReturnType<typeof useTimes>
+/** The next solat and how long until then. */
+export function NextSolat({ t, lang, times: { got, now }, tall }: { t: T; lang: string; times: Times; tall?: boolean }) {
+  if (!got) return null
+  const [before, after] = t('nextIn', { s: '\u0000', d: span(+got.next.at - +now, lang) }).split('\u0000')
+  return <h2 id="nextSolat" className={cn('text-base wide:text-xl', tall && 'on-sky')}>{before}<strong className={cn('me-1 font-title leading-none', tall ? 'block text-4xl/[1.3] wide:text-5xl/[1.3]' : 'text-4xl wide:text-5xl')}>{t(got.next.id)}</strong>{after}</h2>
+}
+
+/** The day's times. */
+export function TimesList({ s, t, lang, times: { got } }: { s: Settings; t: T; lang: string; times: Times }) {
   if (!got) return null
   const clock = (d: Date) => new Intl.DateTimeFormat(locale(lang), { hour: 'numeric', minute: '2-digit', timeZone: s.place!.tz }).format(d)
-  const name = t(got.next.id), [before, after] = t('nextIn', { s: '\u0000', d: span(+got.next.at - +now, lang) }).split('\u0000')
   return (
-    <section aria-labelledby="times" className="grid gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <h2 id="times" className="text-base sm:text-xl">{before}<strong className="me-1 font-title text-[2.2rem] max-sm:block leading-none sm:text-[clamp(2.4rem,4.2vw,3.75rem)]">{name}</strong>{after}</h2>
-        <Button id="planNext" size="lg" onClick={() => onPlan(got.next.id as SolatId)}>{t('planS', { s: name })}</Button>
-      </div>
-      <ul aria-label={t('solatTimes')} className="grid grid-cols-[repeat(auto-fit,minmax(5.3rem,1fr))] gap-x-2 gap-y-1 sm:gap-x-3">
-        {got.today.map((day) => {
-          const next = day.id === got.next.id, x = next ? got.next : day // after Isyak, tomorrow's Subuh
-          return <li key={x.id} aria-current={next ? 'time' : undefined} className={cn('rounded-[10px] px-2.5 py-1.5 sm:px-4 sm:py-2.5', next && 'bg-secondary text-secondary-foreground')}><span className="block text-sm wrap-anywhere">{t(x.id)}</span><time dateTime={x.at.toISOString()} className={cn('block text-lg whitespace-nowrap tabular-nums lg:text-2xl', next && 'font-bold')}><bdi>{clock(x.at)}</bdi></time></li>
-        })}
-      </ul>
-    </section>
+    <ul aria-label={t('solatTimes')} className="grid grid-cols-[repeat(auto-fit,minmax(6rem,1fr))] gap-x-2 gap-y-1 wide:grid-cols-6 wide:gap-x-3">
+      {got.today.map((day) => {
+        const next = day.id === got.next.id, x = next ? got.next : day // after Isyak, tomorrow's Subuh
+        return <li key={x.id} aria-current={next ? 'time' : undefined} className={cn('min-w-0 rounded-[10px] px-2 py-0.5 leading-snug tall:py-1.5 wide:px-3', next && 'bg-secondary text-secondary-foreground')}><span className="block text-sm wrap-anywhere">{t(x.id)}</span><time dateTime={x.at.toISOString()} className={cn('block whitespace-nowrap tabular-nums wide:text-lg wide:tall:text-xl', next && 'font-bold')}><bdi>{clock(x.at)}</bdi></time></li>
+      })}
+    </ul>
   )
 }
 
@@ -64,15 +65,12 @@ export function PlaceDialog({ s, set, t, onClose }: { s: Settings; set: SetSetti
   }
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent closeLabel={t('close')}>
+      <DialogContent closeLabel={t('close')} className={cn('[&_label]:shrink-0', key.length > 1 && 'h-[min(100dvh-24px,40rem)]')}>
         <DialogTitle>{t('place')}</DialogTitle>
-        <Button variant="outline" className="min-h-12" onClick={here}><LocateFixedIcon aria-hidden="true" />{t('useHere')}</Button>
+        <Button variant="outline" onClick={here}><LocateFixedIcon aria-hidden="true" />{t('useHere')}</Button>
         {fail && <p role="alert" className="font-bold">{t('locFail')}</p>}
         <Input id="city" type="search" autoComplete="off" placeholder={t('findCity')} aria-label={t('findCity')} value={q} onChange={(e) => setQ(e.target.value)} />
-        {key.length > 1 && cities.length > 0 && <ul className="max-h-[34vh] shrink-0 overflow-auto">
-          {hits.map((c) => <li key={c.join()}><button data-city onClick={() => { set({ place: { name: c[0], lat: c[3], lng: c[4], tz: c[5] } }); onClose() }} className="flex min-h-12 w-full cursor-pointer flex-wrap items-center justify-between gap-x-4 rounded-xl px-3 py-1.5 text-start outline-none hover:bg-foreground/10 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset"><span className="font-bold">{c[0]}</span><span className="text-sm text-soft">{[c[1], c[2]].filter(Boolean).join(', ')}</span></button></li>)}
-          {!hits.length && <li className="py-3" role="status">{t('noCity')}</li>}
-        </ul>}
+        {key.length > 1 ? hits.length || !cities.length ? <Tiles items={hits} minW={15} minH={3.4} gap={.3} reset={key} t={t} render={(c) => <button key={c.join()} data-city onClick={() => { set({ place: { name: c[0], lat: c[3], lng: c[4], tz: c[5] } }); onClose() }} className="flex min-w-0 cursor-pointer flex-col justify-center rounded-xl px-3 text-start leading-tight outline-none hover:bg-foreground/10 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset"><span className="line-clamp-1 font-bold">{c[0]}</span><span className="line-clamp-1 text-sm text-soft">{[c[1], c[2]].filter(Boolean).join(', ')}</span></button>} /> : <p className="flex-1" role="status">{t('noCity')}</p> : <>
         <Label htmlFor="method" className="flex-col items-start gap-1.5">{t('method')}
           <NativeSelect id="method" value={s.method} onChange={(e) => set({ method: e.target.value })}>
             <option value="">{t('auto')}{s.place ? `: ${METHODS.find((m) => m.id === autoMethod(s.place!.tz))!.name}` : ''}</option>
@@ -81,6 +79,7 @@ export function PlaceDialog({ s, set, t, onClose }: { s: Settings; set: SetSetti
         </Label>
         <Label htmlFor="hanafi" className="min-h-11"><Checkbox id="hanafi" checked={s.hanafi} onCheckedChange={(v) => set({ hanafi: v === true })} />{t('hanafi')}</Label>
         <p className="text-sm leading-relaxed">{t('timesNote')}</p>
+        </>}
       </DialogContent>
     </Dialog>
   )

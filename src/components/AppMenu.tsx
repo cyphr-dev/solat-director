@@ -1,0 +1,40 @@
+import { useState } from 'react'
+import { MenuIcon } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { About, BuiltBy } from '@/components/About'
+import { LanguageDialog } from '@/components/LanguageDialog'
+import { ScaleButtons } from '@/components/ScaleButtons'
+import { SettingsDialog } from '@/components/SettingsDialog'
+import { PlaceDialog } from '@/components/SolatTimes'
+import { useInstall } from '@/lib/install'
+import { LANGUAGES } from '@/lib/solat'
+import type { SetSettings, Settings } from '@/lib/settings'
+import { ownName, type T } from '@/lib/i18n'
+
+/** Everything that isn't about the solat at hand, behind one button at the top of every page. */
+export function AppMenu({ s, set, t }: { s: Settings; set: SetSettings; t: T }) {
+  const [open, setOpen] = useState(false), [show, setShow] = useState<'lang' | 'place' | 'settings' | 'about' | null>(null), install = useInstall()
+  const close = () => setShow(null)
+  const row = (id: 'lang' | 'place' | 'settings' | 'about', name: string, now?: string) => (
+    <Button id={id} variant="ghost" className="w-full justify-between gap-4 px-3 text-start" onClick={() => { setOpen(false); setShow(id) }}><span>{name}</span>{now && <bdi className="min-w-0 truncate text-sm text-soft">{now}</bdi>}</Button>
+  )
+  return <>
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild><Button id="appMenu" variant="ghost" size="icon" className="size-[clamp(44px,2.75rem,56px)] border border-white/40 bg-[#0a1026]/50 text-white hover:bg-[#0a1026]/80" aria-label={t('menu')} title={t('menu')}><MenuIcon className="size-6" /></Button></PopoverTrigger>
+      <PopoverContent align="end" aria-label={t('menu')} className="max-h-(--radix-popover-content-available-height) w-[min(22rem,calc(100vw-24px))] overflow-auto rounded-2xl border-line p-2">
+        <div className="flex min-h-11 flex-wrap items-center justify-between ps-3">{t('textSize')}<ScaleButtons scale={s.scale} set={set} t={t} /></div>
+        {row('lang', t('language'), ownName(s.lang, LANGUAGES.find((l) => l.code === s.lang)!.name))}
+        {row('place', t('place'), s.place?.name)}
+        {row('settings', t('settings'))}
+        {row('about', t('behind'))}
+        {install && <Button id="install" variant="ghost" className="w-full justify-start px-3" onClick={install}>{t('install')}</Button>}
+        <p className="mt-1 border-t border-line px-3 pt-2.5 pb-1.5 text-sm"><BuiltBy t={t} /></p>
+      </PopoverContent>
+    </Popover>
+    {show === 'lang' && <LanguageDialog value={s.lang} onChange={(lang) => { set({ lang }); close() }} t={t} onClose={close} />}
+    {show === 'place' && <PlaceDialog s={s} set={set} t={t} onClose={close} />}
+    {show === 'settings' && <SettingsDialog s={s} set={set} t={t} onClose={close} />}
+    {show === 'about' && <About t={t} onClose={close} />}
+  </>
+}

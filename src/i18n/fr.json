@@ -170,5 +170,8 @@
  "pageTimer": "Minuterie des pages",
  "on": "Activé",
  "off": "Désactivé",
- "endSolat": "Terminer la prière"
+ "endSolat": "Terminer la prière",
+ "start": "Commencer la prière",
+ "choose": "Choisir une prière",
+ "settings": "Réglages"
 }

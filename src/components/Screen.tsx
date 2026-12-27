@@ -1,0 +1,48 @@
+import { useState, type ReactNode } from 'react'
+import { ArrowLeftIcon, Undo2Icon } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { NativeSelect } from '@/components/ui/native-select'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { AppMenu } from '@/components/AppMenu'
+import { Skyline } from '@/components/Hall'
+import type { Past } from '@/components/Pages'
+import { TODAY } from '@/lib/sky'
+import type { SetSettings, Settings } from '@/lib/settings'
+import type { Key, T } from '@/lib/i18n'
+
+/** Which part of a screen is open. The page buttons go on from one part to the next. */
+export function useParts<K extends Key>(ids: readonly K[], start: K, t: T) {
+  const [{ id, last }, open] = useState({ id: start, last: false }), i = Math.max(0, ids.indexOf(id))
+  const past: Past = { ...(i > 0 && { [-1]: { name: t(ids[i - 1]), go: () => open({ id: ids[i - 1], last: true }) } }), ...(i < ids.length - 1 && { 1: { name: t(ids[i + 1]), go: () => open({ id: ids[i + 1], last: false }) } }) }
+  return { part: ids[i], last, past, open: (id: K) => open({ id, last: false }) }
+}
+
+/** A page of the app that fills the display: its name under the sky, its parts, and room for one of them. */
+export function Screen<K extends string>({ title, note, parts, part, onPart, onBack, s, set, t, undo, children }: {
+  title: string; note?: string; parts: [K, string][]; part: K; onPart: (k: K) => void; onBack: () => void
+  s: Settings; set: SetSettings; t: T; undo?: { run: () => void } | null; children: ReactNode
+}) {
+  return (
+    <main className="relative flex h-dvh flex-col overflow-hidden bg-(--w0)">
+      <header className="relative isolate shrink-0 overflow-hidden text-white">
+        <Skyline masjid={TODAY} size="hidden tall:block left-1/2 w-60 -translate-x-1/2" />
+        <div className="on-sky mx-auto flex w-full max-w-[calc(1240px+8vw)] items-center gap-2 px-[max(10px,4vw)] py-1.5 tall:pt-4 tall:pb-26 wide:tall:pb-24">
+          <Button id="back" variant="ghost" size="icon" className="size-[clamp(44px,2.75rem,56px)]" aria-label={t('back')} title={t('back')} onClick={onBack}><ArrowLeftIcon className="size-6 rtl:rotate-180" /></Button>
+          <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3">
+            <h1 tabIndex={-1} dir="auto" className="line-clamp-2 font-title text-2xl leading-tight font-bold wrap-anywhere wide:text-4xl">{title}</h1>
+            {note && <span className="max-wide:text-sm">{note}</span>}
+          </div>
+          <AppMenu s={s} set={set} t={t} />
+        </div>
+      </header>
+      <div className="mx-auto flex min-h-0 w-full max-w-[calc(1240px+8vw)] flex-1 flex-col gap-3 px-[max(12px,4vw)] py-3 tall:gap-5 tall:pt-5">
+        <nav aria-label={title} className="shrink-0">
+          <ToggleGroup type="single" className="justify-center max-wide:hidden" aria-label={title} value={part} onValueChange={(v) => v && onPart(v as K)}>{parts.map(([k, name]) => <ToggleGroupItem key={k} data-part={k} value={k}>{name}</ToggleGroupItem>)}</ToggleGroup>
+          <div className="wide:hidden"><NativeSelect id="part" aria-label={title} value={part} onChange={(e) => onPart(e.target.value as K)}>{parts.map(([k, name]) => <option key={k} value={k}>{name}</option>)}</NativeSelect></div>
+        </nav>
+        {children}
+      </div>
+      {undo && <Button id="undo" autoFocus variant="secondary" className="absolute bottom-[calc(clamp(44px,2.75rem,56px)+2rem)] left-1/2 z-30 -translate-x-1/2 shadow-lg" onClick={undo.run}><Undo2Icon aria-hidden="true" className="rtl:-scale-x-100" />{t('undo')}</Button>}
+    </main>
+  )
+}

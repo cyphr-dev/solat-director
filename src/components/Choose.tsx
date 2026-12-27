@@ -1,0 +1,79 @@
+import { useState } from 'react'
+import { PlusIcon, XIcon } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { SolatDoor } from '@/components/Hall'
+import { NewSolat } from '@/components/NewSolat'
+import { rem, Tiles } from '@/components/Pages'
+import { Screen, useParts } from '@/components/Screen'
+import { cn } from '@/lib/utils'
+import { pickLabel, planName, SOLAT, surahOf, type Plan, type SolatId } from '@/lib/solat'
+import { newPlan, recentPlan, removePreset, savePreset, type SetSettings, type Settings } from '@/lib/settings'
+import { useTimes } from '@/components/SolatTimes'
+import { useUndo } from '@/lib/undo'
+import type { T } from '@/lib/i18n'
+
+/** A solat that can be opened again, with its surahs. */
+function Card({ plan, note, label, kind, onOpen, onRemove, t }: { plan: Plan; note: string; label: string; kind: string; onOpen: () => void; onRemove: () => void; t: T }) {
+  const picks = plan.rows.slice(0, plan.r).flat()
+  return (
+    <div className="relative min-w-0">
+      <button data-card={kind} onClick={onOpen} className="flex size-full cursor-pointer flex-col overflow-hidden rounded-[14px] border border-line bg-card px-4 py-3 text-start leading-snug outline-none hover:border-soft focus-visible:ring-[3px] focus-visible:ring-ring">
+        <span dir="auto" className="line-clamp-1 pe-10 text-lg font-bold wrap-anywhere">{planName(plan, t)}</span><span className="line-clamp-1 pe-8 text-sm text-soft">{note}</span>
+        <span lang="ar" dir="rtl" className="mt-auto line-clamp-1 w-full font-quran text-xl leading-loose">{picks.map((p) => surahOf(p.s).ar).join('، ')}</span>
+        <span dir="ltr" className="line-clamp-1 text-sm">{picks.map(pickLabel).join(', ')}</span>
+      </button>
+      <Button variant="ghost" size="icon" className="absolute end-0 top-0 size-11" aria-label={t('remove', { s: label })} onClick={onRemove}><XIcon /></Button>
+    </div>
+  )
+}
+
+/** The way in to one of the usual solat, the five daily ones each under its own sky. */
+function Door({ id, ar, r, next, h, onOpen, t }: { id: SolatId; ar?: string; r: number; next: boolean; h: number; onOpen: () => void; t: T }) {
+  return (
+    <button data-solat={id} data-sky={ar && id} aria-current={next || undefined} onClick={onOpen} className={cn('group relative isolate flex min-w-0 cursor-pointer flex-col items-center px-1 pb-2 text-white outline-none', next && '[--door:var(--cue)] [--door-w:5]')}>
+      <SolatDoor id={id} />
+      {ar && h > (next ? 14.5 : 9.5) * rem() && <span lang="ar" aria-hidden="true" className={cn('on-sky absolute font-title', h > 14 * rem() ? 'text-4xl' : 'text-2xl', id === 'maghrib' ? 'top-[16%]' : h > 14 * rem() ? 'top-[38%]' : 'top-[30%]')}>{ar}</span>}
+      <span className="mt-auto flex w-full flex-col items-center leading-tight">
+        {next && <span className="mb-1.5 rounded-full bg-primary px-3 py-0.5 text-sm font-bold">{t('next')}</span>}
+        <span className="max-w-full text-base font-bold wrap-anywhere hyphens-auto wide:text-lg">{t(id)}</span><span className="text-sm">{r} {t('rakaat')}</span>
+      </span>
+    </button>
+  )
+}
+
+const PARTS = ['usual', 'mine', 'recent'] as const
+export type ChoosePart = (typeof PARTS)[number]
+
+/** Choose what to pray: one of the usual solat, one the user made, or one begun before. */
+export function Choose({ s, set, t, start, onPart, onPlan, onBack }: { s: Settings; set: SetSettings; t: T; start: ChoosePart; onPart: (p: ChoosePart) => void; onPlan: () => void; onBack: () => void }) {
+  const [undo, setUndo] = useUndo(), [adding, setAdding] = useState(false)
+  const { part, last, past, open } = useParts<ChoosePart>(PARTS, start, t)
+  const next = useTimes(s, set).got?.next.id
+  const leave = (x: Partial<Settings>) => { onPart(part); set(x); onPlan() }
+  const when = (at: number) => { try { return new Intl.DateTimeFormat(s.lang, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(at) } catch { return new Date(at).toLocaleString() } }
+  const recent = s.recent.flatMap((x) => { const plan = recentPlan(s, x); return plan ? [{ x, plan }] : [] })
+  const tiles = { t, past, last }
+  return (
+    <Screen title={t('choose')} parts={PARTS.map((k) => [k, t(k)])} part={part} onPart={open} onBack={onBack} s={s} set={set} t={t} undo={undo}>
+      {part === 'usual' && <Tiles key="usual" {...tiles} fill items={SOLAT} at={Math.max(0, SOLAT.findIndex((x) => x.id === next))} minW={6.4} minH={7.5} maxCols={4} render={(x, _, { h }) => <Door key={x.id} id={x.id} ar={x.ar} r={x.r} h={h} next={x.id === next} onOpen={() => leave({ solat: x.id, preset: '' })} t={t} />} />}
+      {part === 'mine' && <>
+        {!s.presets.length && <p className="mx-auto max-w-[60ch] leading-relaxed">{t('noMine')}</p>}
+        <Tiles key="mine" {...tiles} items={[null, ...s.presets]} minW={16} minH={8.5} maxCols={4} render={(p) => (p
+          ? <Card key={p.id} kind="preset" plan={p} note={`${p.r} ${t('rakaat')}`} label={p.name} t={t} onOpen={() => leave({ preset: p.id })}
+            onRemove={() => { const { presets, recent } = s; set((o) => removePreset(o, p.id)); setUndo(() => set({ presets, recent })) }} />
+          : <Button key="new" id="custom" variant="outline" className="h-full rounded-[14px] font-bold" onClick={() => setAdding(true)}><PlusIcon aria-hidden="true" />{t('custom')}</Button>)} />
+      </>}
+      {part === 'recent' && <>
+        {!recent.length && <p className="mx-auto max-w-[60ch] leading-relaxed">{t('noRecent')}</p>}
+        <Tiles key="recent" {...tiles} items={recent} minW={16} minH={8.5} maxCols={4} render={({ x, plan }) => <Card key={x.at} kind="recent" plan={plan} note={when(x.at)} label={`${planName(plan, t)}, ${when(x.at)}`} t={t}
+          onOpen={() => leave('preset' in x ? { preset: x.preset } : { solat: x.solat, preset: '', plans: { ...s.plans, [x.solat]: x.plan } })}
+          onRemove={() => { const was = s.recent; set((o) => ({ recent: o.recent.filter((y) => y.at !== x.at) })); setUndo(() => set({ recent: was })) }} />} />
+      </>}
+      {adding && <NewSolat title={t('custom')} rakaat t={t} onClose={() => setAdding(false)} onSave={(name, r) => {
+        set((o) => savePreset(o, newPlan(name, r))); onPart('mine')
+        addEventListener('popstate', onPlan, { once: true }) // the closing dialog steps back in the browser's history first
+        setAdding(false)
+      }} />}
+    </Screen>
+  )
+}

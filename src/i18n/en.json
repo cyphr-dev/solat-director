@@ -170,5 +170,8 @@
  "pageTimer": "Page timer",
  "on": "On",
  "off": "Off",
- "endSolat": "End solat"
+ "endSolat": "End solat",
+ "start": "Start solat",
+ "choose": "Choose a solat",
+ "settings": "Settings"
 }

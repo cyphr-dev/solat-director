@@ -170,5 +170,8 @@
  "pageTimer": "Pengatur waktu halaman",
  "on": "Aktif",
  "off": "Nonaktif",
- "endSolat": "Akhiri salat"
+ "endSolat": "Akhiri salat",
+ "start": "Mulai salat",
+ "choose": "Pilih salat",
+ "settings": "Pengaturan"
 }

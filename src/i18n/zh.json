@@ -170,5 +170,8 @@
  "pageTimer": "翻頁計時",
  "on": "開",
  "off": "關",
- "endSolat": "結束禮拜"
+ "endSolat": "結束禮拜",
+ "start": "開始禮拜",
+ "choose": "選擇禮拜",
+ "settings": "設定"
 }

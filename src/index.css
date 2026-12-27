@@ -1,5 +1,11 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+/* how much of the page fits on the display, counted in rem so that larger text changes the layout too (App.tsx) */
+@custom-variant wide (&:where([data-wide], [data-wide] *));
+@custom-variant tall (&:where([data-tall], [data-tall] *));
+@custom-variant short (&:where([data-short], [data-short] *));
+@custom-variant max-wide (&:where(:root:not([data-wide]) *));
+@custom-variant max-tall (&:where(:root:not([data-tall]) *));
 
 /* A hall that opens on the sky. The sky follows the solat times, the stone takes its light from the sky, and magenta marks what comes next.
    s0 to s3: the sky from its top to the horizon. w0 to w2: the walls, near to far. f1: the floor at the horizon. fig: the masjid. */
@@ -132,7 +138,7 @@ h1[tabindex='-1'] { outline: none; }
 #nav button { min-height: max(72px, 17cqmin); border-radius: 10px; font-size: max(18px, 4.4cqmin); font-weight: 700; color: var(--pg-ink); background: var(--pg-item); border: 3px solid var(--pg-fill); cursor: pointer; overflow-wrap: anywhere; line-height: 1.15; }
 #nav button.go { color: #fff; background: var(--cue); border-color: var(--cue); }
 #nav button:hover { border-color: var(--pg-ink); } #nav button:focus-visible { outline: 4px solid var(--pg-ink); outline-offset: 2px; }
-.scale { display: flex; align-items: center; font-size: 15px; }
+.scale { display: flex; align-items: center; font-size: .94rem; }
 .scale button { min-width: 44px; min-height: 44px; border-radius: 6px; cursor: pointer; font-weight: 700; }
 .scale button:hover { background: #7f93a433; }
 .scale button:focus-visible { outline: 3px solid currentColor; }

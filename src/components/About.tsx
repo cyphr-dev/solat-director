@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { Skyline } from '@/components/Hall'
+import { Flow } from '@/components/Pages'
 import { masjidOf } from '@/lib/sky'
 import about from '@/data/about.json'
 import { LANGUAGES, READINGS } from '@/lib/solat'
@@ -18,22 +19,22 @@ const TOOLS: [name: string, by: string, licence: string, url: string][] = [
   ['React', 'Meta and contributors', 'MIT', 'https://react.dev'],
   ['shadcn/ui', 'shadcn', 'MIT', 'https://ui.shadcn.com'],
   ['Radix UI', 'WorkOS', 'MIT', 'https://www.radix-ui.com'],
-  ['cmdk', 'Paco Coursey', 'MIT', 'https://github.com/pacocoursey/cmdk'],
   ['Lucide', 'Lucide contributors', 'ISC', 'https://lucide.dev'],
   ['Tailwind CSS', 'Tailwind Labs', 'MIT', 'https://tailwindcss.com'],
   ['Vite', 'VoidZero and contributors', 'MIT', 'https://vite.dev'],
   ['TypeScript', 'Microsoft', 'Apache 2.0', 'https://www.typescriptlang.org'],
 ]
 const PARTS = [['p_takbir', 'takbir'], ['p_iftitah', 'iftitah'], ['p_ruku', 'ruku'], ['p_itidal', 'itidal'], ['p_sujud', 'sujud'], ['p_duduk', 'duduk'], ['p_awal', 'tahiyat'], ['p_akhir', 'selawat'], ['r_doa', 'doa'], ['p_qunut', 'qunut'], ['p_salam', 'salam'], ['a_istighfar', 'istighfar'], ['a_antas', 'antas'], ['a_tasbih', 'tasbih'], ['a_tahlil', 'tahlil'], ['a_ainni', 'ainni']] as const
-const H = ({ children }: { children: ReactNode }) => <h3 className="mt-3 text-lg font-bold">{children}</h3>
-const LIST = 'grid gap-2 leading-relaxed'
+const H = ({ children }: { children: ReactNode }) => <h3 className="mb-1.5 break-after-avoid pt-2 text-lg font-bold">{children}</h3>
+const LIST = 'leading-relaxed [&>li]:mb-2'
 
 export function About({ t, onClose }: { t: T; onClose: () => void }) {
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent closeLabel={t('close')} className="gap-3 [&_[data-slot=dialog-close]]:bg-background leading-relaxed [&>*]:shrink-0">
-        <div className="relative isolate -mx-5 -mt-5 h-44 sm:-mx-7 sm:-mt-7"><Skyline masjid={masjidOf('negara')} size="left-1/2 w-72 -translate-x-1/2" /></div>
+      <DialogContent closeLabel={t('close')} className="h-[min(100dvh-24px,48rem)] max-w-[min(calc(100vw-24px),66rem)] leading-relaxed">
+        <div className="relative isolate -mx-5 -mt-5 h-36 shrink-0 max-tall:hidden sm:-mx-7 sm:-mt-7"><Skyline masjid={masjidOf('negara')} size="left-1/2 w-72 -translate-x-1/2" /></div>
         <DialogTitle>{t('behind')}</DialogTitle>
+        <Flow minW={19} maxCols={2} gap={2.5} t={t} className="[&_li]:break-inside-avoid [&_p]:mb-3 [&_p]:break-inside-avoid [&_ul]:mb-3">
         {about.story.map((p) => <p key={p} lang="en" dir="ltr" className="font-title text-xl leading-normal">{p}</p>)}
         <p className="text-lg"><BuiltBy t={t} /></p>
         <p>{t('claude')}</p>
@@ -59,6 +60,7 @@ export function About({ t, onClose }: { t: T; onClose: () => void }) {
         <ul lang="en" dir="ltr" className={LIST}>
           {TOOLS.map(([name, by, licence, url]) => <li key={name}><A href={url}>{name}</A>: {by} ({licence})</li>)}
         </ul>
+        </Flow>
       </DialogContent>
     </Dialog>
   )

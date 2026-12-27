@@ -170,5 +170,8 @@
  "pageTimer": "Pemasa halaman",
  "on": "Hidup",
  "off": "Mati",
- "endSolat": "Tamatkan solat"
+ "endSolat": "Tamatkan solat",
+ "start": "Mula solat",
+ "choose": "Pilih solat",
+ "settings": "Tetapan"
 }

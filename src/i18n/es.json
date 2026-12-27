@@ -170,5 +170,8 @@
  "pageTimer": "Temporizador de páginas",
  "on": "Activado",
  "off": "Desactivado",
- "endSolat": "Terminar la oración"
+ "endSolat": "Terminar la oración",
+ "start": "Empezar la oración",
+ "choose": "Elegir una oración",
+ "settings": "Ajustes"
 }

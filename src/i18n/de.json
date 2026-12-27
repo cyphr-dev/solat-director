@@ -170,5 +170,8 @@
  "pageTimer": "Seiten-Timer",
  "on": "An",
  "off": "Aus",
- "endSolat": "Gebet beenden"
+ "endSolat": "Gebet beenden",
+ "start": "Gebet beginnen",
+ "choose": "Gebet auswählen",
+ "settings": "Einstellungen"
 }
