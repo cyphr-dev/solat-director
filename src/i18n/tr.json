@@ -154,5 +154,14 @@
  "resume": "Devam et: {s}",
  "undo": "Geri al",
  "touchNote": "Dokunmatik ekranda ilerlemek için metne, geri dönmek için sol kenarına dokunun.",
- "menu": "Menü"
+ "menu": "Menü",
+ "mine": "Namazlarım",
+ "custom": "Kendi namazını oluştur",
+ "savePreset": "Şablon olarak kaydet",
+ "name": "Ad",
+ "nameEg": "Örneğin Teheccüd",
+ "save": "Kaydet",
+ "noMine": "Adını, rekâtlarını, surelerini ve gösterilecek okumaları seçerek kendi namazınızı hazırlayın. Bu cihazda kalır ve yeniden açılabilir.",
+ "lastQunut": "Son rekâtta kunut",
+ "autoSave": "Buradaki değişiklikler anında kaydedilir."
 }

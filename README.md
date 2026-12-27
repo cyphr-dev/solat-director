@@ -3,6 +3,7 @@
 Arrange your surahs for each rakaat, then follow the whole solat in large, clear pages on a TV, monitor, tablet or laptop.
 
 - Every reading from takbir to salam, with transliteration and meaning. Show all of it, or only your surahs.
+- Make your own solat, with its name, rakaat, surahs and readings, and save as many as you like.
 - Moves with a slide remote, mouse, keyboard, large on-screen buttons, or your own movements through the camera.
 - Surah meanings in 73 languages, menus in 11.
 - Light, dark and pure dark, high contrast, text scaling, a turned screen for tall displays, and screen reader support.

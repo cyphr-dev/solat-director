@@ -5,7 +5,7 @@ import { PrayerScreen } from '@/components/PrayerScreen'
 import { useDwell } from '@/lib/dwell'
 import { isRtl, menuLang, translator } from '@/lib/i18n'
 import { planOf, remember, useSettings } from '@/lib/settings'
-import { buildSteps, type Step } from '@/lib/solat'
+import { buildSteps, planName, type Step } from '@/lib/solat'
 
 /* The browser's own Back button moves through the app: home, planner, solat. `d` counts the pages below this one. */
 type View = 'home' | 'plan' | 'pray'
@@ -16,7 +16,7 @@ export default function App() {
   const [s, set] = useSettings()
   const [steps, setSteps] = useState<Step[] | null>(null)
   const [view, setView] = useState<View>(() => (here().v === 'plan' ? 'plan' : 'home'))
-  const at = useRef({ i: 0, p: 0 }), begun = useRef(s.solat) // where the solat is, kept so that one ended by mistake can go on
+  const at = useRef({ i: 0, p: 0 }), begun = useRef('') // where the solat is, kept so that one ended by mistake can go on
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
   const lang = menuLang(s.lang), t = useMemo(() => translator(lang), [lang])
@@ -31,7 +31,7 @@ export default function App() {
   // A new page is announced: its title changes and its heading takes the focus.
   const last = useRef(view)
   useEffect(() => {
-    document.title = view === 'home' ? 'Solat Director' : `${t(view === 'pray' ? begun.current : 'plan')} · Solat Director`
+    document.title = view === 'home' ? 'Solat Director' : `${view === 'pray' ? begun.current : t('plan')} · Solat Director`
     if (last.current !== view) document.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true })
     last.current = view
   }, [view, t])
@@ -50,15 +50,16 @@ export default function App() {
   useEffect(() => { if (view !== 'pray' && document.fullscreenElement) document.exitFullscreen().catch(() => {}) }, [view])
 
   const begin = async () => {
+    const plan = planOf(s)
     setBusy(true); setFailed(false)
     document.documentElement.requestFullscreen?.().catch(() => {})
     try {
       const [made] = await Promise.all([
-        buildSteps({ solat: s.solat, plan: planOf(s), show: s.show, lang: s.lang, meaning: s.meaning, after: s.after, t }),
+        buildSteps({ plan, lang: s.lang, meaning: s.meaning, t }),
         // Pages are measured with the real fonts, but a missing font never blocks the solat.
         Promise.race([Promise.all(['40px "Amiri Quran"', '40px Amiri'].map((f) => document.fonts.load(f, 'بسم الله'))), new Promise((r) => setTimeout(r, 4000))]).catch(() => {}),
       ])
-      set(remember); at.current = { i: 0, p: 0 }; begun.current = s.solat; setSteps(made); show('pray')
+      set(remember); at.current = { i: 0, p: 0 }; begun.current = planName(plan, t); setSteps(made); show('pray')
     } catch { setFailed(true); scrollTo(0, 0); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}) }
     setBusy(false)
   }
@@ -66,5 +67,5 @@ export default function App() {
   if (view === 'pray' && steps) return <PrayerScreen steps={steps} at0={at} s={s} set={set} t={t} onEnd={end} />
   if (view === 'plan') return <Planner s={s} set={set} t={t} onBegin={begin} onHome={end} busy={busy} failed={failed} />
   const stop = steps?.[at.current.i], unfinished = stop && at.current.i > 0 && !stop.done && !stop.after
-  return <Home s={s} set={set} t={t} onPlan={() => show('plan')} unfinished={unfinished ? { solat: begun.current, r: stop.r } : null} onResume={() => { document.documentElement.requestFullscreen?.().catch(() => {}); show('pray') }} />
+  return <Home s={s} set={set} t={t} onPlan={() => show('plan')} unfinished={unfinished ? { name: begun.current, r: stop.r } : null} onResume={() => { document.documentElement.requestFullscreen?.().catch(() => {}); show('pray') }} />
 }

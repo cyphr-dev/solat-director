@@ -154,5 +154,14 @@
  "resume": "{s} fortsetzen",
  "undo": "Rückgängig",
  "touchNote": "Tippe auf einem Touchscreen auf den Text, um weiterzugehen, und auf den linken Rand, um zurückzugehen.",
- "menu": "Menü"
+ "menu": "Menü",
+ "mine": "Meine Gebete",
+ "custom": "Eigenes Gebet erstellen",
+ "savePreset": "Als Vorlage speichern",
+ "name": "Name",
+ "nameEg": "Zum Beispiel Tahadschud",
+ "save": "Speichern",
+ "noMine": "Stelle ein Gebet nach deinen Wünschen zusammen, mit Namen, Rakas, Suren und den Lesungen, die angezeigt werden sollen. Es bleibt auf diesem Gerät und lässt sich jederzeit wieder öffnen.",
+ "lastQunut": "Qunut in der letzten Raka",
+ "autoSave": "Änderungen werden hier sofort gespeichert."
 }

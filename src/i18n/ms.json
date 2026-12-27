@@ -154,5 +154,14 @@
  "resume": "Sambung {s}",
  "undo": "Buat asal",
  "touchNote": "Pada skrin sentuh, sentuh bacaan untuk terus dan tepi kirinya untuk kembali.",
- "menu": "Menu"
+ "menu": "Menu",
+ "mine": "Solat saya",
+ "custom": "Cipta solat sendiri",
+ "savePreset": "Simpan sebagai pratetap",
+ "name": "Nama",
+ "nameEg": "Contohnya, Tahajud",
+ "save": "Simpan",
+ "noMine": "Susun solat mengikut cara anda, dengan nama, rakaat, surah dan bacaan yang hendak dipaparkan. Ia kekal pada peranti ini dan boleh dibuka semula.",
+ "lastQunut": "Qunut pada rakaat terakhir",
+ "autoSave": "Perubahan di sini disimpan secara automatik."
 }

@@ -154,5 +154,14 @@
  "resume": "Reprendre {s}",
  "undo": "Annuler",
  "touchNote": "Sur un écran tactile, touchez le texte pour avancer et son bord gauche pour revenir.",
- "menu": "Menu"
+ "menu": "Menu",
+ "mine": "Mes prières",
+ "custom": "Créer une prière personnalisée",
+ "savePreset": "Enregistrer comme modèle",
+ "name": "Nom",
+ "nameEg": "Par exemple, Tahajjud",
+ "save": "Enregistrer",
+ "noMine": "Composez une prière à votre façon, avec un nom, les rakaas, les sourates et les lectures à afficher. Elle reste sur cet appareil, prête à être rouverte.",
+ "lastQunut": "Qounout dans la dernière rakaa",
+ "autoSave": "Les changements faits ici sont enregistrés au fur et à mesure."
 }

@@ -154,5 +154,14 @@
  "resume": "Continue {s}",
  "undo": "Undo",
  "touchNote": "On a touch screen, tap the reading to go on and its left edge to go back.",
- "menu": "Menu"
+ "menu": "Menu",
+ "mine": "My solat",
+ "custom": "Create a custom solat",
+ "savePreset": "Save as preset",
+ "name": "Name",
+ "nameEg": "For example, Tahajud",
+ "save": "Save",
+ "noMine": "Make a solat your own way, with a name, the rakaat, the surahs and the readings to show. It stays on this device, ready to open again.",
+ "lastQunut": "Qunut in the last rakaat",
+ "autoSave": "Changes here are saved as you make them."
 }
