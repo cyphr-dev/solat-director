@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Undo2Icon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ScaleButtons } from '@/components/ScaleButtons'
@@ -12,13 +12,22 @@ export function useUndo() {
   return [undo, useCallback((run: (() => void) | null) => setUndo(run && { run }), [])] as const
 }
 
-/** Stays at the bottom of the home page and the planner: undo, the page's main button once it has scrolled away, and the text size. */
-export function BottomBar({ scale, set, t, undo, onUndone, children }: { scale: number; set: SetSettings; t: T; undo: { run: () => void } | null; onUndone: () => void; children?: ReactNode }) {
+/** Tells when an element at the top of the page is out of sight, or not shown at all on a small screen. */
+export function useGone<E extends HTMLElement>() {
+  const ref = useRef<E>(null), [gone, setGone] = useState(false)
+  useEffect(() => { const o = new IntersectionObserver(([e]) => setGone(!e.isIntersecting)); o.observe(ref.current!); return () => o.disconnect() }, [])
+  return [ref, gone] as const
+}
+
+/** Stays at the bottom of the home page and the planner: undo, then the page's main button and the text size once those at the top are out of sight. */
+export function BottomBar({ scale, set, t, undo, onUndone, scaleGone, children }: { scale: number; set: SetSettings; t: T; undo: { run: () => void } | null; onUndone: () => void; scaleGone: boolean; children?: ReactNode }) {
   return (
-    <div className="pointer-events-none fixed inset-x-3 bottom-3 z-30 flex flex-wrap items-end justify-end gap-2 [&>*]:pointer-events-auto">
-      {undo && <div className="flex basis-full justify-start pointer-events-none!"><Button id="undo" autoFocus variant="secondary" className="pointer-events-auto shadow-lg" onClick={() => { undo.run(); onUndone() }}><Undo2Icon aria-hidden="true" className="rtl:-scale-x-100" />{t('undo')}</Button></div>}
-      {children}
-      <div className="ms-auto rounded-lg border border-white/45 bg-slide px-1 shadow-lg [&_.scale]:text-white"><ScaleButtons scale={scale} set={set} t={t} /></div>
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 grid gap-2 sm:inset-x-3 sm:bottom-3">
+      {undo && <div className="max-sm:ps-3"><Button id="undo" autoFocus variant="secondary" className="pointer-events-auto shadow-lg" onClick={() => { undo.run(); onUndone() }}><Undo2Icon aria-hidden="true" className="rtl:-scale-x-100" />{t('undo')}</Button></div>}
+      {(scaleGone || children) && <div className="pointer-events-auto flex flex-wrap-reverse items-center justify-center gap-2 border-line bg-background px-3 py-1.5 max-sm:border-t sm:justify-self-end sm:rounded-xl sm:border sm:px-1.5 sm:shadow-lg">
+        {scaleGone && <ScaleButtons scale={scale} set={set} t={t} />}
+        {children}
+      </div>}
     </div>
   )
 }

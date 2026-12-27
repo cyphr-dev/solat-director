@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Planner } from '@/components/Planner'
 import { Home } from '@/components/Home'
 import { PrayerScreen } from '@/components/PrayerScreen'
 import { useDwell } from '@/lib/dwell'
 import { isRtl, menuLang, translator } from '@/lib/i18n'
 import { planOf, remember, useSettings } from '@/lib/settings'
+import { useSky } from '@/lib/sky'
 import { buildSteps, planName, type Step } from '@/lib/solat'
 
 /* The browser's own Back button moves through the app: home, planner, solat. `d` counts the pages below this one. */
@@ -19,14 +20,14 @@ export default function App() {
   const at = useRef({ i: 0, p: 0 }), begun = useRef('') // where the solat is, kept so that one ended by mistake can go on
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
-  const lang = menuLang(s.lang), t = useMemo(() => translator(lang), [lang])
+  const lang = menuLang(s.lang), t = useMemo(() => translator(lang), [lang]), sky = useSky(s, view !== 'home')
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const h = document.documentElement
-    h.lang = lang; h.dir = isRtl(lang) ? 'rtl' : 'ltr'; h.dataset.look = s.look
+    h.lang = lang; h.dir = isRtl(lang) ? 'rtl' : 'ltr'; h.dataset.look = s.look; h.dataset.sky = sky
     h.toggleAttribute('data-contrast', s.contrast); h.toggleAttribute('data-dwell', s.dwell)
     h.style.fontSize = view === 'pray' ? '' : 16 * s.scale + 'px'
-  }, [lang, s.look, s.contrast, s.dwell, s.scale, view])
+  }, [lang, s.look, s.contrast, s.dwell, s.scale, view, sky])
 
   // A new page is announced: its title changes and its heading takes the focus.
   const last = useRef(view)

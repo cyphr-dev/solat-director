@@ -163,5 +163,12 @@
  "save": "Guardar",
  "noMine": "Prepara una oración a tu manera, con un nombre, las rakaas, las suras y las lecturas que quieras mostrar. Se queda en este dispositivo, lista para abrirla de nuevo.",
  "lastQunut": "Qunut en la última rakaa",
- "autoSave": "Los cambios que hagas aquí se guardan al momento."
+ "autoSave": "Los cambios que hagas aquí se guardan al momento.",
+ "usual": "Oraciones habituales",
+ "each": "En cada rakaa",
+ "planS": "Preparar {s}",
+ "pageTimer": "Temporizador de páginas",
+ "on": "Activado",
+ "off": "Desactivado",
+ "endSolat": "Terminar la oración"
 }

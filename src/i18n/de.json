@@ -163,5 +163,12 @@
  "save": "Speichern",
  "noMine": "Stelle ein Gebet nach deinen Wünschen zusammen, mit Namen, Rakas, Suren und den Lesungen, die angezeigt werden sollen. Es bleibt auf diesem Gerät und lässt sich jederzeit wieder öffnen.",
  "lastQunut": "Qunut in der letzten Raka",
- "autoSave": "Änderungen werden hier sofort gespeichert."
+ "autoSave": "Änderungen werden hier sofort gespeichert.",
+ "usual": "Übliche Gebete",
+ "each": "In jeder Raka",
+ "planS": "{s} planen",
+ "pageTimer": "Seiten-Timer",
+ "on": "An",
+ "off": "Aus",
+ "endSolat": "Gebet beenden"
 }

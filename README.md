@@ -26,6 +26,8 @@ npm run dev
 | --- | --- |
 | Menu words | `src/i18n/*.json`, one file a language |
 | Solat types and the surahs each starts with | `src/lib/solat.ts` |
+| Masjid outlines | `tools/masjids.py`, which writes `src/data/masjids.json` |
+| Sky colours for each solat | `src/index.css` |
 | Calculation methods for solat times | `src/lib/times.ts` |
 | The Behind the scenes window | `src/components/About.tsx`, `src/data/about.json` |
 | Meanings of the readings other than surahs | `tools/meanings.py`, then `tools/build_data.py` |

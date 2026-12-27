@@ -21,8 +21,7 @@ export function pageHtml(units: Unit[], size: number, step: Step, o: TextOptions
       return (u.n ? `<sup>${u.n}</sup>` : '') + esc(u[k]) + (u.cut ? ' …' : '')
     }).filter(Boolean).join(' ')
   }
-  // The words of the intention belong to the page. They take part in the measuring, so the space around the page never changes size.
-  let h = `${step.say ? `<p class="say">${esc(step.say)}</p>` : ''}<div class="ar${step.doa ? ' d' : ''}" lang="ar" style="font-size:${size}px">${ar}</div>`
+  let h = `<div class="ar${step.doa ? ' d' : ''}" lang="ar" style="font-size:${size}px">${ar}</div>`
   if (o.translit) h += `<div class="trl" lang="ar-Latn" dir="ltr" style="font-size:${Math.max(15, size * .4)}px">${line('tr')}</div>`
   if (o.meaning) h += `<div class="mean" lang="${step.lang}" dir="${isRtl(step.lang) ? 'rtl' : 'ltr'}" style="font-size:${Math.max(15, size * .36)}px">${line('mean')}</div>`
   return h
@@ -42,7 +41,7 @@ function cutUnit(u: Unit, take: number): [Unit, Unit] {
 }
 
 export function paginate(step: Step, box: HTMLElement, probe: HTMLElement, o: TextOptions): Laid {
-  if (!step.units) return { step, pages: [null], size: 0 }
+  if (!step.units || step.start) return { step, pages: [null], size: 0 }
   const w = box.clientWidth, h = box.clientHeight
   probe.style.width = w + 'px'
   const base = Math.max(18, .074 * o.scale * Math.sqrt(w * h))

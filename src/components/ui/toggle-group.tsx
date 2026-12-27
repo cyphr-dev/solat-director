@@ -7,5 +7,5 @@ export function ToggleGroup({ className, ...props }: React.ComponentProps<typeof
 }
 
 export function ToggleGroupItem({ className, ...props }: React.ComponentProps<typeof ToggleGroupPrimitive.Item>) {
-  return <ToggleGroupPrimitive.Item data-slot="toggle-group-item" className={cn('min-h-11 min-w-11 cursor-pointer rounded-md wrap-anywhere bg-muted px-4 text-base text-muted-foreground transition-colors outline-none hover:bg-muted/75 focus-visible:ring-[3px] focus-visible:ring-ring data-[state=on]:bg-secondary data-[state=on]:font-bold data-[state=on]:text-secondary-foreground', className)} {...props} />
+  return <ToggleGroupPrimitive.Item data-slot="toggle-group-item" className={cn('min-h-11 min-w-11 cursor-pointer rounded-[10px] border border-line wrap-anywhere bg-(--chip,var(--card)) px-3.5 text-base text-foreground transition-colors outline-none hover:border-soft focus-visible:ring-[3px] focus-visible:ring-ring data-[state=on]:bg-secondary data-[state=on]:font-bold data-[state=on]:text-secondary-foreground', className)} {...props} />
 }

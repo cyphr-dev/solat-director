@@ -10,7 +10,7 @@ const JOINTS: Record<Pose, [number, number][]> = {
   sit: [[45, 51], [42, 65], [38, 98], [66, 101], [30, 108], [46, 82], [62, 96]],
 }
 
-export function Body({ pose, color = '#fff', edge = 'var(--sky)' }: { pose: Pose; color?: string; edge?: string }) {
+export function Body({ pose, color = '#fff', edge = 'var(--g)' }: { pose: Pose; color?: string; edge?: string }) {
   const [head, neck, hip, knee, foot, elbow, hand] = JOINTS[pose]
   const line = (width: number, stroke: string, ...p: [number, number][]) => <polyline points={p.join(' ')} fill="none" stroke={stroke} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" />
   return <g><circle cx={head[0]} cy={head[1]} r={8.5} fill={color} />{line(15, color, neck, hip)}{line(11, color, hip, knee, foot)}{line(10.5, edge, neck, elbow, hand)}{line(6.5, color, neck, elbow, hand)}</g>

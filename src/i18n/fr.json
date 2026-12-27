@@ -163,5 +163,12 @@
  "save": "Enregistrer",
  "noMine": "Composez une prière à votre façon, avec un nom, les rakaas, les sourates et les lectures à afficher. Elle reste sur cet appareil, prête à être rouverte.",
  "lastQunut": "Qounout dans la dernière rakaa",
- "autoSave": "Les changements faits ici sont enregistrés au fur et à mesure."
+ "autoSave": "Les changements faits ici sont enregistrés au fur et à mesure.",
+ "usual": "Prières habituelles",
+ "each": "Dans chaque rakaa",
+ "planS": "Préparer {s}",
+ "pageTimer": "Minuterie des pages",
+ "on": "Activé",
+ "off": "Désactivé",
+ "endSolat": "Terminer la prière"
 }

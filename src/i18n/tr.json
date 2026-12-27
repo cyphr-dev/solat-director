@@ -163,5 +163,12 @@
  "save": "Kaydet",
  "noMine": "Adını, rekâtlarını, surelerini ve gösterilecek okumaları seçerek kendi namazınızı hazırlayın. Bu cihazda kalır ve yeniden açılabilir.",
  "lastQunut": "Son rekâtta kunut",
- "autoSave": "Buradaki değişiklikler anında kaydedilir."
+ "autoSave": "Buradaki değişiklikler anında kaydedilir.",
+ "usual": "Günlük namazlar",
+ "each": "Her rekâtta",
+ "planS": "{s} planla",
+ "pageTimer": "Sayfa zamanlayıcı",
+ "on": "Açık",
+ "off": "Kapalı",
+ "endSolat": "Namazı bitir"
 }

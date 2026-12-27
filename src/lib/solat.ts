@@ -14,12 +14,12 @@ const START = SURAHS.reduce<number[]>((at, s, i) => { at[s.n] = i ? at[s.n - 1] 
 export const surahOf = (n: number) => SURAHS[n - 1]
 
 export type SolatId = 'subuh' | 'zohor' | 'asar' | 'maghrib' | 'isyak' | 'sunat' | 'qasar' | 'witir'
-export const SOLAT: { id: SolatId; r: number; start: number[][] }[] = [
-  { id: 'subuh', r: 2, start: [[93], [94]] },
-  { id: 'zohor', r: 4, start: [[107], [108], [], []] },
-  { id: 'asar', r: 4, start: [[103], [105], [], []] },
-  { id: 'maghrib', r: 3, start: [[109], [112], []] },
-  { id: 'isyak', r: 4, start: [[95], [97], [], []] },
+export const SOLAT: { id: SolatId; r: number; ar?: string; start: number[][] }[] = [
+  { id: 'subuh', r: 2, ar: 'الفجر', start: [[93], [94]] },
+  { id: 'zohor', r: 4, ar: 'الظهر', start: [[107], [108], [], []] },
+  { id: 'asar', r: 4, ar: 'العصر', start: [[103], [105], [], []] },
+  { id: 'maghrib', r: 3, ar: 'المغرب', start: [[109], [112], []] },
+  { id: 'isyak', r: 4, ar: 'العشاء', start: [[95], [97], [], []] },
   { id: 'sunat', r: 2, start: [[109], [112]] },
   { id: 'qasar', r: 2, start: [[108], [112]] },
   { id: 'witir', r: 1, start: [[112, 113, 114]] },
@@ -59,7 +59,8 @@ export interface Step {
   /** null shows only the position's name */
   units: Unit[] | null
   doa?: boolean; say?: string; move?: boolean; times?: number
-  start?: boolean; sujud?: 1 | 2; last?: boolean; salam?: 1 | -1; after?: boolean; done?: boolean
+  /** the first page: the solat's name and its niat */
+  start?: string; sujud?: 1 | 2; last?: boolean; salam?: 1 | -1; after?: boolean; done?: boolean
   /** language the meaning is written in */
   lang: string
 }
@@ -85,7 +86,7 @@ export async function buildSteps(o: { plan: Plan; lang: string; meaning: boolean
     steps.push({ r, pose, name, sub, cls, units, lang: x.doa ? doaLang : o.lang, ...x })
 
   const [bas] = await ayat({ s: 1, a: 1, b: 1 })
-  add(1, 'takbir', t('p_takbir'), t('s_hands'), 'up', doa('takbir'), { doa: true, start: true, say: t('niat', { s: plan.solat ? t(plan.solat) : plan.name, n: N }) })
+  add(1, 'takbir', t('p_takbir'), t('s_hands'), 'up', doa('takbir'), { doa: true, start: planName(plan, t), say: t('niat', { s: plan.solat ? t(plan.solat) : plan.name, n: N }) })
   if (W.iftitah) add(1, 'stand', t('p_iftitah'), t('s_standing'), 'up', doa('iftitah'), { doa: true })
   for (let r = 1; r <= N; r++) {
     const picks = W.surah ? plan.rows[r - 1] : []

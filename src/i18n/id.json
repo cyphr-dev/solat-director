@@ -163,5 +163,12 @@
  "save": "Simpan",
  "noMine": "Susun salat dengan cara Anda, dengan nama, rakaat, surah, dan bacaan yang ingin ditampilkan. Salat ini tetap ada di perangkat ini dan bisa dibuka lagi.",
  "lastQunut": "Qunut pada rakaat terakhir",
- "autoSave": "Perubahan di sini langsung disimpan."
+ "autoSave": "Perubahan di sini langsung disimpan.",
+ "usual": "Salat biasa",
+ "each": "Dalam setiap rakaat",
+ "planS": "Rencanakan {s}",
+ "pageTimer": "Pengatur waktu halaman",
+ "on": "Aktif",
+ "off": "Nonaktif",
+ "endSolat": "Akhiri salat"
 }

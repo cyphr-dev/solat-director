@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
+import { Skyline } from '@/components/Hall'
+import { masjidOf } from '@/lib/sky'
 import about from '@/data/about.json'
 import { LANGUAGES, READINGS } from '@/lib/solat'
 import type { T } from '@/lib/i18n'
@@ -29,9 +31,10 @@ const LIST = 'grid gap-2 leading-relaxed'
 export function About({ t, onClose }: { t: T; onClose: () => void }) {
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent closeLabel={t('close')} className="gap-3 leading-relaxed [&>*]:shrink-0">
+      <DialogContent closeLabel={t('close')} className="gap-3 [&_[data-slot=dialog-close]]:bg-background leading-relaxed [&>*]:shrink-0">
+        <div className="relative isolate -mx-5 -mt-5 h-44 sm:-mx-7 sm:-mt-7"><Skyline masjid={masjidOf('negara')} size="left-1/2 w-72 -translate-x-1/2" /></div>
         <DialogTitle>{t('behind')}</DialogTitle>
-        {about.story.map((p) => <p key={p} lang="en" dir="ltr" className="text-lg">{p}</p>)}
+        {about.story.map((p) => <p key={p} lang="en" dir="ltr" className="font-title text-xl leading-normal">{p}</p>)}
         <p className="text-lg"><BuiltBy t={t} /></p>
         <p>{t('claude')}</p>
         <H>{t('cQuran')}</H>

@@ -163,5 +163,12 @@
  "save": "Simpan",
  "noMine": "Susun solat mengikut cara anda, dengan nama, rakaat, surah dan bacaan yang hendak dipaparkan. Ia kekal pada peranti ini dan boleh dibuka semula.",
  "lastQunut": "Qunut pada rakaat terakhir",
- "autoSave": "Perubahan di sini disimpan secara automatik."
+ "autoSave": "Perubahan di sini disimpan secara automatik.",
+ "usual": "Solat biasa",
+ "each": "Dalam setiap rakaat",
+ "planS": "Rancang {s}",
+ "pageTimer": "Pemasa halaman",
+ "on": "Hidup",
+ "off": "Mati",
+ "endSolat": "Tamatkan solat"
 }

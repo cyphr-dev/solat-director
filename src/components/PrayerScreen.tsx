@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent, type RefObject } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode, type RefObject } from 'react'
 import { ChevronLeftIcon, ChevronRightIcon, MenuIcon, XIcon } from 'lucide-react'
-import { Figure } from '@/components/Figure'
+import { Hall, Spot } from '@/components/Hall'
 import { ScaleButtons } from '@/components/ScaleButtons'
 import { cameraText } from '@/components/CameraTest'
 import { CameraFollower } from '@/lib/camera'
 import { Follower } from '@/lib/follow'
+import { masjidOf } from '@/lib/sky'
 import { pageHtml, paginate, words, type Laid } from '@/lib/paginate'
 import type { SetSettings, Settings } from '@/lib/settings'
 import type { Step } from '@/lib/solat'
@@ -13,10 +14,10 @@ import type { T } from '@/lib/i18n'
 const LAST = 9999 // "the last page", before the pages are counted
 
 const esc = (s: string) => s.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`)
-interface Slide { key: number; html: string; role: 'in' | 'out' | ''; dir: 'fwd' | 'bwd' }
+interface Slide { key: number; html: string; role: 'in' | 'out' | ''; dir: 'fwd' | 'bwd'; hall?: ReactNode }
 /** The page on screen, plus the one that is sliding away. A new page comes from the right, an earlier one from the left. */
-function useSlides(order: number, html: string): Slide[] {
-  const cur = useRef<{ order: number; html: string; key: number }>(null)
+function useSlides(order: number, html: string, hall?: ReactNode): Slide[] {
+  const cur = useRef<{ order: number; html: string; key: number; hall?: ReactNode }>(null)
   const [out, setOut] = useState<Slide | null>(null)
   const [dir, setDir] = useState<'fwd' | 'bwd' | null>(null)
   const [key, setKey] = useState(0)
@@ -25,12 +26,12 @@ function useSlides(order: number, html: string): Slide[] {
     if (!html) return
     if (was && was.order !== order) {
       const d = order > was.order ? 'fwd' : 'bwd'
-      setOut({ key: was.key, html: was.html, role: 'out', dir: d }); setDir(d); setKey(was.key + 1)
-      cur.current = { order, html, key: was.key + 1 }
-    } else cur.current = { order, html, key: was?.key ?? 0 }
-  }, [order, html])
+      setOut({ key: was.key, html: was.html, hall: was.hall, role: 'out', dir: d }); setDir(d); setKey(was.key + 1)
+      cur.current = { order, html, hall, key: was.key + 1 }
+    } else cur.current = { order, html, hall, key: was?.key ?? 0 }
+  }, [order, html, hall])
   useEffect(() => { if (!out) return; const id = setTimeout(() => setOut(null), 300); return () => clearTimeout(id) }, [out])
-  const now: Slide = { key, html, role: dir ? 'in' : '', dir: dir ?? 'fwd' }
+  const now: Slide = { key, html, hall, role: dir ? 'in' : '', dir: dir ?? 'fwd' }
   return out ? [out, now] : [now]
 }
 
@@ -80,9 +81,21 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
   const total = counts?.reduce((a, b) => a + b, 0), slide = counts && counts.slice(0, at.i).reduce((a, b) => a + b, 0) + p + 1
 
   /* moving */
-  const go = useCallback((i: number, page = 0) => { setWarn(''); setMenu(false); setAt({ i: Math.max(0, Math.min(steps.length - 1, i)), p: page }) }, [steps])
-  const order = at.i * 10000 + p, html = step.units ? (page ? pageHtml(page, ready!.size, step, opts) : '') : `<div class="title">${esc(step.name)}</div><p>${esc(step.sub)}</p>`
-  const slides = useSlides(order, html)
+  const go = useCallback((i: number, page = 0) => { setWarn(''); setAt({ i: Math.max(0, Math.min(steps.length - 1, i)), p: page }) }, [steps])
+  const order = at.i * 10000 + p, html = step.units && !step.start ? (page ? pageHtml(page, ready!.size, step, opts) : '') : `<div class="title">${esc(step.name)}</div><p>${esc(step.sub)}</p>`
+  const hall = useMemo(() => {
+    if (!step.start && !step.done) return
+    const [u] = step.start ? step.units! : []
+    return (
+      <Hall masjid={masjidOf('haram')} room="min-h-[16cqh]" sky={step.done
+        ? <><h2 className="on-sky" lang="ar-Latn">{step.sub}</h2><p className="on-sky">{step.name}</p></>
+        : <><h2 className="on-sky" dir="auto">{step.start}</h2><p className="on-sky">{N} {t('rakaat')}</p><p lang="ar" className="on-sky">{u.ar}</p>
+          {(s.translit || s.meaning) && <p className="extra on-sky">{s.translit && <i lang="ar-Latn">{u.tr}</i>}{s.translit && s.meaning && u.mean && ' · '}{s.meaning && <span lang={step.lang}>{u.mean}</span>}</p>}</>}
+        floor={<div className="floor">{step.start && <><p>{step.say}</p><p className="extra">{t('f_hands')}</p></>}</div>} />
+    )
+  }, [step, N, t, s.translit, s.meaning])
+  const slides = useSlides(order, html, hall)
+  useEffect(() => setMenu(false), [order]) // the menu never covers a new page
   const next = useCallback(() => { if (step.done) onEnd(); else if (p < count - 1) setAt({ i: at.i, p: p + 1 }); else go(at.i + 1) }, [step, p, count, at.i, go, onEnd])
   const back = useCallback(() => { if (p > 0) setAt({ i: at.i, p: p - 1 }); else if (at.i > 0) go(at.i - 1, LAST) }, [p, at.i, go])
   const showPointer = useCallback(() => { setPointer(true); clearTimeout(hide.current); hide.current = window.setTimeout(() => setPointer(false), 3000) }, [])
@@ -115,10 +128,10 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
   }
 
   /* Time turns pages only while the body keeps its position. It never moves on to the next position. */
-  const timed = s.timed && !(step.after && step.times) && !!ready && !step.start && !step.done && (p < count - 1 || steps[at.i + 1]?.cls === step.cls)
+  const timed = s.timed && !menu && !(step.after && step.times) && !!ready && !step.start && !step.done && (p < count - 1 || steps[at.i + 1]?.cls === step.cls)
   const nextRef = useRef(next); nextRef.current = next
   // A repeated tasbih counts itself, one every second and a half. With the timer off, only the number of times shows.
-  const counting = s.timed && !!step.after && !!step.times && !!ready
+  const counting = s.timed && !menu && !!step.after && !!step.times && !!ready
   const [said, setSaid] = useState(1)
   useEffect(() => { setSaid(1); if (!counting) return; const id = setInterval(() => setSaid((n) => n + 1), 1500); return () => clearInterval(id) }, [counting, at.i])
   useEffect(() => { if (counting && said > step.times!) nextRef.current() }, [counting, said, step])
@@ -165,7 +178,7 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
               <button id="menu" ref={menuButton} aria-label={t('menu')} title={t('menu')} aria-expanded={menu} aria-controls="tools" onClick={() => setMenu(!menu)}><MenuIcon aria-hidden="true" /></button>
               <div><div>{t('rakaat')}</div><div id="dots">{Array.from({ length: N }, (_, k) => <i key={k} className={step.done || k + 1 < step.r ? 'on' : k + 1 === step.r ? 'now' : ''} />)}</div></div></div>
             <div id="pos" className="card">
-              <Figure pose={step.pose} color="var(--pg-ink)" edge="var(--pg-card)" />
+              <Spot pose={step.pose} />
               <div><h1 tabIndex={-1}>{step.name}</h1><span>{step.sub}</span>
                 <p id="say">{step.units && step.move ? <>{t('asMove')} <em lang="ar-Latn">Allāhu akbar</em>{step.times && <> · <em>{t('times', { n: step.times })}</em></>}</> : step.times ? <em className="tabular-nums">{counting ? <bdi dir="ltr">{Math.min(said, step.times)} / {step.times}</bdi> : t('times', { n: step.times })}</em> : null}</p>
               </div>
@@ -181,16 +194,18 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
             </div>
           </aside>
           <main id="main" ref={main}>
-            <div id="text" ref={text}>{slides.map((x) => <div key={x.key} className={`slide ${x.role} ${x.dir}`} aria-hidden={x.role === 'out'} dangerouslySetInnerHTML={{ __html: x.html }} />)}</div>
+            <div id="text" ref={text}>{slides.map((x) => { const p = { className: `slide ${x.hall ? 'hall' : ''} ${x.role} ${x.dir}`, 'aria-hidden': x.role === 'out' }; return x.hall ? <div key={x.key} {...p}>{x.hall}</div> : <div key={x.key} {...p} dangerouslySetInnerHTML={{ __html: x.html }} /> })}</div>
             <div id="probe" ref={probe} aria-hidden="true" />
           </main>
-          {menu && <nav id="tools" ref={panel} aria-label={t('menu')}>
-            <button onClick={() => set((o) => ({ look: ({ light: 'dark', dark: 'pure', pure: 'light' } as const)[o.look] }))}>{t('colours')}</button>
+          {menu && <div id="shade"><section id="tools" ref={panel} role="dialog" aria-labelledby="menuTitle">
+            <div><h2 id="menuTitle">{t('menu')}</h2><button aria-label={t('close')} title={t('close')} onClick={closeMenu}><XIcon aria-hidden="true" /></button></div>
+            <button aria-pressed={s.timed} onClick={() => set((o) => ({ timed: !o.timed }))}>{t('pageTimer')}<span>{t(s.timed ? 'on' : 'off')}</span></button>
+            <button onClick={() => set((o) => ({ look: ({ light: 'dark', dark: 'pure', pure: 'light' } as const)[o.look] }))}>{t('colours')}<span>{t(s.look)}</span></button>
+            <button aria-pressed={s.contrast} onClick={() => set((o) => ({ contrast: !o.contrast }))}>{t('contrast')}<span>{t(s.contrast ? 'on' : 'off')}</span></button>
             <button onClick={() => set((o) => ({ rot: ({ 0: 90, 90: 270, 270: 0 } as const)[o.rot] }))}>{t('turnScreen')}</button>
             <button onClick={() => { full(); setMenu(false) }}>{t('fullScreen')}</button>
-            <button onClick={onEnd}>{t('end')}</button>
-            <button onClick={closeMenu}><XIcon aria-hidden="true" />{t('close')}</button>
-          </nav>}
+            <button onClick={onEnd}>{t('endSolat')}</button>
+          </section></div>}
           {s.bigButtons && <nav id="nav" aria-label={t('moves')}><button onClick={back}>{t('back')}</button><button className="go" onClick={next}>{step.done ? t('end') : t('next')}</button><button onClick={onEnd}>{t('end')}</button></nav>}
         </div>
         {warn && <div id="warn" role="alert">{warn}</div>}

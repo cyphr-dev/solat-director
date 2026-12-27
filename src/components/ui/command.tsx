@@ -11,7 +11,7 @@ export function CommandInput({ className, ...props }: React.ComponentProps<typeo
   return (
     <div data-slot="command-input-wrapper" className="flex min-h-12 items-center gap-2 border-b border-input px-3">
       <SearchIcon className="size-5 shrink-0 opacity-70" />
-      <CommandPrimitive.Input data-slot="command-input" className={cn('min-h-12 w-full bg-transparent text-base outline-none placeholder:text-white/60', className)} {...props} />
+      <CommandPrimitive.Input data-slot="command-input" className={cn('min-h-12 w-full bg-transparent text-base outline-none placeholder:text-soft', className)} {...props} />
     </div>
   )
 }
@@ -25,5 +25,5 @@ export function CommandEmpty(props: React.ComponentProps<typeof CommandPrimitive
 }
 
 export function CommandItem({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Item>) {
-  return <CommandPrimitive.Item data-slot="command-item" className={cn('flex min-h-11 cursor-pointer items-center gap-3 rounded-sm px-3 text-base outline-none data-[selected=true]:bg-white/15', className)} {...props} />
+  return <CommandPrimitive.Item data-slot="command-item" className={cn('flex min-h-11 cursor-pointer items-center gap-3 rounded-sm px-3 text-base outline-none data-[selected=true]:bg-foreground/15', className)} {...props} />
 }
