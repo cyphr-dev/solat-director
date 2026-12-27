@@ -18,7 +18,7 @@ export function PageButtons({ page, count, turn, past, t }: { page: number; coun
   const step = (d: 1 | -1, id: string) => {
     const end = d < 0 ? page === 0 : page >= count - 1, to = end ? past?.[d]?.name : undefined, name = t(d < 0 ? 'back' : 'next'), I = Arrow[d]
     return (
-      <Button data-turn={id} variant="ghost" size="icon" className={cn(size, to && 'wide:w-auto wide:px-3.5')} aria-label={to ? `${name}: ${to}` : name} title={to ?? name} disabled={end && !to} onClick={() => turn(d)}>
+      <Button data-turn={id} data-more={!end || undefined} variant="ghost" size="icon" className={cn(size, to && 'wide:w-auto wide:px-3.5')} aria-label={to ? `${name}: ${to}` : name} title={to ?? name} disabled={end && !to} onClick={() => turn(d)}>
         {to && d > 0 && <span className="max-wide:hidden">{to}</span>}<I aria-hidden="true" className="rtl:-scale-x-100" />{to && d < 0 && <span className="max-wide:hidden">{to}</span>}
       </Button>
     )

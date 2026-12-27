@@ -69,6 +69,11 @@
 }
 
 h1[tabindex='-1'] { outline: none; }
+/* moving with a D-pad: the button it is on has to show from across the room */
+:root[data-pad] :is(button, a, input, select, [role='slider']):focus { outline: 4px solid var(--ink) !important; outline-offset: 1px; box-shadow: 0 0 0 8px var(--cue) !important; }
+:root[data-pad] [data-solat]:focus > div { box-shadow: none; }
+:root[data-pad] #pray button:focus { outline-color: var(--pg-ink) !important; }
+[data-editing] { box-shadow: inset 0 0 0 3px var(--cue) !important; }
 /* ---- reading screen: nothing but the reading, with small facts in the corners.
    Sized from its own box, so it also works turned on its side. ---- */
 #pray { position: fixed; inset: 0; z-index: 40; overflow: hidden; background: var(--pg); color: var(--pg-ink); user-select: none; -webkit-user-select: none; touch-action: manipulation; }

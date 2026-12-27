@@ -2,19 +2,13 @@ import * as React from 'react'
 import { XIcon } from 'lucide-react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
 import { Skyline } from '@/components/Hall'
+import { useBackCloses } from '@/lib/back'
 import { TODAY } from '@/lib/sky'
 import { cn } from '@/lib/utils'
 
 /** The browser's Back button closes an open dialog instead of leaving the page behind it. */
 export function Dialog(props: React.ComponentProps<typeof DialogPrimitive.Root>) {
-  const close = React.useRef(props.onOpenChange); close.current = props.onOpenChange
-  React.useEffect(() => {
-    let mine = false, level = 0 // one dialog can open another
-    const id = setTimeout(() => { level = (history.state?.dialog ?? 0) + 1; history.pushState({ ...history.state, dialog: level }, ''); mine = true })
-    const back = () => { if (mine && (history.state?.dialog ?? 0) < level) { mine = false; close.current?.(false) } }
-    addEventListener('popstate', back)
-    return () => { clearTimeout(id); removeEventListener('popstate', back); if (mine) history.back() }
-  }, [])
+  useBackCloses(true, () => props.onOpenChange?.(false))
   return <DialogPrimitive.Root {...props} />
 }
 

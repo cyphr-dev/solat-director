@@ -7,6 +7,7 @@ import { LanguageDialog } from '@/components/LanguageDialog'
 import { ScaleButtons } from '@/components/ScaleButtons'
 import { SettingsDialog } from '@/components/SettingsDialog'
 import { PlaceDialog } from '@/components/SolatTimes'
+import { afterClose, useBackCloses } from '@/lib/back'
 import { useInstall } from '@/lib/install'
 import { LANGUAGES } from '@/lib/solat'
 import type { SetSettings, Settings } from '@/lib/settings'
@@ -16,8 +17,9 @@ import { ownName, type T } from '@/lib/i18n'
 export function AppMenu({ s, set, t }: { s: Settings; set: SetSettings; t: T }) {
   const [open, setOpen] = useState(false), [show, setShow] = useState<'lang' | 'place' | 'settings' | 'about' | null>(null), install = useInstall()
   const close = () => setShow(null)
+  useBackCloses(open, () => setOpen(false))
   const row = (id: 'lang' | 'place' | 'settings' | 'about', name: string, now?: string) => (
-    <Button id={id} variant="ghost" className="w-full justify-between gap-4 px-3 text-start" onClick={() => { setOpen(false); setShow(id) }}><span>{name}</span>{now && <bdi className="min-w-0 truncate text-sm text-soft">{now}</bdi>}</Button>
+    <Button id={id} variant="ghost" className="w-full justify-between gap-4 px-3 text-start" onClick={() => { afterClose(() => setShow(id)); setOpen(false) }}><span>{name}</span>{now && <bdi className="min-w-0 truncate text-sm text-soft">{now}</bdi>}</Button>
   )
   return <>
     <Popover open={open} onOpenChange={setOpen}>

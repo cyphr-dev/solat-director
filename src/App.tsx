@@ -3,6 +3,7 @@ import { Planner } from '@/components/Planner'
 import { Home } from '@/components/Home'
 import { Choose, type ChoosePart } from '@/components/Choose'
 import { PrayerScreen } from '@/components/PrayerScreen'
+import { useDpad } from '@/lib/dpad'
 import { useDwell } from '@/lib/dwell'
 import { isRtl, menuLang, translator } from '@/lib/i18n'
 import { planOf, remember, useSettings } from '@/lib/settings'
@@ -48,6 +49,7 @@ export default function App() {
     last.current = view
   }, [view, t])
   useDwell(s.dwell)
+  useDpad(view)
 
   const show = (v: View) => { open(v); setView(v) }
   const built = useRef(false); built.current = !!steps
@@ -73,7 +75,7 @@ export default function App() {
     } catch { setFailed(true); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}) }
     setBusy(false)
   }
-  const end = useCallback(() => history.go(-(here().d ?? 1)), []) // all the way home
+  const end = useCallback(() => history.go(-(here().d ?? 1) - (history.state?.dialog ?? 0)), []) // all the way home
   if (view === 'pray' && steps) return <PrayerScreen steps={steps} at0={at} s={s} set={set} t={t} onEnd={end} />
   const back = () => history.back()
   if (view === 'plan') return <Planner s={s} set={set} t={t} onBegin={begin} onBack={back} busy={busy} failed={failed} />

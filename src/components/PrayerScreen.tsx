@@ -5,6 +5,7 @@ import { ScaleButtons } from '@/components/ScaleButtons'
 import { cameraText } from '@/components/CameraTest'
 import { CameraFollower } from '@/lib/camera'
 import { Follower } from '@/lib/follow'
+import { useBackCloses } from '@/lib/back'
 import { masjidOf } from '@/lib/sky'
 import { pageHtml, paginate, words, type Laid } from '@/lib/paginate'
 import type { SetSettings, Settings } from '@/lib/settings'
@@ -102,12 +103,13 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
   useEffect(() => { showPointer(); return () => clearTimeout(hide.current) }, [showPointer])
 
   useEffect(() => { if (menu) panel.current?.querySelector('button')?.focus() }, [menu])
+  useBackCloses(menu, () => closeMenu())
   const closeMenu = useCallback(() => { setMenu(false); menuButton.current?.focus() }, [])
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
-      const onButton = (document.activeElement as HTMLElement | null)?.matches?.('button:focus-visible')
+      const onButton = (document.activeElement as HTMLElement | null)?.matches?.('button:focus-visible, :root[data-pad] button')
       if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key) || ([' ', 'Enter'].includes(e.key) && !onButton)) { e.preventDefault(); next() }
       else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); back() }
       else if (e.key === 'Escape') { if (menu) closeMenu(); else onEnd() }
