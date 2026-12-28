@@ -13,7 +13,7 @@ export function SettingsDialog({ s, set, t, onClose }: { s: Settings; set: SetSe
   const [testing, setTesting] = useState(false)
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent closeLabel={t('close')} className="h-[min(100dvh-24px,46rem)] max-w-[min(calc(100vw-24px),72rem)]">
+      <DialogContent closeLabel={t('close')} className="h-[min(100dvh-24px,46rem)] max-w-[48rem]">
         <DialogTitle>{t('settings')}</DialogTitle>
         <Flow minW={18} t={t}>
           <Panel title={t('looks')}>

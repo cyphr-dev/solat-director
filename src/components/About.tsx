@@ -31,7 +31,7 @@ const LIST = 'leading-relaxed [&>li]:mb-2'
 export function About({ t, onClose }: { t: T; onClose: () => void }) {
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent closeLabel={t('close')} className="h-[min(100dvh-24px,48rem)] max-w-[min(calc(100vw-24px),66rem)] leading-relaxed">
+      <DialogContent closeLabel={t('close')} className="h-[min(100dvh-24px,48rem)] max-w-[46rem] leading-relaxed">
         <div className="relative isolate -mx-5 -mt-5 h-36 shrink-0 max-tall:hidden sm:-mx-7 sm:-mt-7"><Skyline masjid={masjidOf('negara')} size="left-1/2 w-72 -translate-x-1/2" /></div>
         <DialogTitle>{t('behind')}</DialogTitle>
         <Flow minW={19} maxCols={2} gap={2.5} t={t} className="[&_li]:break-inside-avoid [&_p]:mb-3 [&_p]:break-inside-avoid [&_ul]:mb-3">
