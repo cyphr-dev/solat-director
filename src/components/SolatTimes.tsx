@@ -43,7 +43,7 @@ export function TimesList({ s, t, lang, times: { got } }: { s: Settings; t: T; l
     <ul aria-label={t('solatTimes')} className="grid grid-cols-[repeat(auto-fit,minmax(6rem,1fr))] gap-x-2 gap-y-1 wide:grid-cols-6 wide:gap-x-3">
       {got.today.map((day) => {
         const next = day.id === got.next.id, x = next ? got.next : day // after Isyak, tomorrow's Subuh
-        return <li key={x.id} aria-current={next ? 'time' : undefined} className={cn('min-w-0 rounded-xl px-2 py-0.5 leading-snug tall:py-1.5 wide:px-3', next && 'bg-secondary text-secondary-foreground')}><span className="block text-sm wrap-anywhere">{t(x.id)}</span><time dateTime={x.at.toISOString()} className={cn('block whitespace-nowrap tabular-nums wide:text-lg wide:tall:text-xl', next && 'font-bold')}><bdi>{clock(x.at)}</bdi></time></li>
+        return <li key={x.id} aria-current={next ? 'time' : undefined} className={cn('min-w-0 rounded-xl px-2 py-0.5 text-center leading-snug tall:py-1.5 wide:px-3', next && 'bg-secondary text-secondary-foreground')}><span className="block text-sm wrap-anywhere">{t(x.id)}</span><time dateTime={x.at.toISOString()} className={cn('block whitespace-nowrap tabular-nums wide:text-lg wide:tall:text-xl', next && 'font-bold')}><bdi>{clock(x.at)}</bdi></time></li>
       })}
     </ul>
   )

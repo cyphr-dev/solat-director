@@ -46,7 +46,7 @@ const Sky = ({ at = [0, .5, .84, 1] }: { at?: number[] }) => <>{at.map((o, i) =>
 const WALLS = [[1.39, 1.297, -136, -64], [1.18, 1.137, -60, -28], [1, 1, 0, 0]] // half width and point of each arch, on a wide screen and on a phone
 /** A hall of arches that opens on the sky, with a masjid on the horizon. `sky` is written in the opening and `floor` below the horizon.
     The arches are drawn around the words, whatever their language, length and size. */
-export function Hall({ masjid, header, sky, floor, className, room }: { masjid: Masjid; header?: ReactNode; sky: ReactNode; floor?: ReactNode; className?: string; room: string }) {
+export function Hall({ masjid, header, sky, floor, className, room, behind }: { masjid: Masjid; header?: ReactNode; sky: ReactNode; floor?: ReactNode; className?: string; room: string; /** the masjid may rise behind the last of the words */ behind?: boolean }) {
   const [ref, { w: W, h: H }] = useSize<HTMLDivElement>(), verse = useRef<HTMLDivElement>(null), ground = useRef<HTMLDivElement>(null), id = useId()
   const [m, setM] = useState({ top: 0, pad: 0, end: 0, hor: 0 })
   const phone = Math.min(1, Math.max(0, (1440 - W) / 1050)) // 0 on a wide screen, 1 on a phone
@@ -72,25 +72,30 @@ export function Hall({ masjid, header, sky, floor, className, room }: { masjid: 
     return () => ro.disconnect()
   }, [W, H, apex, w, rise, thick, sky])
   const { hor, end } = m, cx = W / 2, spring = apex + rise
-  const said = Math.min(.8, Math.max(.5, (end - apex) / (hor - apex || 1))) // the bright low sky starts below the words
-  const k = Math.max(0, Math.min((hor - end - 6) / 215, w * .9 / 220, .94 * Math.max(1, W / 1440)))
+  const over = behind && !document.documentElement.hasAttribute('data-contrast') ? Math.max(0, Math.min((end - apex) * .5, H * .2)) : 0
+  const said = Math.min(over ? .95 : .8, Math.max(.5, (end - apex) / (hor - apex || 1))) // the bright low sky starts below the words
+  const k = Math.max(0, Math.min((hor - end - 6 + over) / 215, w * .9 / 220, .94 * Math.max(1, W / 1440)))
   return (
     <div ref={ref} className={cn('relative isolate flex flex-col overflow-hidden', className)}>
       {hor > 0 && <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true" className="absolute inset-0 -z-10">
         <defs>
           <linearGradient id={`${id}s`} x1="0" y1={apex} x2="0" y2={hor} gradientUnits="userSpaceOnUse"><Sky at={[0, said, said + (1 - said) * .66, 1]} /></linearGradient>
-          <radialGradient id={`${id}g`} gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform={`translate(${cx} ${hor}) scale(${w * 1.05} ${Math.max(1, Math.min(w * .47, hor - end + 20))})`}><stop offset="0" style={{ stopColor: 'var(--s3)', stopOpacity: .95 }} /><stop offset=".35" style={{ stopColor: 'var(--s3)', stopOpacity: 'var(--glow)' }} /><stop offset="1" style={{ stopColor: 'var(--s3)', stopOpacity: 0 }} /></radialGradient>
+          <radialGradient id={`${id}g`} gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform={`translate(${cx} ${hor}) scale(${w * 1.05} ${Math.max(1, Math.min(w * .47, hor - end + 14))})`}><stop offset="0" style={{ stopColor: 'var(--s3)', stopOpacity: .95 }} /><stop offset=".35" style={{ stopColor: 'var(--s3)', stopOpacity: 'var(--glow)' }} /><stop offset="1" style={{ stopColor: 'var(--s3)', stopOpacity: 0 }} /></radialGradient>
           <linearGradient id={`${id}f`} x1="0" y1={hor} x2="0" y2={H} gradientUnits="userSpaceOnUse"><stop offset="0" style={{ stopColor: 'var(--f1)' }} /><stop offset=".42" style={{ stopColor: 'var(--g)' }} /></linearGradient>
           <linearGradient id={`${id}p`} x1="0" y1={hor} x2="0" y2={hor + (H - hor) * .62} gradientUnits="userSpaceOnUse"><stop offset="0" style={{ stopColor: 'var(--edge)', stopOpacity: 'var(--spill)' }} /><stop offset="1" style={{ stopColor: 'var(--edge)', stopOpacity: 0 }} /></linearGradient>
           <linearGradient id={`${id}e`} x1="0" y1={apex - 100} x2="0" y2={hor} gradientUnits="userSpaceOnUse"><stop offset="0" style={{ stopColor: 'var(--edge)', stopOpacity: .12 }} /><stop offset="1" style={{ stopColor: 'var(--edge)', stopOpacity: .95 }} /></linearGradient>
           {WALLS.map((_, i) => <linearGradient key={i} id={`${id}w${i}`} x1="0" y1="0" x2="0" y2={hor} gradientUnits="userSpaceOnUse"><stop offset="0" style={{ stopColor: `var(--w${i})` }} /><stop offset="1" style={{ stopColor: `var(--w${Math.min(i + 1, 2)})` }} /></linearGradient>)}
+          <linearGradient id={`${id}b`} x1="0" y1={end - 10} x2="0" y2={end + (hor - end) * .7} gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#fff" stopOpacity={over ? .42 : 1} /><stop offset="1" stopColor="#fff" /></linearGradient>
+          <linearGradient id={`${id}q`} x1="0" y1={apex} x2="0" y2={end + 16} gradientUnits="userSpaceOnUse"><stop offset=".3" style={{ stopColor: 'var(--s0)', stopOpacity: 0 }} /><stop offset=".8" style={{ stopColor: 'var(--s0)', stopOpacity: .45 }} /><stop offset=".94" style={{ stopColor: 'var(--s0)', stopOpacity: .4 }} /><stop offset="1" style={{ stopColor: 'var(--s0)', stopOpacity: 0 }} /></linearGradient>
+          <mask id={`${id}m`} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}><rect width={W} height={H} fill={`url(#${id}b)`} /></mask>
           <clipPath id={`${id}c`}><path d={arch(cx, w - thick * .56, spring, apex + thick * .7, hor + 1)} /></clipPath>
         </defs>
         <rect width={W} height={H} fill={`url(#${id}s)`} />
         <Stars w={W} h={apex + (hor - apex) * .6} n={Math.round(W / 9)} />
         <rect width={W} height={H} fill={`url(#${id}g)`} />
+        {over > 0 && <rect width={W} height={hor} fill={`url(#${id}q)`} />}
         <rect y={hor} width={W} height={Math.max(0, H - hor)} fill={`url(#${id}f)`} />
-        <g clipPath={`url(#${id}c)`}><g transform={`translate(${cx} ${hor + 1}) scale(${k})`}><MasjidShape masjid={masjid} /></g></g>
+        <g clipPath={`url(#${id}c)`} mask={over ? `url(#${id}m)` : undefined}><g transform={`translate(${cx} ${hor + 1}) scale(${k})`}><MasjidShape masjid={masjid} /></g></g>
         <path d={`M${cx - w} ${hor}H${cx + w}L${cx + w * 1.75} ${H}H${cx - w * 1.75}Z`} fill={`url(#${id}p)`} />
         {[2, 1, 0].map((i) => {
           const [wide, tall, up, upPhone] = WALLS[i], g = wide + (tall - wide) * phone, a = apex + up + (upPhone - up) * phone, s = spring + (2 - i) * 12 * (1 - phone) + 4, b = hor + [34 + 18 * (1 - phone), 14 + 8 * (1 - phone), 0][i], t = thick * (1 - .22 * i)

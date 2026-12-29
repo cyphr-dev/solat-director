@@ -53,14 +53,13 @@ export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings
   }, [split])
   return (
     <main ref={box} className={cn('h-dvh overflow-hidden', !fit.done && 'invisible')}>
-      <Hall masjid={TODAY} className={cn('h-full', fit.done && fit.n === FITS.length - 1 && 'overflow-y-auto')} room={cn('min-h-[clamp(3rem,16dvh,15rem)]', fit.n > 0 && at > 0 || fit.n >= FITS.length - 2 ? 'min-h-4' : 'min-h-[clamp(2.5rem,11dvh,9rem)]')}
+      <Hall masjid={TODAY} behind className={cn('h-full', fit.done && fit.n === FITS.length - 1 && 'overflow-y-auto')} room={fit.n > 0 && at > 0 || fit.n >= FITS.length - 2 ? 'min-h-4' : s.contrast ? 'min-h-[clamp(2.5rem,13dvh,9rem)]' : 'min-h-[clamp(2rem,7dvh,6rem)]'}
         header={<header className="flex items-center justify-between gap-4 px-[max(16px,4vw)] pt-2 tall:pt-5">
-          <h1 tabIndex={-1} dir="ltr" className="text-xl font-bold wide:text-2xl">Solat Director</h1>
+          <div className="leading-tight"><h1 tabIndex={-1} dir="ltr" className="text-xl font-bold wide:text-2xl">Solat Director</h1><p className="text-sm max-tall:hidden">{TODAY.name}</p></div>
           <AppMenu s={s} set={set} t={t} />
         </header>}
         sky={at === 0 || !times.got ? verse : at === 1 ? <NextSolat t={t} lang={lang} times={times} tall /> : <h2 className="on-sky text-lg font-bold">{t('solatTimes')}</h2>}
-        floor={<div className="mx-auto grid w-full max-w-[calc(1240px+8vw)] gap-2 px-[max(12px,4vw)] pt-1 pb-2 tall:gap-4 tall:pt-3 tall:pb-6">
-          {!split && <p className="text-center text-sm">{TODAY.name}</p>}
+        floor={<div className="mx-auto grid w-full max-w-[calc(1240px+8vw)] flex-[2] content-evenly gap-2 px-[max(12px,4vw)] pt-1 pb-2 tall:gap-5 tall:pt-4 tall:pb-7 wide:tall:min-h-[39dvh]">
           {!split && times.got && <div className="text-center"><NextSolat t={t} lang={lang} times={times} /></div>}
           {(!split || at === pages - 1) && <TimesList s={s} t={t} lang={lang} times={times} />}
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">

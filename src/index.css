@@ -11,7 +11,7 @@
    s0 to s3: the sky from its top to the horizon. w0 to w2: the walls, near to far. f1: the floor at the horizon. fig: the masjid. */
 [data-sky='subuh'] { --s0: #0b1c4a; --s1: #27468f; --s2: #8a6fae; --s3: #ffc9a3; --glow: .45; --star: 1; }
 [data-sky='zohor'] { --s0: #0a4f98; --s1: #1662ae; --s2: #2f7cc4; --s3: #dff1ff; --glow: .25; --star: 0; }
-[data-sky='asar'] { --s0: #1d5a94; --s1: #3f7fd0; --s2: #a9b4ea; --s3: #ffd9a6; --glow: .45; --star: 0; }
+[data-sky='asar'] { --s0: #1d5a94; --s1: #2f6bbb; --s2: #a9b4ea; --s3: #ffd9a6; --glow: .45; --star: 0; }
 [data-sky='maghrib'] { --s0: #2a1b52; --s1: #7a2f6b; --s2: #d9553f; --s3: #ffb45c; --glow: .45; --star: 0; }
 [data-sky='isyak'] { --s0: #040a1f; --s1: #0b1a45; --s2: #1b3a78; --s3: #7fa6e0; --glow: .45; --star: 1; }
 :root {
