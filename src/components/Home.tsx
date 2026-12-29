@@ -71,7 +71,7 @@ export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings
           </div>}
         </div>} />
       {/* the hall lies on top of this strip and casts its shadow on it */}
-      {times.got && (!split || at === pages - 1) && <div id="times" className="shrink-0 bg-(--strip) px-[max(8px,3vw)] pt-2 pb-2 text-(--strip-ink) wide:pb-3 tall:wide:pt-7 tall:wide:pb-8"><div className="mx-auto max-w-[1240px]"><TimesList s={s} t={t} lang={lang} times={times} /></div></div>}
+      {times.got && (!split || at === pages - 1) && <div id="times" className="shrink-0 bg-(--strip) pt-2 pb-2 text-(--strip-ink) wide:pb-3 tall:wide:pt-7 tall:wide:pb-8"><TimesList s={s} t={t} lang={lang} times={times} /></div>}
     </main>
   )
 }
