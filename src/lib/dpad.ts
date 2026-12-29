@@ -96,7 +96,7 @@ function move(key: Dir): boolean {
     if (rot === '90') [x, y] = [-y, x]; else if (rot === '270') [x, y] = [y, -x]
   }
   root.setAttribute('data-pad', '')
-  if (!was) { focus(last && document.activeElement === document.body ? near(last) : first()); return true }
+  if (!was) { focus(last && document.activeElement === document.body ? near(last) : (y > 0 && !stage && stops().find((e) => e.closest('[data-rakaat]'))) || first()); return true } // down goes into the plan
   if (x && was.matches('[role=slider]')) return false
   if (x && was.matches('input') && (was as HTMLInputElement).value) {
     const i = was as HTMLInputElement, at = i.selectionStart
