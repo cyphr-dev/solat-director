@@ -3,9 +3,9 @@ import { BookmarkPlusIcon, HistoryIcon, PencilIcon, PlayIcon, ShuffleIcon, Spark
 import { Button } from '@/components/ui/button'
 import { Body } from '@/components/Figure'
 import { NewSolat } from '@/components/NewSolat'
-import { Flow, rem, Tiles } from '@/components/Pages'
+import { Flow } from '@/components/Pages'
 import { Check, Choice, Panel } from '@/components/Panel'
-import { RakaatDoor, RakaatRow } from '@/components/Rakaat'
+import { RakaatList } from '@/components/Rakaat'
 import { Screen, useParts } from '@/components/Screen'
 import { SolatDetails } from '@/components/SolatDetails'
 import { SurahPicker } from '@/components/SurahPicker'
@@ -32,7 +32,7 @@ export function Planner({ s, set, t, onBegin, onBack, busy, failed }: { s: Setti
   const route: [Pose, string][] = [['takbir', 'Takbir'], ['stand', t('sUp')], ['ruku', t('p_ruku')], ['rise', t('p_itidal')], ['sujud', t('p_sujud')], ['sit', t('s_sitting')], ['sujud', t('p_sujud')], ['sit', t('s_sitting')]]
   // One press fills every rakaat. The surahs there before can be put back.
   const fill = (rows: Pick[][]) => { keepUndo(); edit({ rows: now.rows.map((_, i) => rows[i] ?? []) }) }
-  const before = lastRows(s), wide = innerWidth >= 40 * rem()
+  const before = lastRows(s)
   const quick = [['qShort', SparklesIcon, () => fill(shortRows(now))], ...(before ? [['qLast', HistoryIcon, () => fill(before)] as const] : []), ['qRandom', ShuffleIcon, () => fill(randomRows(now))]] as const
 
   return (
@@ -47,10 +47,7 @@ export function Planner({ s, set, t, onBegin, onBack, busy, failed }: { s: Setti
         <div role="group" aria-label={t('surahsOnly')} className="flex shrink-0 justify-center gap-2 max-wide:gap-1.5">
           {quick.map(([k, Icon, run]) => <Button key={k} id={k} variant="outline" className="shrink rounded-full px-4 text-sm leading-tight max-wide:flex-1 max-wide:gap-1.5 max-wide:px-2.5" onClick={run}><Icon aria-hidden="true" className="size-4 max-wide:hidden" />{t(k)}</Button>)}
         </div>
-        <Tiles key={wide ? 'doors' : 'rows'} t={t} slot={slot} fill items={plan} minW={wide ? (innerHeight < 28 * rem() && plan.some((r) => r.length > 1) ? 16 : 10) : 99} minH={wide ? 17 : 3.7} gap={wide ? .75 : .5} maxCols={4} render={(picks, r, { w, h }) => {
-          const Rakaat = wide ? RakaatDoor : RakaatRow
-          return <Rakaat key={r} r={r} picks={picks} w={w} h={h} pace={s.pace} lang={document.documentElement.lang} t={t} onPick={(j) => setPicking({ r, j })} onRemove={(j) => { keepUndo(); change((x) => { x[r].splice(j, 1) }) }} />
-        }} />
+        <RakaatList key={now.id || now.solat} plan={plan} pace={s.pace} lang={document.documentElement.lang} t={t} onPick={(r, j) => setPicking({ r, j })} onRemove={(r, j) => { keepUndo(); change((x) => { x[r].splice(j, 1) }) }} />
       </>}
       {part === 'readings' && <Flow t={t} slot={slot} minW={19}>
         <Panel title={t('show')}>

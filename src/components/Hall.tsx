@@ -81,7 +81,7 @@ export function Hall({ masjid, header, sky, floor, className, room }: { masjid: 
           <linearGradient id={`${id}s`} x1="0" y1={apex} x2="0" y2={hor} gradientUnits="userSpaceOnUse"><Sky at={[0, said, said + (1 - said) * .66, 1]} /></linearGradient>
           <radialGradient id={`${id}g`} gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform={`translate(${cx} ${hor}) scale(${w * 1.05} ${Math.max(1, Math.min(w * .47, hor - end + 20))})`}><stop offset="0" style={{ stopColor: 'var(--s3)', stopOpacity: .95 }} /><stop offset=".35" style={{ stopColor: 'var(--s3)', stopOpacity: 'var(--glow)' }} /><stop offset="1" style={{ stopColor: 'var(--s3)', stopOpacity: 0 }} /></radialGradient>
           <linearGradient id={`${id}f`} x1="0" y1={hor} x2="0" y2={H} gradientUnits="userSpaceOnUse"><stop offset="0" style={{ stopColor: 'var(--f1)' }} /><stop offset=".42" style={{ stopColor: 'var(--g)' }} /></linearGradient>
-          <linearGradient id={`${id}p`} x1="0" y1={hor} x2="0" y2={hor + (H - hor) * .62} gradientUnits="userSpaceOnUse"><stop offset="0" style={{ stopColor: 'var(--s3)', stopOpacity: 'var(--spill)' }} /><stop offset="1" style={{ stopColor: 'var(--s3)', stopOpacity: 0 }} /></linearGradient>
+          <linearGradient id={`${id}p`} x1="0" y1={hor} x2="0" y2={hor + (H - hor) * .62} gradientUnits="userSpaceOnUse"><stop offset="0" style={{ stopColor: 'var(--edge)', stopOpacity: 'var(--spill)' }} /><stop offset="1" style={{ stopColor: 'var(--edge)', stopOpacity: 0 }} /></linearGradient>
           <linearGradient id={`${id}e`} x1="0" y1={apex - 100} x2="0" y2={hor} gradientUnits="userSpaceOnUse"><stop offset="0" style={{ stopColor: 'var(--edge)', stopOpacity: .12 }} /><stop offset="1" style={{ stopColor: 'var(--edge)', stopOpacity: .95 }} /></linearGradient>
           {WALLS.map((_, i) => <linearGradient key={i} id={`${id}w${i}`} x1="0" y1="0" x2="0" y2={hor} gradientUnits="userSpaceOnUse"><stop offset="0" style={{ stopColor: `var(--w${i})` }} /><stop offset="1" style={{ stopColor: `var(--w${Math.min(i + 1, 2)})` }} /></linearGradient>)}
           <clipPath id={`${id}c`}><path d={arch(cx, w - thick * .56, spring, apex + thick * .7, hor + 1)} /></clipPath>
@@ -158,7 +158,7 @@ export function SolatDoor({ id: solat }: { id: string }) {
           <rect width={w} height={h} fill={`url(#${id}s)`} /><Stars w={w} h={h * .5} n={Math.round(w / 8)} seed={solat.length * 31 + 232} />
           {solat === 'isyak' && <path d={`M${w * .53} ${h * .14}a${w * .085} ${w * .085} 0 1 0 ${w * .05} ${w * .115}a${w * .075} ${w * .075} 0 0 1 ${-w * .05} ${-w * .115}`} fill="#fff" />}
           {sun && <g fill={solat === 'zohor' ? '#fff' : solat === 'asar' ? '#fff0c4' : '#ffe3a6'}><circle cx={w * sun[0]} cy={h * sun[1]} r={k * .15} opacity=".25" /><circle cx={w * sun[0]} cy={h * sun[1]} r={k * .085} /></g>}
-          <rect y={low} width={w} height={h - low} fill="#0c1226" /><path d={`M${w * .3} ${low}H${w * .7}L${w} ${h}H0Z`} opacity=".12" style={{ fill: 'var(--s3)' }} />
+          <rect y={low} width={w} height={h - low} fill="#0c1226" /><path d={`M${w * .3} ${low}H${w * .7}L${w} ${h}H0Z`} opacity=".12" style={{ fill: '#a9b8e0' }} />
         </g>
         <path d={a} fill="none" style={{ stroke: 'var(--door, var(--line))', strokeWidth: 'var(--door-w, 2)' }} />
       </svg>}

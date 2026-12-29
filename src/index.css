@@ -7,28 +7,24 @@
 @custom-variant max-wide (&:where(:root:not([data-wide]) *));
 @custom-variant max-tall (&:where(:root:not([data-tall]) *));
 
-/* A hall that opens on the sky. The sky follows the solat times, the stone takes its light from the sky, and magenta marks what comes next.
+/* A hall that opens on the sky. The sky follows the solat times, the hall and the controls keep to cool slate, and magenta marks what comes next.
    s0 to s3: the sky from its top to the horizon. w0 to w2: the walls, near to far. f1: the floor at the horizon. fig: the masjid. */
 [data-sky='subuh'] { --s0: #0b1c4a; --s1: #27468f; --s2: #8a6fae; --s3: #ffc9a3; --glow: .45; --star: 1; }
 [data-sky='zohor'] { --s0: #0a4f98; --s1: #1662ae; --s2: #2f7cc4; --s3: #dff1ff; --glow: .25; --star: 0; }
-[data-sky='asar'] { --s0: #1d5a94; --s1: #336d9b; --s2: #c99a5b; --s3: #ffdf9e; --glow: .45; --star: 0; }
+[data-sky='asar'] { --s0: #1d5a94; --s1: #3f7fd0; --s2: #a9b4ea; --s3: #ffd9a6; --glow: .45; --star: 0; }
 [data-sky='maghrib'] { --s0: #2a1b52; --s1: #7a2f6b; --s2: #d9553f; --s3: #ffb45c; --glow: .45; --star: 0; }
 [data-sky='isyak'] { --s0: #040a1f; --s1: #0b1a45; --s2: #1b3a78; --s3: #7fa6e0; --glow: .45; --star: 1; }
 :root {
-  --w0: #131a35; --w1: #1d2748; --w2: #2b365e; --edge: #f0b79c; --f1: #43436c; --g: #0f152b; --card: #1b2443; --fig: var(--w0); --spill: .32;
-  --ink: #fff; --soft: #c9d2ec; --line: #ffffff33; --plate: #fff; --plate-ink: #131a35; --cue: #dd1286;
+  --w0: #0f172a; --w1: #1a2438; --w2: #2a364e; --edge: #d3def5; --f1: #3a4a70; --g: #0b1120; --card: #1a2336; --fig: var(--w0); --spill: .32;
+  --ink: #fff; --soft: #cbd5e1; --line: #ffffff26; --plate: #fff; --plate-ink: #0f172a; --cue: #dd1286;
   /* reading screen */
   --pg: #080c1c; --pg-ink: #fff; --pg-say: #b4c0de; --pg-soft: #cfd9ee; --pg-no: #9dc0ff; --pg-tr: #cfe0ff; --pg-mean: #c3cbdf; --pg-line: #2a3560; --pg-fill: #8391bb; --pg-card: #131b36; --pg-edge: #2a3560; --pg-item: #27355f;
   color-scheme: dark;
 }
-:root[data-sky='zohor'] { --w0: #17375a; --w1: #22496f; --w2: #335f88; --edge: #e8f5ff; --f1: #3a6a94; --g: #112a45; --card: #1b3b5c; --soft: #cfe1f1; --plate-ink: #17375a; --spill: .14; }
-:root[data-sky='asar'] { --w0: #33261d; --w1: #4a382a; --w2: #66503b; --edge: #ffdc9c; --f1: #7a5d3e; --g: #271d16; --card: #3d2f25; --soft: #ecdccb; --plate-ink: #33261d; --spill: .18; }
-:root[data-sky='maghrib'] { --w0: #26132f; --w1: #3a1c41; --w2: #552a52; --edge: #ffb27a; --f1: #7a3a55; --g: #1d0e25; --card: #321a3b; --soft: #ecd0e0; --plate-ink: #26132f; --spill: .24; }
-:root[data-sky='isyak'] { --w0: #0a1024; --w1: #111a36; --w2: #1a264a; --edge: #9dbcf0; --f1: #2a3f70; --g: #070c1b; --card: #131c38; --soft: #c3cfea; --plate-ink: #0a1024; }
 :root[data-look='light'] {
-  --w0: #e9e4e1; --w1: #dcd3d2; --w2: #c9bcc4; --edge: #fff1e4; --f1: #e3bfb4; --g: #f3efec; --card: #fff; --fig: #131a35;
-  --ink: #131a35; --soft: #454d6b; --line: #131a3533; --plate: #131a35; --plate-ink: #fff;
-  --pg: #fff; --pg-ink: #131a35; --pg-say: #4a5270; --pg-soft: #33414e; --pg-no: #1462ad; --pg-tr: #27468f; --pg-mean: #3d4560; --pg-line: #d8cdd0; --pg-fill: #6f7690; --pg-card: #f1ecea; --pg-edge: #d8cdd0; --pg-item: #fff;
+  --w0: #f1f5f9; --w1: #dfe6ef; --w2: #c5d0de; --edge: #fff; --f1: #c9d5e6; --g: #f8fafc; --card: #fff; --fig: #0f172a;
+  --ink: #0f172a; --soft: #475569; --line: #0f172a26; --plate: #0f172a; --plate-ink: #fff;
+  --pg: #fff; --pg-ink: #131a35; --pg-say: #4a5270; --pg-soft: #33414e; --pg-no: #1462ad; --pg-tr: #27468f; --pg-mean: #3d4560; --pg-line: #cbd5e1; --pg-fill: #64748b; --pg-card: #f1f5f9; --pg-edge: #cbd5e1; --pg-item: #fff;
   color-scheme: light;
 }
 :root[data-look='pure'] {

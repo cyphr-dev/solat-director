@@ -32,7 +32,7 @@ export function SurahPicker({ rakaat, current, onPick, onClose, t }: { rakaat: n
         </div>
         {hits.length ? <Tiles items={hits} minW={16} minH={3.4} gap={.3} at={Math.max(0, hits.findIndex((s) => s.n === n))} reset={key} t={t} render={(s) => (
           <button key={s.n} data-surah={s.n} aria-pressed={s.n === n} onClick={() => { setN(s.n); setFrom('1'); setTo(String(s.count)) }}
-            className={cn('grid min-w-0 cursor-pointer grid-cols-[2rem_1fr_auto] items-center gap-2 rounded-xl px-3 text-start leading-tight outline-none hover:bg-foreground/10 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset', s.n === n && 'bg-linear-to-r from-(--s0) to-(--s1) text-white inset-ring-2 inset-ring-ring')}>
+            className={cn('grid min-w-0 cursor-pointer grid-cols-[2rem_1fr_auto] items-center gap-2 rounded-xl px-3 text-start leading-tight outline-none hover:bg-foreground/10 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset', s.n === n && 'bg-secondary text-secondary-foreground hover:bg-secondary')}>
             <span>{s.n}</span><span className="min-w-0 font-bold"><span className="line-clamp-1">{s.name}</span><span className={cn('block text-sm font-normal', s.n !== n && 'text-soft')}>{t('ayat', { n: s.count })}</span></span><span lang="ar" className="font-quran text-2xl leading-relaxed whitespace-nowrap">{s.ar}</span>
           </button>)} /> : <p className="flex-1 py-4">{t('none')}</p>}
         {n && <div className="flex shrink-0 flex-wrap items-end gap-3 border-t border-line pt-3">

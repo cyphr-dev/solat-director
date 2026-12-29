@@ -1,12 +1,12 @@
+import { useState } from 'react'
 import { PlusIcon, RefreshCwIcon, XIcon } from 'lucide-react'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
-import { Doorway, rise } from '@/components/Hall'
+import { useSize } from '@/components/Hall'
 import { rem, Tiles } from '@/components/Pages'
 import { pickLabel, seconds, surahOf, type Pick } from '@/lib/solat'
 import { cn } from '@/lib/utils'
 import type { T } from '@/lib/i18n'
-
-interface Props { r: number; picks: Pick[]; w: number; h: number; pace: number; lang: string; onPick: (j: number) => void; onRemove: (j: number) => void; t: T }
 
 /** About how long, in tens of seconds and then in minutes. */
 function time(sec: number, lang: string) {
@@ -15,50 +15,57 @@ function time(sec: number, lang: string) {
 }
 
 /** One surah. The whole card changes it. */
-function Surah({ p, w, h, pace, lang, onPick, onRemove, t }: { p: Pick; w: number; h: number; pace: number; lang: string; onPick: () => void; onRemove: () => void; t: T }) {
-  const u = rem(), tall = h > 10 * u, note = `${t('ayat', { n: p.b - p.a + 1 })} · ${time(seconds(p, pace), lang)}`
-  const swap = <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-sm font-bold group-hover:bg-white/25"><RefreshCwIcon aria-hidden="true" className="size-3.5" />{t('swap')}</span>
+function Surah({ p, w, pace, lang, onPick, onRemove, t }: { p: Pick; w: number; pace: number; lang: string; onPick: () => void; onRemove: () => void; t: T }) {
+  const u = rem(), note = `${t('ayat', { n: p.b - p.a + 1 })} · ${time(seconds(p, pace), lang)}`
   return (
     <div className="relative flex min-w-0">
-      <button data-surah-card onClick={onPick} aria-label={`${t('change', { s: pickLabel(p) })}. ${note}`} className={cn('group flex min-w-0 flex-1 cursor-pointer items-center overflow-hidden rounded-2xl bg-[#0a1026]/55 text-start leading-tight inset-ring inset-ring-white/20 outline-none hover:bg-[#0a1026]/70 focus-visible:ring-[3px] focus-visible:ring-white', tall ? 'flex-col justify-center gap-1 px-3 text-center' : 'gap-2 ps-3.5 pe-11')}>
-        {tall && <span lang="ar" className="max-w-full truncate font-quran text-4xl/[1.8]">{surahOf(p.s).ar}</span>}
-        <span className="min-w-0 max-w-full flex-1 data-tall:flex-none" data-tall={tall || undefined}><span className={cn('line-clamp-1 font-bold', tall && 'text-lg')}>{pickLabel(p)}</span><span className="line-clamp-1 text-sm text-white/85">{note}</span></span>
-        {tall ? <span className="mt-2">{swap}</span> : w > 17 * u ? swap : <span className="grid size-7 shrink-0 place-content-center rounded-full bg-white/15"><RefreshCwIcon aria-hidden="true" className="size-3.5" /></span>}
+      <button data-surah-card onClick={onPick} aria-label={`${t('change', { s: pickLabel(p) })}. ${note}`} className="group flex min-w-0 flex-1 cursor-pointer items-center gap-3 overflow-hidden rounded-xl bg-foreground/7 ps-3.5 pe-12 text-start leading-tight outline-none hover:bg-foreground/12 focus-visible:ring-[3px] focus-visible:ring-ring">
+        <span className="min-w-0 flex-1"><span className="line-clamp-1 font-bold">{pickLabel(p)}</span><span className="line-clamp-1 text-sm text-soft">{note}</span></span>
+        {w > 26 * u && <span lang="ar" className="shrink-0 font-quran text-2xl/[1.8]">{surahOf(p.s).ar}</span>}
+        <span className={cn('flex shrink-0 items-center gap-1.5 rounded-full bg-foreground/10 py-1 text-sm font-bold group-hover:bg-foreground/18', w > 16 * u ? 'px-3' : 'px-2.5')}><RefreshCwIcon aria-hidden="true" className="size-3.5" />{t('swap')}</span>
       </button>
-      <Button variant="ghost" size="icon" className={cn('absolute end-0 size-11 focus-visible:ring-white', tall ? 'top-0' : 'top-1/2 -translate-y-1/2')} aria-label={t('remove', { s: pickLabel(p) })} onClick={onRemove}><XIcon /></Button>
+      <Button variant="ghost" size="icon" className="absolute end-0.5 top-1/2 size-11 -translate-y-1/2" aria-label={t('remove', { s: pickLabel(p) })} onClick={onRemove}><XIcon /></Button>
     </div>
   )
 }
 
-const Surahs = ({ picks, onPick, onRemove, ...x }: Props) => (
-  <Tiles t={x.t} fill side items={picks} minW={99} minH={3} gap={.4} render={(p, j, { w, h }) => <Surah key={j} {...x} p={p} w={w} h={h} onPick={() => onPick(j)} onRemove={() => onRemove(j)} />} />
+/** The number of a rakaat in a small arch. */
+const Arch = ({ n, open }: { n: number; open: boolean }) => (
+  <span className={cn('relative grid h-9 w-8 shrink-0 place-content-center pt-1 font-bold', open && 'text-primary-foreground')}>
+    <svg viewBox="0 0 32 36" aria-hidden="true" className={cn('absolute inset-0 size-full', open ? 'fill-primary' : 'fill-foreground/12')}><path d="M0 33V17C0 7 10 6 16 0c6 6 16 7 16 17v16a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z" /></svg><span className="relative">{n}</span>
+  </span>
 )
 
-/** A rakaat as a doorway, where there is room for them side by side. One without a surah stays in the background. */
-export function RakaatDoor(x: Props) {
-  const { r, picks, w, h, t } = x, low = h < 16 * rem(), empty = !picks.length
+/** The rakaat of a solat, one open at a time so that they always fit. With little height they stand side by side, with the open one below. */
+export function RakaatList({ plan, pace, lang, onPick, onRemove, t }: { plan: Pick[][]; pace: number; lang: string; onPick: (r: number, j: number) => void; onRemove: (r: number, j: number) => void; t: T }) {
+  const [box, { w, h }] = useSize<HTMLDivElement>(), [open, setOpen] = useState('0'), u = rem()
+  const n = plan.length, only = t('only', { s: surahOf(1).name }), tall = h / u
+  const across = tall < n * 2.75 + 3.9, head = across ? 2.9 : Math.max(2.75, Math.min(3.6, (tall - 7.4) / n)), rest = tall - (across ? head + .5 : n * head) - .2
+  const beside = across || rest < 7.2, room = rest - (across ? 0 : beside ? .6 : 4) // for the surahs of the open one
   return (
-    <div data-rakaat={r + 1} className="relative isolate flex min-w-0 flex-col items-stretch gap-1.5 px-4 pb-3 text-center text-white" style={{ paddingTop: rise(w, h) * (low ? .36 : .42) + 8 }}>
-      <Doorway seed={r} className={cn(empty && 'brightness-[.62] saturate-[.6]')} />
-      <h2 className="font-title text-2xl leading-tight font-bold">{t('rakaatN', { n: r + 1 })}</h2>
-      {empty ? <p className="on-sky my-auto text-lg leading-tight">{t('only', { s: surahOf(1).name })}</p>
-        : <>{!low && <p className="leading-tight"><span lang="ar" className="font-quran text-lg leading-relaxed">{surahOf(1).ar}</span> {surahOf(1).name}</p>}<Surahs {...x} /></>}
-      <Button data-add={r + 1} variant="ghost" className="mx-auto rounded-full bg-[#0a1026]/45 px-4 text-sm leading-tight hover:bg-[#0a1026]/80 focus-visible:ring-white" onClick={() => x.onPick(picks.length)}><PlusIcon aria-hidden="true" className="size-4" />{t('addSurah')}</Button>
-    </div>
-  )
-}
-
-/** A rakaat as a row, so that a whole solat fits on a phone. On a short one, all on one line. */
-export function RakaatRow(x: Props) {
-  const { r, picks, h, t } = x, empty = !picks.length, line = h < 6.2 * rem()
-  const title = <div className={cn('min-w-0 leading-tight', (empty || !line) && 'flex-1')}><h2 className={cn('on-sky font-title leading-tight font-bold', line ? 'text-lg' : 'text-xl')}>{t('rakaatN', { n: r + 1 })}</h2>{empty && <p className="on-sky text-sm">{t('only', { s: surahOf(1).name })}</p>}</div>
-  const add = line && !empty
-    ? <Button data-add={r + 1} variant="ghost" size="icon" className="focus-visible:ring-white" aria-label={`${t('addSurah')}, ${t('rakaatN', { n: r + 1 })}`} onClick={() => x.onPick(picks.length)}><PlusIcon aria-hidden="true" /></Button>
-    : <Button data-add={r + 1} variant="ghost" className="shrink px-3 py-1 text-sm leading-tight focus-visible:ring-white" onClick={() => x.onPick(picks.length)}><PlusIcon aria-hidden="true" className="size-4" />{t('addSurah')}</Button>
-  return (
-    <div data-rakaat={r + 1} className={cn('relative isolate flex min-w-0 overflow-hidden rounded-2xl p-1.5 text-white', line || empty ? 'items-center gap-1.5 ps-3.5' : 'flex-col gap-0.5')}>
-      <i aria-hidden="true" className={cn('skyline absolute inset-0 -z-10', empty && 'brightness-[.62] saturate-[.6]')} />
-      {line || empty ? <>{title}{!empty && <div className="flex min-w-0 flex-1 self-stretch"><Surahs {...x} /></div>}{add}</> : <><div className="flex shrink-0 items-center gap-2 ps-2">{title}{add}</div><Surahs {...x} /></>}
+    <div ref={box} className="min-h-0 flex-1">
+      {h > 0 && <Accordion type="single" collapsible={!across} value={open} onValueChange={setOpen} className={cn('mx-auto h-full max-w-[46rem]', across ? 'grid max-w-none grid-rows-[auto_1fr] gap-2' : 'h-auto divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card')} style={across ? { gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` } : undefined}>
+        {plan.map((picks, r) => {
+          const on = open === String(r)
+          const icon = beside && !!picks.length && w < 40 * u, name = t('addSurah')
+          const add = <Button data-add={r + 1} variant={icon ? 'outline' : 'ghost'} size={icon ? 'icon' : 'default'} className={cn('shrink-0 text-sm leading-tight', !icon && 'px-3.5')} aria-label={icon ? name : undefined} onClick={() => onPick(r, picks.length)}><PlusIcon aria-hidden="true" className="size-4" />{!icon && name}</Button>
+          return (
+            <AccordionItem key={r} value={String(r)} data-rakaat={r + 1} className={cn('rounded-none border-x-0 border-t-0 bg-transparent last:border-b-0', across && 'contents')}>
+              <AccordionTrigger aria-label={`${t('rakaatN', { n: r + 1 })}. ${picks.map(pickLabel).join(', ') || only}`} style={{ minHeight: `${head}rem` }} className={cn(across && 'justify-center gap-2 rounded-xl border border-line bg-card px-2 [&>svg:last-child]:hidden')}>
+                <Arch n={r + 1} open={on} />
+                {(!across || w > 38 * u) && <span className="shrink-0 text-lg font-bold">{t('rakaatN', { n: r + 1 })}</span>}
+                {!across && <span className={cn('ms-auto line-clamp-1 min-w-0 text-end text-sm', picks.length ? 'font-bold' : 'text-soft', on && 'invisible')}>{picks.map(pickLabel).join(', ') || only}</span>}
+              </AccordionTrigger>
+              <AccordionContent className={cn('flex gap-1.5', beside || !picks.length ? 'items-center' : 'flex-col items-start', !across && 'px-3 pb-2.5')} {...(across && { style: { gridColumn: '1 / -1', gridRow: 2 } })}>
+                {picks.length
+                  ? <div className={cn('flex w-full min-w-0 flex-col', beside && 'flex-1')} style={{ height: `${Math.max(3, Math.min(room, picks.length * 4 - .4))}rem` }}><Tiles t={t} fill side items={picks} minW={99} minH={2.9} gap={.4} render={(p, j, { w }) => <Surah key={j} p={p} w={w} pace={pace} lang={lang} t={t} onPick={() => onPick(r, j)} onRemove={() => onRemove(r, j)} />} /></div>
+                  : <p className="flex-1 ps-1 text-soft">{only}</p>}
+                {add}
+              </AccordionContent>
+            </AccordionItem>
+          )
+        })}
+      </Accordion>}
     </div>
   )
 }
