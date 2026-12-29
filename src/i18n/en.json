@@ -181,5 +181,19 @@
  "readings": "Readings",
  "savePlan": "Save this plan",
  "edit": "Edit",
- "swap": "Change"
+ "swap": "Change",
+ "row": "Several solat in a row",
+ "terawih": "Terawih",
+ "howMany": "How many solat",
+ "rEach": "Rakaat in each",
+ "endWitir": "End with Witir",
+ "noWitir": "None",
+ "total": "{n} rakaat in all",
+ "solatN": "Solat {n}",
+ "solatOf": "Solat {n} of {m}",
+ "qSame": "Same in every solat",
+ "afterLast": "After the last solat",
+ "afterEach": "After every solat",
+ "fewer": "Fewer",
+ "more": "More"
 }

@@ -181,5 +181,19 @@
  "readings": "Lesungen",
  "savePlan": "Diesen Plan speichern",
  "edit": "Bearbeiten",
- "swap": "Ändern"
+ "swap": "Ändern",
+ "row": "Mehrere Gebete nacheinander",
+ "terawih": "Tarawih",
+ "howMany": "Anzahl der Gebete",
+ "rEach": "Rakas in jedem",
+ "endWitir": "Mit Witr abschließen",
+ "noWitir": "Nein",
+ "total": "{n} Rakas insgesamt",
+ "solatN": "Gebet {n}",
+ "solatOf": "Gebet {n} von {m}",
+ "qSame": "In jedem Gebet gleich",
+ "afterLast": "Nach dem letzten Gebet",
+ "afterEach": "Nach jedem Gebet",
+ "fewer": "Weniger",
+ "more": "Mehr"
 }

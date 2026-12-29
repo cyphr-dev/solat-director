@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import type { Place } from '@/lib/times'
-import { LANGUAGES, MAX_RAKAAT, SHOWS, SOLAT, whole, type After, type Pick, type Plan, type Show, type SolatId } from '@/lib/solat'
+import { LANGUAGES, MAX_RAKAAT, SHOWS, shortSeries, SOLAT, whole, withRows, type After, type Pick, type Plan, type Series, type Show, type SolatId } from '@/lib/solat'
 
 /** A solat begun before. A saved solat is kept by its id, so the list always shows it as it is now. */
 export type Recent = { at: number; solat: SolatId; plan: Pick[][] } | { at: number; preset: string }
@@ -53,6 +53,11 @@ export const savePreset = (s: Settings, from: Omit<Plan, 'id'>): Partial<Setting
   return { presets: [...s.presets, { ...from, id, rows: Array.from({ length: MAX_RAKAAT }, (_, i) => from.rows[i] ?? []) }], preset: id }
 }
 export const newPlan = (name: string, r: number): Omit<Plan, 'id'> => ({ name, solat: null, r, rows: [], show: { ...showAll(true), qunut: false }, after: [], awal: true })
+/** A series begins with a short surah in every rakaat, because there are many to fill. */
+export const newSeries = (name: string, x: Omit<Series, 'sets' | 'end'>): Omit<Plan, 'id'> => {
+  const series = { ...x, sets: [], end: [] }, plan = { ...newPlan(name, x.r), id: '', series }
+  return { ...plan, series: withRows(series, shortSeries(plan)) }
+}
 export const removePreset = (s: Settings, id: string): Partial<Settings> => ({
   presets: s.presets.filter((x) => x.id !== id), preset: s.preset === id ? '' : s.preset, recent: s.recent.filter((x) => !('preset' in x && x.preset === id)),
 })

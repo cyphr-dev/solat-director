@@ -181,5 +181,19 @@
  "readings": "Lecturas",
  "savePlan": "Guardar este plan",
  "edit": "Editar",
- "swap": "Cambiar"
+ "swap": "Cambiar",
+ "row": "Varias oraciones seguidas",
+ "terawih": "Tarawih",
+ "howMany": "Número de oraciones",
+ "rEach": "Rakaas en cada una",
+ "endWitir": "Terminar con Witr",
+ "noWitir": "No",
+ "total": "{n} rakaas en total",
+ "solatN": "Oración {n}",
+ "solatOf": "Oración {n} de {m}",
+ "qSame": "Igual en cada oración",
+ "afterLast": "Después de la última oración",
+ "afterEach": "Después de cada oración",
+ "fewer": "Menos",
+ "more": "Más"
 }

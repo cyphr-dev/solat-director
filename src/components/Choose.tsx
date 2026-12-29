@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { PlusIcon, XIcon } from 'lucide-react'
+import { ListPlusIcon, PlusIcon, XIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Leave } from '@/components/ui/dialog'
 import { horizon, SolatDoor } from '@/components/Hall'
@@ -7,15 +7,15 @@ import { NewSolat } from '@/components/NewSolat'
 import { rem, Tiles } from '@/components/Pages'
 import { Screen, useParts } from '@/components/Screen'
 import { cn } from '@/lib/utils'
-import { pickLabel, planName, SOLAT, surahOf, type Plan, type SolatId } from '@/lib/solat'
-import { newPlan, recentPlan, removePreset, savePreset, type SetSettings, type Settings } from '@/lib/settings'
+import { pickLabel, planName, planNote, planPicks, SOLAT, surahOf, type Plan, type SolatId } from '@/lib/solat'
+import { recentPlan, removePreset, savePreset, type SetSettings, type Settings } from '@/lib/settings'
 import { useTimes } from '@/components/SolatTimes'
 import { useUndo } from '@/lib/undo'
 import type { T } from '@/lib/i18n'
 
 /** A solat that can be opened again, with its surahs. */
 function Card({ plan, note, label, kind, onOpen, onRemove, t }: { plan: Plan; note: string; label: string; kind: string; onOpen: () => void; onRemove: () => void; t: T }) {
-  const picks = plan.rows.slice(0, plan.r).flat()
+  const picks = planPicks(plan)
   return (
     <div className="relative min-w-0">
       <button data-card={kind} onClick={onOpen} className="flex size-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-card px-4 py-3 text-start leading-snug outline-none hover:border-soft focus-visible:ring-[3px] focus-visible:ring-ring">
@@ -42,12 +42,13 @@ function Door({ id, ar, r, next, h, onOpen, t }: { id: SolatId; ar?: string; r: 
   )
 }
 
+const NEW = [['one', 'custom', PlusIcon], ['row', 'row', ListPlusIcon]] as const
 const PARTS = ['usual', 'mine', 'recent'] as const
 export type ChoosePart = (typeof PARTS)[number]
 
 /** Choose what to pray: one of the usual solat, one the user made, or one begun before. */
 export function Choose({ s, set, t, start, onPart, onPlan, onBack }: { s: Settings; set: SetSettings; t: T; start: ChoosePart; onPart: (p: ChoosePart) => void; onPlan: () => void; onBack: () => void }) {
-  const [undo, setUndo] = useUndo(), [adding, setAdding] = useState(false)
+  const [undo, setUndo] = useUndo(), [adding, setAdding] = useState<'one' | 'row' | null>(null)
   const { part, last, past, open } = useParts<ChoosePart>(PARTS, start, t)
   const next = useTimes(s, set).got?.next.id
   const leave = (x: Partial<Settings>) => { onPart(part); set(x); onPlan() }
@@ -60,9 +61,9 @@ export function Choose({ s, set, t, start, onPart, onPlan, onBack }: { s: Settin
       {part === 'mine' && <>
         {!s.presets.length && <p className="mx-auto max-w-[60ch] leading-relaxed">{t('noMine')}</p>}
         <Tiles key="mine" {...tiles} items={[null, ...s.presets]} minW={16} minH={8.5} maxCols={4} render={(p) => (p
-          ? <Card key={p.id} kind="preset" plan={p} note={`${p.r} ${t('rakaat')}`} label={p.name} t={t} onOpen={() => leave({ preset: p.id })}
+          ? <Card key={p.id} kind="preset" plan={p} note={planNote(p, t)} label={p.name} t={t} onOpen={() => leave({ preset: p.id })}
             onRemove={() => { const { presets, recent } = s; set((o) => removePreset(o, p.id)); setUndo(() => set({ presets, recent })) }} />
-          : <Button key="new" id="custom" variant="outline" className="h-full rounded-2xl font-bold" onClick={() => setAdding(true)}><PlusIcon aria-hidden="true" />{t('custom')}</Button>)} />
+          : <div key="new" className="grid grid-rows-2 gap-2">{NEW.map(([k, name, Icon]) => <Button key={k} id={name} variant="outline" className="h-full min-h-11 min-w-0 rounded-2xl leading-tight font-bold" onClick={() => setAdding(k)}><Icon aria-hidden="true" />{t(name)}</Button>)}</div>)} />
       </>}
       {part === 'recent' && <>
         {!recent.length && <p className="mx-auto max-w-[60ch] leading-relaxed">{t('noRecent')}</p>}
@@ -70,10 +71,10 @@ export function Choose({ s, set, t, start, onPart, onPlan, onBack }: { s: Settin
           onOpen={() => leave('preset' in x ? { preset: x.preset } : { solat: x.solat, preset: '', plans: { ...s.plans, [x.solat]: x.plan } })}
           onRemove={() => { const was = s.recent; set((o) => ({ recent: o.recent.filter((y) => y.at !== x.at) })); setUndo(() => set({ recent: was })) }} />} />
       </>}
-      <Leave>{adding && <NewSolat title={t('custom')} rakaat t={t} onClose={() => setAdding(false)} onSave={(name, r) => {
-        set((o) => savePreset(o, newPlan(name, r))); onPart('mine')
+      <Leave>{adding && <NewSolat title={t(adding === 'one' ? 'custom' : 'row')} kind={adding} t={t} onClose={() => setAdding(null)} onSave={(plan) => {
+        set((o) => savePreset(o, plan)); onPart('mine')
         addEventListener('popstate', onPlan, { once: true }) // the closing dialog steps back in the browser's history first
-        setAdding(false)
+        setAdding(null)
       }} />}</Leave>
     </Screen>
   )

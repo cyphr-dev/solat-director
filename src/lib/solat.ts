@@ -36,7 +36,54 @@ export interface Plan {
   r: number; rows: Pick[][]; show: Show; after: After[]
   /** sits for tahiyat awal after rakaat 2 */
   awal: boolean
+  /** several solat one after another, such as Terawih; `r` and `rows` are not used then */
+  series?: Series
+  /** the readings after salam come after every solat of a series, not only the last */
+  afterEach?: boolean
 }
+export const WITIR = ['', '1', '2+1', '3'] as const
+/** `n` solat of `r` rakaat, and Witir after them for those who want it. Rows beyond the present numbers are kept, so lowering a number loses no surahs. */
+export interface Series { n: number; r: number; witir: (typeof WITIR)[number]; sets: Pick[][][]; end: Pick[][] }
+export const MAX_SETS = 20
+/** One solat, from takbir to salam. */
+export interface Part { solat: SolatId | null; name: string; r: number; rows: Pick[][] }
+const rowsOf = (from: Pick[][] | undefined, r: number, at = 0) => Array.from({ length: r }, (_, i) => from?.[at + i] ?? [])
+const endOf = (x: Series) => (x.witir ? x.witir.split('+').map(Number) : [])
+/** The solat of a plan in order. Only a series has more than one. */
+export function partsOf(p: Plan): Part[] {
+  const x = p.series
+  if (!x) return [{ solat: p.solat, name: p.name, r: p.r, rows: rowsOf(p.rows, p.r) }]
+  let at = 0
+  return [
+    ...Array.from({ length: x.n }, (_, i): Part => ({ solat: null, name: p.name, r: x.r, rows: rowsOf(x.sets[i], x.r) })),
+    ...endOf(x).map((r): Part => { at += r; return { solat: 'witir', name: '', r, rows: rowsOf(x.end, r, at - r) } }),
+  ]
+}
+/** Puts surahs into every solat of a series. */
+export function withRows(x: Series, all: Pick[][][]): Series {
+  const sets = [...x.sets]
+  for (let i = 0; i < x.n; i++) sets[i] = [...all[i], ...(x.sets[i] ?? []).slice(x.r)]
+  const end = all.slice(x.n).flat()
+  return { ...x, sets: Array.from(sets, (s) => s ?? []), end: [...end, ...x.end.slice(end.length)] }
+}
+/** Deals one list of surahs out to the rakaat of a series, in order. */
+const deal = (p: Plan, list: number[]) => { let i = 0; return partsOf(p).map((x) => x.rows.map(() => [whole(list[i++])])) }
+/** The last surahs of the Quran, in its order: at least from Ad-Dhuha, and for a long series as far back as the start of juz 30. */
+const lastSurahs = (n: number) => { const k = Math.min(37, Math.max(22, n)); return Array.from({ length: k }, (_, i) => 115 - k + i) }
+const rakaatOf = (p: Plan) => partsOf(p).reduce((a, x) => a + x.r, 0)
+/** The last surahs of the Quran in its order, one in each rakaat, ending with An-Nas. A long series goes round them again. */
+export const shortSeries = (p: Plan) => { const n = rakaatOf(p), last = lastSurahs(n), k = last.length; return deal(p, Array.from({ length: n }, (_, i) => last[(((i - n) % k) + k) % k])) }
+export function randomSeries(p: Plan) {
+  const n = rakaatOf(p), list: number[] = []
+  while (list.length < n) {
+    const left = lastSurahs(n), some: number[] = []
+    while (left.length && list.length + some.length < n) some.push(left.splice(Math.floor(Math.random() * left.length), 1)[0])
+    list.push(...some.sort((a, b) => a - b))
+  }
+  return deal(p, list)
+}
+export const planPicks = (p: Plan) => partsOf(p).flatMap((x) => x.rows.flat())
+export const planNote = (p: Plan, t: T) => (p.series ? `${p.series.n} × ${p.series.r} ${t('rakaat')}${p.series.witir && ` + ${t('witir')} ${p.series.witir}`}` : `${p.r} ${t('rakaat')}`)
 export const MAX_RAKAAT = 4
 export const planName = (p: Plan, t: T) => p.name || t(p.solat!)
 
@@ -75,6 +122,8 @@ export interface Step {
   start?: string; sujud?: 1 | 2; last?: boolean; salam?: 1 | -1; after?: boolean; done?: boolean
   /** language the meaning is written in */
   lang: string
+  /** rakaat in this solat, which solat it is, and how many there are in a row */
+  n: number; set: number; sets: number
 }
 
 const files: Record<string, Promise<unknown>> = {}
@@ -84,7 +133,7 @@ function load<X>(path: string): Promise<X> {
 }
 
 export async function buildSteps(o: { plan: Plan; lang: string; meaning: boolean; t: T }): Promise<Step[]> {
-  const { t, plan } = o, { show: W, r: N } = plan
+  const { t, plan } = o, { show: W } = plan, parts = partsOf(plan)
   const doaLang = READINGS.takbir.mean[o.lang] ? o.lang : 'en'
   const means = o.meaning ? await load<string[]>(`t/${o.lang}.json`) : null
 
@@ -94,41 +143,46 @@ export async function buildSteps(o: { plan: Plan; lang: string; meaning: boolean
     return rows.slice(p.a - 1, p.b).map((v) => ({ ...v, mean: means?.[START[p.s] + v.n - 1] ?? '' }))
   }
   const steps: Step[] = []
+  let N = 0, set = 0
   const add = (r: number, pose: Pose, name: string, sub: string, cls: Height, units: Unit[] | null, x: Partial<Step> = {}) =>
-    steps.push({ r, pose, name, sub, cls, units, lang: x.doa ? doaLang : o.lang, ...x })
+    steps.push({ r, pose, name, sub, cls, units, lang: x.doa ? doaLang : o.lang, n: N, set, sets: parts.length, ...x })
 
   const [bas] = await ayat({ s: 1, a: 1, b: 1 })
-  add(1, 'takbir', t('p_takbir'), t('s_hands'), 'up', doa('takbir'), { doa: true, start: planName(plan, t), say: t('niat', { s: plan.solat ? t(plan.solat) : plan.name, n: N }) })
-  if (W.iftitah) add(1, 'stand', t('p_iftitah'), t('s_standing'), 'up', doa('iftitah'), { doa: true })
-  for (let r = 1; r <= N; r++) {
-    const picks = W.surah ? plan.rows[r - 1] : []
-    if (W.fatihah || !picks.length) add(r, 'stand', surahOf(1).name, t('s_standing'), 'up', W.fatihah ? [...doa('taawwudh', true), ...(await ayat(whole(1))), ...doa('amin', true)] : null)
-    for (const p of picks) {
-      const v = await ayat(p)
-      if (p.a === 1 && p.s !== 1 && p.s !== 9) v.unshift({ ...bas, n: undefined, minor: true })
-      add(r, 'stand', pickLabel(p), t('s_standing'), 'up', v)
-    }
-    add(r, 'ruku', t('p_ruku'), t('s_bowing'), 'mid', W.ruku ? doa('ruku') : null, { doa: true, move: true, times: 3 })
-    add(r, 'rise', t('p_itidal'), t('s_rising'), 'up', W.ruku ? doa('itidal') : null, { doa: true })
-    if ((plan.solat ?? 'subuh') === 'subuh' && r === N && W.qunut) add(r, 'takbir', t('p_qunut'), t('s_standing'), 'up', doa('qunut'), { doa: true })
-    add(r, 'sujud', t('p_sujud'), t('s_first'), 'down', W.sujud ? doa('sujud') : null, { doa: true, move: true, times: 3, sujud: 1 })
-    add(r, 'sit', t('p_duduk'), t('s_between'), 'mid', W.sujud ? doa('duduk') : null, { doa: true, move: true })
-    add(r, 'sujud', t('p_sujud'), t('s_second'), 'down', W.sujud ? doa('sujud') : null, { doa: true, move: true, times: 3, sujud: 2 })
-    if (r === N) {
-      add(r, 'sit', t('p_akhir'), t('s_sitting'), 'mid', W.tahiyat ? [...doa('tahiyat'), ...doa('selawat'), ...(W.doa ? doa('doa') : [])] : null, { doa: true, move: true, last: true })
-      add(r, 'sit', t('p_salam'), t('s_right'), 'mid', W.tahiyat ? doa('salam') : null, { doa: true, salam: 1 })
-      add(r, 'sit', t('p_salam'), t('s_left'), 'mid', W.tahiyat ? doa('salam') : null, { doa: true, salam: -1 })
-      const more = (name: string, units: Unit[], x: Partial<Step> = {}) => add(r, 'sit', name, t('after'), 'mid', units, { after: true, ...x })
-      for (const k of AFTERS.filter((k) => plan.after.includes(k))) {
-        const name = afterName(k, t)
-        if (k === 'kursi') more(name, await ayat({ s: 2, a: 255, b: 255 }))
-        else if (k === 'quls') for (const p of QULS) more(pickLabel(p), [{ ...bas, n: undefined, minor: true }, ...(await ayat(p))])
-        else if (k === 'ayat') for (const p of AYAT) more(pickLabel(p), await ayat(p))
-        else if (k === 'tasbih') for (const d of ['tasbih', 'tahmid', 'takbir33']) more(READINGS[d].tr[0], doa(d), { doa: true, times: 33 })
-        else more(name, doa(k), { doa: true, times: k === 'istighfar' ? 3 : undefined })
+  for (const part of parts) {
+    N = part.r; set++
+    const final = set === parts.length
+    add(1, 'takbir', t('p_takbir'), t('s_hands'), 'up', doa('takbir'), { doa: true, start: part.name || t(part.solat!), say: t('niat', { s: part.solat ? t(part.solat) : part.name, n: N }) })
+    if (W.iftitah) add(1, 'stand', t('p_iftitah'), t('s_standing'), 'up', doa('iftitah'), { doa: true })
+    for (let r = 1; r <= N; r++) {
+      const picks = W.surah ? part.rows[r - 1] : []
+      if (W.fatihah || !picks.length) add(r, 'stand', surahOf(1).name, t('s_standing'), 'up', W.fatihah ? [...doa('taawwudh', true), ...(await ayat(whole(1))), ...doa('amin', true)] : null)
+      for (const p of picks) {
+        const v = await ayat(p)
+        if (p.a === 1 && p.s !== 1 && p.s !== 9) v.unshift({ ...bas, n: undefined, minor: true })
+        add(r, 'stand', pickLabel(p), t('s_standing'), 'up', v)
       }
-      add(r, 'sit', t('done'), 'Alhamdulillah', 'mid', null, { done: true })
-    } else if (r === 2 && plan.awal) add(r, 'sit', t('p_awal'), t('s_sitting'), 'mid', W.tahiyat ? [...doa('tahiyat'), ...doa('selawatAwal')] : null, { doa: true, move: true })
+      add(r, 'ruku', t('p_ruku'), t('s_bowing'), 'mid', W.ruku ? doa('ruku') : null, { doa: true, move: true, times: 3 })
+      add(r, 'rise', t('p_itidal'), t('s_rising'), 'up', W.ruku ? doa('itidal') : null, { doa: true })
+      if ((plan.solat ?? 'subuh') === 'subuh' && final && r === N && W.qunut) add(r, 'takbir', t('p_qunut'), t('s_standing'), 'up', doa('qunut'), { doa: true })
+      add(r, 'sujud', t('p_sujud'), t('s_first'), 'down', W.sujud ? doa('sujud') : null, { doa: true, move: true, times: 3, sujud: 1 })
+      add(r, 'sit', t('p_duduk'), t('s_between'), 'mid', W.sujud ? doa('duduk') : null, { doa: true, move: true })
+      add(r, 'sujud', t('p_sujud'), t('s_second'), 'down', W.sujud ? doa('sujud') : null, { doa: true, move: true, times: 3, sujud: 2 })
+      if (r === N) {
+        add(r, 'sit', t('p_akhir'), t('s_sitting'), 'mid', W.tahiyat ? [...doa('tahiyat'), ...doa('selawat'), ...(W.doa ? doa('doa') : [])] : null, { doa: true, move: true, last: true })
+        add(r, 'sit', t('p_salam'), t('s_right'), 'mid', W.tahiyat ? doa('salam') : null, { doa: true, salam: 1 })
+        add(r, 'sit', t('p_salam'), t('s_left'), 'mid', W.tahiyat ? doa('salam') : null, { doa: true, salam: -1 })
+        const more = (name: string, units: Unit[], x: Partial<Step> = {}) => add(r, 'sit', name, t('after'), 'mid', units, { after: true, ...x })
+        for (const k of AFTERS.filter((k) => (final || plan.afterEach) && plan.after.includes(k))) {
+          const name = afterName(k, t)
+          if (k === 'kursi') more(name, await ayat({ s: 2, a: 255, b: 255 }))
+          else if (k === 'quls') for (const p of QULS) more(pickLabel(p), [{ ...bas, n: undefined, minor: true }, ...(await ayat(p))])
+          else if (k === 'ayat') for (const p of AYAT) more(pickLabel(p), await ayat(p))
+          else if (k === 'tasbih') for (const d of ['tasbih', 'tahmid', 'takbir33']) more(READINGS[d].tr[0], doa(d), { doa: true, times: 33 })
+          else more(name, doa(k), { doa: true, times: k === 'istighfar' ? 3 : undefined })
+        }
+        if (final) add(r, 'sit', t('done'), 'Alhamdulillah', 'mid', null, { done: true })
+      } else if (r === 2 && plan.awal) add(r, 'sit', t('p_awal'), t('s_sitting'), 'mid', W.tahiyat ? [...doa('tahiyat'), ...doa('selawatAwal')] : null, { doa: true, move: true })
+    }
   }
   return steps
 }

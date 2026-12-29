@@ -50,7 +50,7 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
   const [pointer, setPointer] = useState(true) // hides the resting mouse pointer, nothing else
   const [menu, setMenu] = useState(false)
   const text = useRef<HTMLDivElement>(null), probe = useRef<HTMLDivElement>(null), main = useRef<HTMLElement>(null), hide = useRef(0), menuButton = useRef<HTMLButtonElement>(null), refocus = useRef(false), overMenu = useRef(false)
-  const step = steps[at.i], N = steps[steps.length - 1].r
+  const step = steps[at.i], N = step.n, inRow = step.sets > 1 ? t('solatOf', { n: step.set, m: step.sets }) : ''
   const opts = useMemo(() => ({ translit: s.translit, meaning: s.meaning, scale: s.scale }), [s.translit, s.meaning, s.scale])
 
   /* pages */
@@ -93,11 +93,11 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
     return (
       <Hall masjid={masjidOf('haram')} room="min-h-[16cqh]" sky={step.done
         ? <><h2 className="on-sky" lang="ar-Latn">{step.sub}</h2><p className="on-sky">{step.name}</p></>
-        : <><h2 className="on-sky" dir="auto">{step.start}</h2><p className="on-sky">{N} {t('rakaat')}</p><p lang="ar" className="on-sky">{u.ar}</p>
+        : <><h2 className="on-sky" dir="auto">{step.start}</h2><p className="on-sky">{inRow && <><b>{inRow}</b> · </>}{N} {t('rakaat')}</p><p lang="ar" className="on-sky">{u.ar}</p>
           {(s.translit || s.meaning) && <p className="extra on-sky">{s.translit && <i lang="ar-Latn">{u.tr}</i>}{s.translit && s.meaning && u.mean && ' · '}{s.meaning && <span lang={step.lang}>{u.mean}</span>}</p>}</>}
         floor={<div className="floor">{step.start && <><p>{step.say}</p><p className="extra">{t('f_hands')}</p></>}</div>} />
     )
-  }, [step, N, t, s.translit, s.meaning])
+  }, [step, N, inRow, t, s.translit, s.meaning])
   const slides = useSlides(order, html, hall)
   useEffect(() => setMenu(false), [order]) // the menu never covers a new page
   const next = useCallback(() => { if (step.done) onEnd(); else if (p < count - 1) setAt({ i: at.i, p: p + 1 }); else go(at.i + 1) }, [step, p, count, at.i, go, onEnd])
@@ -155,11 +155,11 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
       setEye((e) => (e.text === text && e.on === r.ready ? e : { text, on: r.ready }))
       const m = f.next(steps, i, r, performance.now())
       if (m.go !== undefined) { now.current.i = m.go; go(m.go) }
-      if (m.warn !== undefined) setWarn(!m.warn ? '' : 'stand' in m.warn ? t('warnStand', { r: m.warn.stand, n: N }) : t('warnSit', { s: m.warn.sit }))
+      if (m.warn !== undefined) setWarn(!m.warn ? '' : 'stand' in m.warn ? t('warnStand', { r: m.warn.stand, n: steps[now.current.i].n }) : t('warnSit', { s: m.warn.sit }))
     })
     cam.start()
     return () => cam.stop()
-  }, [s.camera, steps, t, go, N])
+  }, [s.camera, steps, t, go])
 
   /* keep the screen awake, where the browser allows it */
   useEffect(() => {
@@ -175,12 +175,12 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
       onPointerDownCapture={() => { overMenu.current = menu }}
       onPointerMove={(e: PointerEvent) => { if (e.pointerType === 'mouse' && Math.abs(e.movementX) + Math.abs(e.movementY) > 1) showPointer() }}>
       <div id="stage" data-rot={s.rot} data-step={at.i} data-page={p} data-pages={count} className={pointer || s.bigButtons ? 'show' : ''} style={{ '--k': s.scale } as React.CSSProperties}>
-        <p className="sr-only" role="status">{`${t('rakaatN', { n: step.r })} ${t('ofN', { n: N })}. ${step.name}, ${step.sub}.${slide ? ` ${t('page', { a: slide, b: total! })}.` : ''}`}</p>
+        <p className="sr-only" role="status">{`${inRow && inRow + '. '}${t('rakaatN', { n: step.r })} ${t('ofN', { n: N })}. ${step.name}, ${step.sub}.${slide ? ` ${t('page', { a: slide, b: total! })}.` : ''}`}</p>
         <div id="deck">
           <aside id="info" aria-label={t('rakaat')}>
             <div id="count" className="card" dir="ltr" role="group" aria-label={`${t('rakaatN', { n: step.r })} ${t('ofN', { n: N })}`}><span id="big">{step.r}<small>/{N}</small></span>
               <button id="menu" ref={menuButton} aria-label={t('menu')} title={t('menu')} aria-haspopup="dialog" aria-expanded={menu} onClick={() => { refocus.current = false; setMenu(true) }}><MenuIcon aria-hidden="true" /></button>
-              <div><div>{t('rakaat')}</div><div id="dots">{Array.from({ length: N }, (_, k) => <i key={k} className={step.done || k + 1 < step.r ? 'on' : k + 1 === step.r ? 'now' : ''} />)}</div></div></div>
+              <div><div>{t('rakaat')}</div>{inRow && <div id="set">{inRow}</div>}<div id="dots">{Array.from({ length: N }, (_, k) => <i key={k} className={step.done || k + 1 < step.r ? 'on' : k + 1 === step.r ? 'now' : ''} />)}</div></div></div>
             <div id="pos" className="card">
               <Spot pose={step.pose} />
               <div><h1 tabIndex={-1}>{step.name}</h1><span>{step.sub}</span>

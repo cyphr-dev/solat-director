@@ -181,5 +181,19 @@
  "readings": "Bacaan",
  "savePlan": "Simpan rancangan ini",
  "edit": "Sunting",
- "swap": "Tukar"
+ "swap": "Tukar",
+ "row": "Beberapa solat berturut-turut",
+ "terawih": "Terawih",
+ "howMany": "Bilangan solat",
+ "rEach": "Rakaat setiap solat",
+ "endWitir": "Akhiri dengan Witir",
+ "noWitir": "Tiada",
+ "total": "{n} rakaat semuanya",
+ "solatN": "Solat {n}",
+ "solatOf": "Solat {n} daripada {m}",
+ "qSame": "Sama setiap solat",
+ "afterLast": "Selepas solat terakhir",
+ "afterEach": "Selepas setiap solat",
+ "fewer": "Kurangkan",
+ "more": "Tambah"
 }

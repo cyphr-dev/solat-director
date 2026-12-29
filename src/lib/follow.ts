@@ -8,8 +8,13 @@ export class Follower {
   private frontAt = 0
   next(steps: Step[], i: number, r: Reading, t: number): { go?: number; warn?: { stand: number } | { sit: string } | null } {
     const s = steps[i]
-    if (!r.ready || s.done || s.after) return {}
-    if (s.start) return r.hands ? { go: i + 1 } : {}
+    if (!r.ready || s.done) return {}
+    // Between two solat of a series, hands raised while sitting are for a doa, not for takbir.
+    if (s.start) return r.hands && (!i || r.state === 'up') ? { go: i + 1 } : {}
+    if (s.after) { // the readings after salam are left early by standing up for the next solat
+      const k = steps.findIndex((x, k) => k > i && x.start)
+      return k > 0 && r.changed && r.state === 'up' ? { go: k } : {}
+    }
     const j = steps.findIndex((x, k) => k > i && x.cls !== s.cls), want = steps[j] as Step | undefined
     if (r.changed) {
       this.since = t
@@ -22,7 +27,7 @@ export class Follower {
     }
     // Standing again though the sitting and second sujud went unseen: the camera lost the body near the floor, so catch up with it.
     if (s.sujud === 1 && r.state === 'up' && t - this.since > 1500) {
-      const k = steps.findIndex((x) => x.r === s.r + 1)
+      const k = steps.findIndex((x, k) => k > i && x.set === s.set && x.r === s.r + 1)
       if (k > 0) return { go: k }
     }
     if (s.sujud === 2 && want && r.state !== s.cls) {
