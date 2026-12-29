@@ -7,7 +7,7 @@
 @custom-variant max-wide (&:where(:root:not([data-wide]) *));
 @custom-variant max-tall (&:where(:root:not([data-tall]) *));
 
-/* A hall that opens on the sky. The sky follows the solat times, the hall and the controls keep to cool slate, and magenta marks what comes next.
+/* A hall that opens on the sky. The sky follows the solat times, the hall and the controls keep to cool slate, and gold marks what comes next.
    s0 to s3: the sky from its top to the horizon. w0 to w2: the walls, near to far. f1: the floor at the horizon. fig: the masjid. */
 [data-sky='subuh'] { --s0: #0b1c4a; --s1: #27468f; --s2: #8a6fae; --s3: #ffc9a3; --glow: .45; --star: 1; }
 [data-sky='zohor'] { --s0: #0a4f98; --s1: #1662ae; --s2: #2f7cc4; --s3: #dff1ff; --glow: .25; --star: 0; }
@@ -16,13 +16,14 @@
 [data-sky='isyak'] { --s0: #040a1f; --s1: #0b1a45; --s2: #1b3a78; --s3: #7fa6e0; --glow: .45; --star: 1; }
 :root {
   --w0: #0f172a; --w1: #1a2438; --w2: #2a364e; --edge: #d3def5; --f1: #3a4a70; --g: #0b1120; --card: #1a2336; --fig: var(--w0); --spill: .32;
-  --ink: #fff; --soft: #cbd5e1; --line: #ffffff26; --plate: #fff; --plate-ink: #0f172a; --cue: #dd1286;
+  --ink: #fff; --soft: #cbd5e1; --line: #ffffff26; --plate: #fff; --plate-ink: #0f172a; --cue: #fbbf24; --cue-ink: #0f172a; --cue-edge: var(--cue);
   /* reading screen */
   --pg: #080c1c; --pg-ink: #fff; --pg-say: #b4c0de; --pg-soft: #cfd9ee; --pg-no: #9dc0ff; --pg-tr: #cfe0ff; --pg-mean: #c3cbdf; --pg-line: #2a3560; --pg-fill: #8391bb; --pg-card: #131b36; --pg-edge: #2a3560; --pg-item: #27355f;
   color-scheme: dark;
 }
 :root[data-look='light'] {
   --w0: #f1f5f9; --w1: #dfe6ef; --w2: #c5d0de; --edge: #fff; --f1: #c9d5e6; --g: #f8fafc; --card: #fff; --fig: #0f172a;
+  --cue-edge: #475569; /* gold alone is too pale on white */
   --ink: #0f172a; --soft: #475569; --line: #0f172a26; --plate: #0f172a; --plate-ink: #fff;
   --pg: #fff; --pg-ink: #131a35; --pg-say: #4a5270; --pg-soft: #33414e; --pg-no: #1462ad; --pg-tr: #27468f; --pg-mean: #3d4560; --pg-line: #cbd5e1; --pg-fill: #64748b; --pg-card: #f1f5f9; --pg-edge: #cbd5e1; --pg-item: #fff;
   color-scheme: light;
@@ -33,8 +34,8 @@
   --pg: #000; --pg-line: #1a2040; --pg-card: #000; --pg-edge: #2c3658; --pg-item: #141a30;
 }
 /* high contrast: works with each of the three looks */
-:root[data-contrast] { --s0: #000; --s1: #001a3d; --s2: #0a3a73; --s3: #7fb2f0; --glow: 0; --star: 0; --spill: 0; --w0: #000; --w1: #000; --w2: #000; --edge: #fff; --f1: #000; --g: #000; --card: #000; --fig: #000; --rim: #fff; --ink: #fff; --soft: #fff; --line: #fff; --plate-ink: #000; --cue: #c00072; }
-:root[data-contrast][data-look='light'] { --w0: #fff; --w1: #fff; --w2: #fff; --edge: #000; --f1: #fff; --g: #fff; --card: #fff; --ink: #000; --soft: #000; --line: #000; --plate: #000; --plate-ink: #fff; --cue: #b8006b; }
+:root[data-contrast] { --s0: #000; --s1: #001a3d; --s2: #0a3a73; --s3: #7fb2f0; --glow: 0; --star: 0; --spill: 0; --w0: #000; --w1: #000; --w2: #000; --edge: #fff; --f1: #000; --g: #000; --card: #000; --fig: #000; --rim: #fff; --ink: #fff; --soft: #fff; --line: #fff; --plate-ink: #000; --cue: #ffd60a; --cue-ink: #000; --cue-edge: #fff; }
+:root[data-contrast][data-look='light'] { --w0: #fff; --w1: #fff; --w2: #fff; --edge: #000; --f1: #fff; --g: #fff; --card: #fff; --ink: #000; --soft: #000; --line: #000; --plate: #000; --plate-ink: #fff; --cue: #ffd60a; --cue-ink: #000; --cue-edge: #000; }
 :root[data-contrast]:not([data-look='light']) { --pg: #000; --pg-ink: #fff; --pg-say: #fff; --pg-soft: #fff; --pg-no: #ffe600; --pg-tr: #ffe600; --pg-mean: #fff; --pg-line: transparent; --pg-fill: #fff; --pg-card: #000; --pg-edge: #fff; --pg-item: #000; }
 :root[data-contrast][data-look='light'] { --pg: #fff; --pg-ink: #000; --pg-say: #000; --pg-soft: #000; --pg-no: #00429e; --pg-tr: #00429e; --pg-mean: #000; --pg-line: transparent; --pg-fill: #000; --pg-card: #fff; --pg-edge: #000; --pg-item: #fff; }
 :root[data-contrast] :is([data-slot='toggle-group-item'], [data-slot='button'], [data-slot='dialog-content'], [data-slot='popover-content'], [data-surah-card], #menu, #pager button, #tools button, #nav button) { border: 2px solid var(--ink); }
@@ -49,7 +50,7 @@
 
 @theme inline {
   --color-background: var(--g); --color-foreground: var(--ink); --color-soft: var(--soft); --color-line: var(--line);
-  --color-primary: var(--cue); --color-primary-foreground: #fff;
+  --color-primary: var(--cue); --color-primary-foreground: var(--cue-ink); --color-primary-edge: var(--cue-edge);
   --color-secondary: var(--plate); --color-secondary-foreground: var(--plate-ink);
   --color-card: var(--card); --color-popover: var(--card); --color-popover-foreground: var(--ink);
   --color-input: var(--soft); --color-ring: var(--ink);
@@ -95,7 +96,7 @@ h1[tabindex='-1'] { outline: none; }
 #big small { font-size: .5em; font-weight: 400; color: var(--pg-say); }
 #dots { display: flex; gap: .3em; margin-top: .3em; }
 #dots i { width: 1.5em; height: .4em; border-radius: 1em; background: var(--pg-line); box-shadow: inset 0 0 0 1px var(--pg-fill); }
-#dots i.on { background: var(--pg-fill); } #dots i.now { background: var(--cue); box-shadow: none; }
+#dots i.on { background: var(--pg-fill); } #dots i.now { background: var(--cue); box-shadow: inset 0 0 0 1px var(--cue-edge); }
 #pos { gap: .6em; } #pos > div { min-width: 0; }
 #pos h1 { font-size: inherit; font-weight: 600; hyphens: auto; overflow-wrap: anywhere; } #pos span { display: block; font-size: max(14px, .75em); color: var(--pg-say); }
 #pos svg { width: 3.4em; height: 5.9em; flex: none; }
@@ -134,11 +135,11 @@ h1[tabindex='-1'] { outline: none; }
 #eye::before { content: ''; display: inline-block; width: .7em; height: .7em; border-radius: 50%; background: var(--pg-fill); margin-inline-end: .45em; }
 #eye.on::before { background: #1fb866; }
 #foot .scale { max-width: 20em; justify-content: space-between; font-size: var(--fs); } #foot .scale button { min-width: max(44px, calc(var(--t) * 2.1)); min-height: max(44px, calc(var(--t) * 2.1)); color: var(--pg-ink); background: var(--pg-item); border: 1px solid var(--pg-edge); border-radius: 12px; }
-#warn { position: absolute; inset: auto 0 0 0; z-index: 1; background: var(--cue); color: #fff; font-size: max(20px, min(4cqw, 7cqh)); line-height: 1.2; font-weight: 700; text-align: center; padding: 2.4cqh 2cqw; }
+#warn { position: absolute; inset: auto 0 0 0; z-index: 1; background: var(--cue); color: var(--cue-ink); font-size: max(20px, min(4cqw, 7cqh)); line-height: 1.2; font-weight: 700; text-align: center; padding: 2.4cqh 2cqw; }
 /* large buttons: a third of the short side deep, across the bottom, where a pointer or gaze can't miss them */
 #nav { grid-area: nav; display: grid; grid-template-columns: 1fr 2fr .7fr; gap: 1.4cqw; padding-bottom: .6cqh; }
 #nav button { min-height: max(72px, 17cqmin); border-radius: 18px; font-size: max(18px, 4.4cqmin); font-weight: 600; color: var(--pg-ink); background: var(--pg-item); border: 1px solid var(--pg-fill); cursor: pointer; overflow-wrap: anywhere; line-height: 1.15; }
-#nav button.go { color: #fff; background: var(--cue); border-color: var(--cue); }
+#nav button.go { color: var(--cue-ink); background: var(--cue); border-color: var(--cue-edge); }
 #nav button:hover { border-color: var(--pg-ink); } #nav button:focus-visible { outline: 4px solid var(--pg-ink); outline-offset: 2px; }
 .scale { display: flex; align-items: center; font-size: .94rem; }
 .scale button { min-width: 44px; min-height: 44px; border-radius: 6px; cursor: pointer; font-weight: 700; }

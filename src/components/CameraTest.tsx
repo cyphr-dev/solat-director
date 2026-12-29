@@ -12,7 +12,7 @@ function paint(view: HTMLCanvasElement, frame: HTMLCanvasElement, p: Point[] | n
   const c = view.getContext('2d')!, w = (view.width = frame.width), h = (view.height = frame.height), on = (i: number) => (p?.[i].visibility ?? 0) > .5
   c.translate(w, 0); c.scale(-1, 1); c.drawImage(frame, 0, 0) // shown like a mirror
   if (!p) return
-  c.lineWidth = 4; c.strokeStyle = '#ff7cc8'; c.fillStyle = '#fff'
+  c.lineWidth = 4; c.strokeStyle = '#fbbf24'; c.fillStyle = '#fff'
   for (const [a, b] of BONES) if (on(a) && on(b)) { c.beginPath(); c.moveTo(p[a].x * w, p[a].y * h); c.lineTo(p[b].x * w, p[b].y * h); c.stroke() }
   if (on(0)) { c.beginPath(); c.arc(p[0].x * w, p[0].y * h, 9, 0, 7); c.fill() }
 }

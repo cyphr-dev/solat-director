@@ -34,7 +34,7 @@ function Door({ id, ar, r, next, h, onOpen, t }: { id: SolatId; ar?: string; r: 
       <SolatDoor id={id} />
       {ar && h > (next ? 14.5 : 9.5) * rem() && <span lang="ar" aria-hidden="true" className={cn('on-sky absolute font-[Amiri]', h > 14 * rem() ? 'text-4xl/[1.4]' : 'text-2xl/[1.4]')} style={id === 'maghrib' ? { top: '14%' } : { bottom: h - horizon(h) + h * .03 }}>{ar}</span>}
       <span className="mt-auto flex w-full flex-col items-center leading-tight">
-        {next && <span className="mb-1.5 rounded-full bg-primary px-3 py-0.5 text-sm font-bold">{t('next')}</span>}
+        {next && <span className="mb-1.5 rounded-full bg-primary px-3 py-0.5 text-sm font-bold text-primary-foreground">{t('next')}</span>}
         <span className="max-w-full text-base font-bold wrap-anywhere hyphens-auto wide:text-lg">{t(id)}</span><span className="text-sm">{r} {t('rakaat')}</span>
       </span>
     </button>
