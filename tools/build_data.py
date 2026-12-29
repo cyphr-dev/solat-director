@@ -106,7 +106,7 @@ for c in range(1,115):
         same+=len(re.sub('[\u06d6-\u06dc\u06de\u06e9]','',t).split())==len(v['transliteration'].split())
         rows.append(dict(n=v['id'],ar=t,tr=FATIHAH[v['id']-1] if c==1 else v['transliteration'].replace('AA','‘')))
     open(f'{OUT}/q/{c}.json','w').write('[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':')) for r in rows)+'\n]\n')
-    idx.append([c,d['name'],d['transliteration'],d['total_verses']])
+    idx.append([c,d['name'],d['transliteration'],d['total_verses'],sum(len([w for w in r['ar'].split(' ') if w]) for r in rows)])
 print('verses',tot,'letter mismatches',len(bad),'vowel mismatches',len(vb),'transliteration word counts equal',same)
 [print(*x) for x in (bad+vb)[:12]]
 assert not bad and len(vb)==1  # 2:72 only: the check edition leaves out one sukun
@@ -114,7 +114,7 @@ for l,v in M.items():
     v=iter(v)
     for k,n in KEYS: R[k]['mean'][l]=[next(v) for _ in range(n)]
 # Published translations, one file a language, one ayah a line, in mushaf order
-order=[(c,a) for c,_,_,n in idx for a in range(1,n+1)]; E={v['link'].split('/')[-1][:-5]:v['author'] for v in json.load(open(f'{H}/qeds.json')).values()}; langs=[]
+order=[(c,a) for c,_,_,n,_ in idx for a in range(1,n+1)]; E={v['link'].split('/')[-1][:-5]:v['author'] for v in json.load(open(f'{H}/qeds.json')).values()}; langs=[]
 SRC={v['link'].split('/')[-1][:-5]:v['source'] for v in json.load(open(f'{H}/qeds.json')).values()}
 # Where the edition was published: its own page when there is one
 def home(s):
@@ -128,4 +128,4 @@ for ed,code,name in EDITIONS:
     rep=sum(a==b for a,b in zip(rows,rows[1:])); emp=sum(not r for r in rows)
     if rep>60 or emp: print('  ',name,'repeated',rep,'empty',emp)
 dump=lambda f,o:open(f'{ROOT}/src/data/{f}.json','w').write(json.dumps(o,ensure_ascii=False,indent=1))
-dump('readings',R); dump('hadith',hadith); dump('surahs',[dict(n=a,ar=b,name=c,count=d) for a,b,c,d in idx]); dump('languages',langs)
+dump('readings',R); dump('hadith',hadith); dump('surahs',[dict(n=a,ar=b,name=c,count=d,words=e) for a,b,c,d,e in idx]); dump('languages',langs)

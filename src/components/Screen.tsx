@@ -2,12 +2,13 @@ import { useState, type ReactNode } from 'react'
 import { ArrowLeftIcon, Undo2Icon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { NativeSelect } from '@/components/ui/native-select'
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { Segmented } from '@/components/Panel'
 import { AppMenu } from '@/components/AppMenu'
 import { Skyline } from '@/components/Hall'
 import type { Past } from '@/components/Pages'
 import { TODAY } from '@/lib/sky'
 import type { SetSettings, Settings } from '@/lib/settings'
+import { cn } from '@/lib/utils'
 import type { Key, T } from '@/lib/i18n'
 
 /** Which part of a screen is open. The page buttons go on from one part to the next. */
@@ -18,9 +19,9 @@ export function useParts<K extends Key>(ids: readonly K[], start: K, t: T) {
 }
 
 /** A page of the app that fills the display: its name under the sky, its parts, and room for one of them. */
-export function Screen<K extends string>({ title, note, parts, part, onPart, onBack, s, set, t, undo, children }: {
+export function Screen<K extends string>({ title, note, parts, part, onPart, onBack, s, set, t, undo, bar, children }: {
   title: string; note?: string; parts: [K, string][]; part: K; onPart: (k: K) => void; onBack: () => void
-  s: Settings; set: SetSettings; t: T; undo?: { run: () => void } | null; children: ReactNode
+  s: Settings; set: SetSettings; t: T; undo?: { run: () => void } | null; /** what can be done with the whole page, along its bottom edge */ bar?: ReactNode; children: ReactNode
 }) {
   return (
     <main className="relative flex h-dvh flex-col overflow-hidden bg-(--w0)">
@@ -37,12 +38,13 @@ export function Screen<K extends string>({ title, note, parts, part, onPart, onB
       </header>
       <div className="mx-auto flex min-h-0 w-full max-w-[calc(1240px+8vw)] flex-1 flex-col gap-3 px-[max(12px,4vw)] py-3 tall:gap-5 tall:pt-5">
         <nav aria-label={title} className="shrink-0">
-          <ToggleGroup type="single" className="justify-center max-wide:hidden" aria-label={title} value={part} onValueChange={(v) => v && onPart(v as K)}>{parts.map(([k, name]) => <ToggleGroupItem key={k} data-part={k} value={k}>{name}</ToggleGroupItem>)}</ToggleGroup>
-          <div className="wide:hidden"><NativeSelect id="part" aria-label={title} value={part} onChange={(e) => onPart(e.target.value as K)}>{parts.map(([k, name]) => <option key={k} value={k}>{name}</option>)}</NativeSelect></div>
+          <Segmented label={title} value={part} items={parts} onChange={onPart} className={cn('wide:mx-auto', parts.length > 2 && 'max-wide:hidden')} />
+          {parts.length > 2 && <div className="wide:hidden"><NativeSelect id="part" aria-label={title} value={part} onChange={(e) => onPart(e.target.value as K)}>{parts.map(([k, name]) => <option key={k} value={k}>{name}</option>)}</NativeSelect></div>}
         </nav>
         {children}
       </div>
-      {undo && <Button id="undo" autoFocus variant="secondary" className="absolute bottom-[calc(clamp(44px,2.75rem,56px)+2rem)] left-1/2 z-30 -translate-x-1/2 shadow-lg" onClick={undo.run}><Undo2Icon aria-hidden="true" className="rtl:-scale-x-100" />{t('undo')}</Button>}
+      {bar && <div className="shrink-0 border-t border-line bg-(--g)"><div className="mx-auto flex w-full max-w-[calc(1240px+8vw)] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-[max(12px,4vw)] py-2 tall:py-3">{bar}</div></div>}
+      {undo && <Button id="undo" autoFocus variant="secondary" className="absolute bottom-[calc(clamp(44px,2.75rem,56px)+2.25rem)] left-1/2 z-30 -translate-x-1/2 shadow-lg" onClick={undo.run}><Undo2Icon aria-hidden="true" className="rtl:-scale-x-100" />{t('undo')}</Button>}
     </main>
   )
 }

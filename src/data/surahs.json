@@ -3,684 +3,798 @@
   "n": 1,
   "ar": "الفاتحة",
   "name": "Al-Fatihah",
-  "count": 7
+  "count": 7,
+  "words": 29
  },
  {
   "n": 2,
   "ar": "البقرة",
   "name": "Al-Baqarah",
-  "count": 286
+  "count": 286,
+  "words": 6136
  },
  {
   "n": 3,
   "ar": "آل عمران",
   "name": "Ali 'Imran",
-  "count": 200
+  "count": 200,
+  "words": 3491
  },
  {
   "n": 4,
   "ar": "النساء",
   "name": "An-Nisa",
-  "count": 176
+  "count": 176,
+  "words": 3758
  },
  {
   "n": 5,
   "ar": "المائدة",
   "name": "Al-Ma'idah",
-  "count": 120
+  "count": 120,
+  "words": 2812
  },
  {
   "n": 6,
   "ar": "الأنعام",
   "name": "Al-An'am",
-  "count": 165
+  "count": 165,
+  "words": 3059
  },
  {
   "n": 7,
   "ar": "الأعراف",
   "name": "Al-A'raf",
-  "count": 206
+  "count": 206,
+  "words": 3330
  },
  {
   "n": 8,
   "ar": "الأنفال",
   "name": "Al-Anfal",
-  "count": 75
+  "count": 75,
+  "words": 1237
  },
  {
   "n": 9,
   "ar": "التوبة",
   "name": "At-Tawbah",
-  "count": 129
+  "count": 129,
+  "words": 2506
  },
  {
   "n": 10,
   "ar": "يونس",
   "name": "Yunus",
-  "count": 109
+  "count": 109,
+  "words": 1838
  },
  {
   "n": 11,
   "ar": "هود",
   "name": "Hud",
-  "count": 123
+  "count": 123,
+  "words": 1923
  },
  {
   "n": 12,
   "ar": "يوسف",
   "name": "Yusuf",
-  "count": 111
+  "count": 111,
+  "words": 1782
  },
  {
   "n": 13,
   "ar": "الرعد",
   "name": "Ar-Ra'd",
-  "count": 43
+  "count": 43,
+  "words": 858
  },
  {
   "n": 14,
   "ar": "ابراهيم",
   "name": "Ibrahim",
-  "count": 52
+  "count": 52,
+  "words": 832
  },
  {
   "n": 15,
   "ar": "الحجر",
   "name": "Al-Hijr",
-  "count": 99
+  "count": 99,
+  "words": 656
  },
  {
   "n": 16,
   "ar": "النحل",
   "name": "An-Nahl",
-  "count": 128
+  "count": 128,
+  "words": 1850
  },
  {
   "n": 17,
   "ar": "الإسراء",
   "name": "Al-Isra",
-  "count": 111
+  "count": 111,
+  "words": 1561
  },
  {
   "n": 18,
   "ar": "الكهف",
   "name": "Al-Kahf",
-  "count": 110
+  "count": 110,
+  "words": 1584
  },
  {
   "n": 19,
   "ar": "مريم",
   "name": "Maryam",
-  "count": 98
+  "count": 98,
+  "words": 964
  },
  {
   "n": 20,
   "ar": "طه",
   "name": "Taha",
-  "count": 135
+  "count": 135,
+  "words": 1338
  },
  {
   "n": 21,
   "ar": "الأنبياء",
   "name": "Al-Anbya",
-  "count": 112
+  "count": 112,
+  "words": 1172
  },
  {
   "n": 22,
   "ar": "الحج",
   "name": "Al-Hajj",
-  "count": 78
+  "count": 78,
+  "words": 1279
  },
  {
   "n": 23,
   "ar": "المؤمنون",
   "name": "Al-Mu'minun",
-  "count": 118
+  "count": 118,
+  "words": 1052
  },
  {
   "n": 24,
   "ar": "النور",
   "name": "An-Nur",
-  "count": 64
+  "count": 64,
+  "words": 1319
  },
  {
   "n": 25,
   "ar": "الفرقان",
   "name": "Al-Furqan",
-  "count": 77
+  "count": 77,
+  "words": 896
  },
  {
   "n": 26,
   "ar": "الشعراء",
   "name": "Ash-Shu'ara",
-  "count": 227
+  "count": 227,
+  "words": 1321
  },
  {
   "n": 27,
   "ar": "النمل",
   "name": "An-Naml",
-  "count": 93
+  "count": 93,
+  "words": 1155
  },
  {
   "n": 28,
   "ar": "القصص",
   "name": "Al-Qasas",
-  "count": 88
+  "count": 88,
+  "words": 1434
  },
  {
   "n": 29,
   "ar": "العنكبوت",
   "name": "Al-'Ankabut",
-  "count": 69
+  "count": 69,
+  "words": 978
  },
  {
   "n": 30,
   "ar": "الروم",
   "name": "Ar-Rum",
-  "count": 60
+  "count": 60,
+  "words": 819
  },
  {
   "n": 31,
   "ar": "لقمان",
   "name": "Luqman",
-  "count": 34
+  "count": 34,
+  "words": 547
  },
  {
   "n": 32,
   "ar": "السجدة",
   "name": "As-Sajdah",
-  "count": 30
+  "count": 30,
+  "words": 374
  },
  {
   "n": 33,
   "ar": "الأحزاب",
   "name": "Al-Ahzab",
-  "count": 73
+  "count": 73,
+  "words": 1291
  },
  {
   "n": 34,
   "ar": "سبإ",
   "name": "Saba",
-  "count": 54
+  "count": 54,
+  "words": 886
  },
  {
   "n": 35,
   "ar": "فاطر",
   "name": "Fatir",
-  "count": 45
+  "count": 45,
+  "words": 777
  },
  {
   "n": 36,
   "ar": "يس",
   "name": "Ya-Sin",
-  "count": 83
+  "count": 83,
+  "words": 727
  },
  {
   "n": 37,
   "ar": "الصافات",
   "name": "As-Saffat",
-  "count": 182
+  "count": 182,
+  "words": 864
  },
  {
   "n": 38,
   "ar": "ص",
   "name": "Sad",
-  "count": 88
+  "count": 88,
+  "words": 736
  },
  {
   "n": 39,
   "ar": "الزمر",
   "name": "Az-Zumar",
-  "count": 75
+  "count": 75,
+  "words": 1175
  },
  {
   "n": 40,
   "ar": "غافر",
   "name": "Ghafir",
-  "count": 85
+  "count": 85,
+  "words": 1222
  },
  {
   "n": 41,
   "ar": "فصلت",
   "name": "Fussilat",
-  "count": 54
+  "count": 54,
+  "words": 798
  },
  {
   "n": 42,
   "ar": "الشورى",
   "name": "Ash-Shuraa",
-  "count": 53
+  "count": 53,
+  "words": 863
  },
  {
   "n": 43,
   "ar": "الزخرف",
   "name": "Az-Zukhruf",
-  "count": 89
+  "count": 89,
+  "words": 832
  },
  {
   "n": 44,
   "ar": "الدخان",
   "name": "Ad-Dukhan",
-  "count": 59
+  "count": 59,
+  "words": 347
  },
  {
   "n": 45,
   "ar": "الجاثية",
   "name": "Al-Jathiyah",
-  "count": 37
+  "count": 37,
+  "words": 489
  },
  {
   "n": 46,
   "ar": "الأحقاف",
   "name": "Al-Ahqaf",
-  "count": 35
+  "count": 35,
+  "words": 644
  },
  {
   "n": 47,
   "ar": "محمد",
   "name": "Muhammad",
-  "count": 38
+  "count": 38,
+  "words": 541
  },
  {
   "n": 48,
   "ar": "الفتح",
   "name": "Al-Fath",
-  "count": 29
+  "count": 29,
+  "words": 561
  },
  {
   "n": 49,
   "ar": "الحجرات",
   "name": "Al-Hujurat",
-  "count": 18
+  "count": 18,
+  "words": 348
  },
  {
   "n": 50,
   "ar": "ق",
   "name": "Qaf",
-  "count": 45
+  "count": 45,
+  "words": 374
  },
  {
   "n": 51,
   "ar": "الذاريات",
   "name": "Adh-Dhariyat",
-  "count": 60
+  "count": 60,
+  "words": 361
  },
  {
   "n": 52,
   "ar": "الطور",
   "name": "At-Tur",
-  "count": 49
+  "count": 49,
+  "words": 313
  },
  {
   "n": 53,
   "ar": "النجم",
   "name": "An-Najm",
-  "count": 62
+  "count": 62,
+  "words": 362
  },
  {
   "n": 54,
   "ar": "القمر",
   "name": "Al-Qamar",
-  "count": 55
+  "count": 55,
+  "words": 343
  },
  {
   "n": 55,
   "ar": "الرحمن",
   "name": "Ar-Rahman",
-  "count": 78
+  "count": 78,
+  "words": 351
  },
  {
   "n": 56,
   "ar": "الواقعة",
   "name": "Al-Waqi'ah",
-  "count": 96
+  "count": 96,
+  "words": 380
  },
  {
   "n": 57,
   "ar": "الحديد",
   "name": "Al-Hadid",
-  "count": 29
+  "count": 29,
+  "words": 575
  },
  {
   "n": 58,
   "ar": "المجادلة",
   "name": "Al-Mujadila",
-  "count": 22
+  "count": 22,
+  "words": 473
  },
  {
   "n": 59,
   "ar": "الحشر",
   "name": "Al-Hashr",
-  "count": 24
+  "count": 24,
+  "words": 446
  },
  {
   "n": 60,
   "ar": "الممتحنة",
   "name": "Al-Mumtahanah",
-  "count": 13
+  "count": 13,
+  "words": 349
  },
  {
   "n": 61,
   "ar": "الصف",
   "name": "As-Saf",
-  "count": 14
+  "count": 14,
+  "words": 221
  },
  {
   "n": 62,
   "ar": "الجمعة",
   "name": "Al-Jumu'ah",
-  "count": 11
+  "count": 11,
+  "words": 175
  },
  {
   "n": 63,
   "ar": "المنافقون",
   "name": "Al-Munafiqun",
-  "count": 11
+  "count": 11,
+  "words": 181
  },
  {
   "n": 64,
   "ar": "التغابن",
   "name": "At-Taghabun",
-  "count": 18
+  "count": 18,
+  "words": 241
  },
  {
   "n": 65,
   "ar": "الطلاق",
   "name": "At-Talaq",
-  "count": 12
+  "count": 12,
+  "words": 287
  },
  {
   "n": 66,
   "ar": "التحريم",
   "name": "At-Tahrim",
-  "count": 12
+  "count": 12,
+  "words": 249
  },
  {
   "n": 67,
   "ar": "الملك",
   "name": "Al-Mulk",
-  "count": 30
+  "count": 30,
+  "words": 333
  },
  {
   "n": 68,
   "ar": "القلم",
   "name": "Al-Qalam",
-  "count": 52
+  "count": 52,
+  "words": 300
  },
  {
   "n": 69,
   "ar": "الحاقة",
   "name": "Al-Haqqah",
-  "count": 52
+  "count": 52,
+  "words": 258
  },
  {
   "n": 70,
   "ar": "المعارج",
   "name": "Al-Ma'arij",
-  "count": 44
+  "count": 44,
+  "words": 218
  },
  {
   "n": 71,
   "ar": "نوح",
   "name": "Nuh",
-  "count": 28
+  "count": 28,
+  "words": 226
  },
  {
   "n": 72,
   "ar": "الجن",
   "name": "Al-Jinn",
-  "count": 28
+  "count": 28,
+  "words": 285
  },
  {
   "n": 73,
   "ar": "المزمل",
   "name": "Al-Muzzammil",
-  "count": 20
+  "count": 20,
+  "words": 200
  },
  {
   "n": 74,
   "ar": "المدثر",
   "name": "Al-Muddaththir",
-  "count": 56
+  "count": 56,
+  "words": 255
  },
  {
   "n": 75,
   "ar": "القيامة",
   "name": "Al-Qiyamah",
-  "count": 40
+  "count": 40,
+  "words": 164
  },
  {
   "n": 76,
   "ar": "الانسان",
   "name": "Al-Insan",
-  "count": 31
+  "count": 31,
+  "words": 244
  },
  {
   "n": 77,
   "ar": "المرسلات",
   "name": "Al-Mursalat",
-  "count": 50
+  "count": 50,
+  "words": 181
  },
  {
   "n": 78,
   "ar": "النبإ",
   "name": "An-Naba",
-  "count": 40
+  "count": 40,
+  "words": 173
  },
  {
   "n": 79,
   "ar": "النازعات",
   "name": "An-Nazi'at",
-  "count": 46
+  "count": 46,
+  "words": 179
  },
  {
   "n": 80,
   "ar": "عبس",
   "name": "'Abasa",
-  "count": 42
+  "count": 42,
+  "words": 133
  },
  {
   "n": 81,
   "ar": "التكوير",
   "name": "At-Takwir",
-  "count": 29
+  "count": 29,
+  "words": 104
  },
  {
   "n": 82,
   "ar": "الإنفطار",
   "name": "Al-Infitar",
-  "count": 19
+  "count": 19,
+  "words": 80
  },
  {
   "n": 83,
   "ar": "المطففين",
   "name": "Al-Mutaffifin",
-  "count": 36
+  "count": 36,
+  "words": 169
  },
  {
   "n": 84,
   "ar": "الإنشقاق",
   "name": "Al-Inshiqaq",
-  "count": 25
+  "count": 25,
+  "words": 108
  },
  {
   "n": 85,
   "ar": "البروج",
   "name": "Al-Buruj",
-  "count": 22
+  "count": 22,
+  "words": 109
  },
  {
   "n": 86,
   "ar": "الطارق",
   "name": "At-Tariq",
-  "count": 17
+  "count": 17,
+  "words": 61
  },
  {
   "n": 87,
   "ar": "الأعلى",
   "name": "Al-A'la",
-  "count": 19
+  "count": 19,
+  "words": 72
  },
  {
   "n": 88,
   "ar": "الغاشية",
   "name": "Al-Ghashiyah",
-  "count": 26
+  "count": 26,
+  "words": 92
  },
  {
   "n": 89,
   "ar": "الفجر",
   "name": "Al-Fajr",
-  "count": 30
+  "count": 30,
+  "words": 137
  },
  {
   "n": 90,
   "ar": "البلد",
   "name": "Al-Balad",
-  "count": 20
+  "count": 20,
+  "words": 82
  },
  {
   "n": 91,
   "ar": "الشمس",
   "name": "Ash-Shams",
-  "count": 15
+  "count": 15,
+  "words": 54
  },
  {
   "n": 92,
   "ar": "الليل",
   "name": "Al-Layl",
-  "count": 21
+  "count": 21,
+  "words": 71
  },
  {
   "n": 93,
   "ar": "الضحى",
   "name": "Ad-Duhaa",
-  "count": 11
+  "count": 11,
+  "words": 40
  },
  {
   "n": 94,
   "ar": "الشرح",
   "name": "Ash-Sharh",
-  "count": 8
+  "count": 8,
+  "words": 27
  },
  {
   "n": 95,
   "ar": "التين",
   "name": "At-Tin",
-  "count": 8
+  "count": 8,
+  "words": 34
  },
  {
   "n": 96,
   "ar": "العلق",
   "name": "Al-'Alaq",
-  "count": 19
+  "count": 19,
+  "words": 73
  },
  {
   "n": 97,
   "ar": "القدر",
   "name": "Al-Qadr",
-  "count": 5
+  "count": 5,
+  "words": 30
  },
  {
   "n": 98,
   "ar": "البينة",
   "name": "Al-Bayyinah",
-  "count": 8
+  "count": 8,
+  "words": 94
  },
  {
   "n": 99,
   "ar": "الزلزلة",
   "name": "Az-Zalzalah",
-  "count": 8
+  "count": 8,
+  "words": 36
  },
  {
   "n": 100,
   "ar": "العاديات",
   "name": "Al-'Adiyat",
-  "count": 11
+  "count": 11,
+  "words": 41
  },
  {
   "n": 101,
   "ar": "القارعة",
   "name": "Al-Qari'ah",
-  "count": 11
+  "count": 11,
+  "words": 36
  },
  {
   "n": 102,
   "ar": "التكاثر",
   "name": "At-Takathur",
-  "count": 8
+  "count": 8,
+  "words": 28
  },
  {
   "n": 103,
   "ar": "العصر",
   "name": "Al-'Asr",
-  "count": 3
+  "count": 3,
+  "words": 14
  },
  {
   "n": 104,
   "ar": "الهمزة",
   "name": "Al-Humazah",
-  "count": 9
+  "count": 9,
+  "words": 33
  },
  {
   "n": 105,
   "ar": "الفيل",
   "name": "Al-Fil",
-  "count": 5
+  "count": 5,
+  "words": 23
  },
  {
   "n": 106,
   "ar": "قريش",
   "name": "Quraysh",
-  "count": 4
+  "count": 4,
+  "words": 17
  },
  {
   "n": 107,
   "ar": "الماعون",
   "name": "Al-Ma'un",
-  "count": 7
+  "count": 7,
+  "words": 25
  },
  {
   "n": 108,
   "ar": "الكوثر",
   "name": "Al-Kawthar",
-  "count": 3
+  "count": 3,
+  "words": 10
  },
  {
   "n": 109,
   "ar": "الكافرون",
   "name": "Al-Kafirun",
-  "count": 6
+  "count": 6,
+  "words": 26
  },
  {
   "n": 110,
   "ar": "النصر",
   "name": "An-Nasr",
-  "count": 3
+  "count": 3,
+  "words": 19
  },
  {
   "n": 111,
   "ar": "المسد",
   "name": "Al-Masad",
-  "count": 5
+  "count": 5,
+  "words": 23
  },
  {
   "n": 112,
   "ar": "الإخلاص",
   "name": "Al-Ikhlas",
-  "count": 4
+  "count": 4,
+  "words": 15
  },
  {
   "n": 113,
   "ar": "الفلق",
   "name": "Al-Falaq",
-  "count": 5
+  "count": 5,
+  "words": 23
  },
  {
   "n": 114,
   "ar": "الناس",
   "name": "An-Nas",
-  "count": 6
+  "count": 6,
+  "words": 20
  }
 ]

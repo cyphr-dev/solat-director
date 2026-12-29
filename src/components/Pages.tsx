@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
+import { createPortal } from 'react-dom'
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useSize } from '@/components/Hall'
@@ -10,7 +11,7 @@ import type { T } from '@/lib/i18n'
 export const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize)
 /** Where the last page of one part leads: 1 to the next part, -1 to the one before, when there is one. */
 export type Past = Partial<Record<1 | -1, { name: string; go: () => void }>>
-interface Shared { t: T; /** stays beside the page buttons */ bar?: ReactNode; past?: Past; /** open at the last page */ last?: boolean; className?: string }
+interface Shared { t: T; /** where the page buttons go, when not under the page */ slot?: HTMLElement | null; past?: Past; /** open at the last page */ last?: boolean; className?: string }
 
 /** Back, the page number and Next. */
 export function PageButtons({ page, count, turn, past, t }: { page: number; count: number; turn: (d: 1 | -1) => void; past?: Past; t: T }) {
@@ -54,10 +55,10 @@ function useTurning(box: RefObject<HTMLElement | null>, turn: (d: 1 | -1) => voi
   }, [box])
 }
 
-const Foot = ({ buttons, bar, ref }: { buttons: ReactNode; bar?: ReactNode; ref?: RefObject<HTMLDivElement | null> }) => <div ref={ref} data-foot className="flex shrink-0 flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-3">{buttons}{bar}</div>
+const Foot = ({ buttons, slot, ref }: { buttons: ReactNode; slot?: HTMLElement | null; ref?: RefObject<HTMLDivElement | null> }) => slot ? createPortal(buttons, slot) : <div ref={ref} data-foot className="flex shrink-0 flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-3">{buttons}</div>
 
 /** Things of one size, as many to a page as fit. */
-export function Tiles<X>({ items, minW, minH, maxCols = 9, fill, side, gap = .75, at = 0, reset, render, t, bar, past, last, className }: Shared & {
+export function Tiles<X>({ items, minW, minH, maxCols = 9, fill, side, gap = .75, at = 0, reset, render, t, slot, past, last, className }: Shared & {
   items: X[]; /** the smallest size of one, in rem */ minW: number; minH: number; maxCols?: number
   /** each one grows to share the page */ fill?: boolean; gap?: number
   /** the page buttons stand at either side, where there is no height for a row of them */ side?: boolean
@@ -68,10 +69,10 @@ export function Tiles<X>({ items, minW, minH, maxCols = 9, fill, side, gap = .75
   const was = useRef(reset)
   useEffect(() => { if (was.current !== reset) { was.current = reset; setFirst(0) } }, [reset])
   const u = rem(), g = gap * u, n = items.length, footer = useRef<HTMLDivElement>(null), [foot, setFoot] = useState(56)
-  useLayoutEffect(() => { if (footer.current) setFoot(footer.current.offsetHeight) })
+  useLayoutEffect(() => { if (slot) setFoot(0); else if (footer.current) setFoot(footer.current.offsetHeight) })
   const across = Math.max(1, Math.min(maxCols, Math.floor((w + g) / (minW * u + g))))
   const down = (space: number) => Math.max(1, Math.floor((space + g) / (minH * u + g)))
-  const paged = !!bar || !!past || n > across * down(h), beside = paged && side && h - foot < minH * u, room = paged && !beside ? h - foot : h, per = across * down(room)
+  const paged = !!past || n > across * down(h), beside = paged && side && h - foot < minH * u, room = paged && !beside ? h - foot : h, per = across * down(room)
   const count = Math.max(1, Math.ceil(n / per)), page = Math.min(count - 1, Math.floor(Math.max(0, first) / per))
   const rows = count > 1 ? down(room) : Math.ceil(n / across) || 1, cols = count > 1 ? across : Math.min(across, Math.ceil(n / rows)) || 1
   const cell = { w: ((beside ? w - 96 : w) - g * (cols - 1)) / cols, h: fill ? (room - g * (rows - 1)) / rows : minH * u }
@@ -83,13 +84,13 @@ export function Tiles<X>({ items, minW, minH, maxCols = 9, fill, side, gap = .75
         {h > 0 && items.slice(page * per, (page + 1) * per).map((x, i) => render(x, page * per + i, cell))}
       </div>
       {beside && ([-1, 1] as const).map((d) => <Button key={d} variant="ghost" size="icon" className={cn('absolute top-1/2 size-11 -translate-y-1/2 focus-visible:ring-white', d < 0 ? 'start-0' : 'end-0')} aria-label={`${t(d < 0 ? 'back' : 'next')}, ${t('page', { a: page + 1, b: count })}`} disabled={d < 0 ? !page : page === count - 1} onClick={() => turn(d)}>{d < 0 ? <ChevronLeftIcon aria-hidden="true" className="rtl:-scale-x-100" /> : <ChevronRightIcon aria-hidden="true" className="rtl:-scale-x-100" />}</Button>)}
-      {paged && !beside && <Foot ref={footer} bar={bar} buttons={(count > 1 || past) && <PageButtons page={page} count={count} turn={turn} past={past} t={t} />} />}
+      {paged && !beside && <Foot ref={footer} slot={slot} buttons={(count > 1 || past) && <PageButtons page={page} count={count} turn={turn} past={past} t={t} />} />}
     </div>
   )
 }
 
 /** Text and settings of any length, set in columns like a book. A page is as many columns as fit side by side. */
-export function Flow({ minW, maxCols = 3, gap = 1.25, children, t, bar, past, last, className }: Shared & { minW: number; maxCols?: number; gap?: number; children: ReactNode }) {
+export function Flow({ minW, maxCols = 3, gap = 1.25, children, t, slot, past, last, className }: Shared & { minW: number; maxCols?: number; gap?: number; children: ReactNode }) {
   const [ref, { w, h }] = useSize<HTMLDivElement>(), view = useRef<HTMLDivElement>(null), text = useRef<HTMLDivElement>(null)
   const [page, setPage] = useState(last ? 999 : 0), [{ count, used }, setMade] = useState({ count: 1, used: 1 })
   const u = rem(), g = Math.round(gap * u), cols = Math.max(1, Math.min(maxCols, Math.floor((w + g) / (minW * u + g)))), step = w + g
@@ -120,7 +121,7 @@ export function Flow({ minW, maxCols = 3, gap = 1.25, children, t, bar, past, la
         <div ref={text} data-flow className="h-full wrap-anywhere" style={style} onFocus={focused}>{children}</div>
         <i aria-hidden="true" className="absolute top-0 h-px w-px" style={{ insetInlineStart: count * step - g - 1 }} />
       </div>
-      {(h > 0) && <Foot bar={bar} buttons={(count > 1 || past) ? <PageButtons page={p} count={count} turn={turn} past={past} t={t} /> : <span className="h-[clamp(44px,2.75rem,56px)]" />} />}
+      {(h > 0) && <Foot slot={slot} buttons={(count > 1 || past) ? <PageButtons page={p} count={count} turn={turn} past={past} t={t} />   : !slot && <span className="h-[clamp(44px,2.75rem,56px)]" />} />}
     </div>
   )
 }

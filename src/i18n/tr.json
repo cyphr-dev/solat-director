@@ -173,5 +173,13 @@
  "endSolat": "Namazı bitir",
  "start": "Namaza başla",
  "choose": "Namaz seç",
- "settings": "Ayarlar"
+ "settings": "Ayarlar",
+ "qShort": "Kısa sureler",
+ "qLast": "Geçen seferki gibi",
+ "qRandom": "Rastgele seç",
+ "only": "Yalnızca {s}",
+ "readings": "Okunuşlar",
+ "savePlan": "Bu planı kaydet",
+ "edit": "Düzenle",
+ "swap": "Değiştir"
 }

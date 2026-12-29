@@ -173,5 +173,13 @@
  "endSolat": "Akhiri salat",
  "start": "Mulai salat",
  "choose": "Pilih salat",
- "settings": "Pengaturan"
+ "settings": "Pengaturan",
+ "qShort": "Surah pendek",
+ "qLast": "Sama seperti terakhir",
+ "qRandom": "Pilihkan untuk saya",
+ "only": "{s} saja",
+ "readings": "Bacaan",
+ "savePlan": "Simpan rencana ini",
+ "edit": "Ubah",
+ "swap": "Ganti"
 }

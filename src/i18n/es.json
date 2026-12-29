@@ -173,5 +173,13 @@
  "endSolat": "Terminar la oración",
  "start": "Empezar la oración",
  "choose": "Elegir una oración",
- "settings": "Ajustes"
+ "settings": "Ajustes",
+ "qShort": "Suras cortas",
+ "qLast": "Como la última vez",
+ "qRandom": "Al azar",
+ "only": "Solo {s}",
+ "readings": "Lecturas",
+ "savePlan": "Guardar este plan",
+ "edit": "Editar",
+ "swap": "Cambiar"
 }

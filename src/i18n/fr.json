@@ -173,5 +173,13 @@
  "endSolat": "Terminer la prière",
  "start": "Commencer la prière",
  "choose": "Choisir une prière",
- "settings": "Réglages"
+ "settings": "Réglages",
+ "qShort": "Sourates courtes",
+ "qLast": "Comme la dernière fois",
+ "qRandom": "Au hasard",
+ "only": "{s} seulement",
+ "readings": "Lectures",
+ "savePlan": "Enregistrer ce plan",
+ "edit": "Modifier",
+ "swap": "Changer"
 }

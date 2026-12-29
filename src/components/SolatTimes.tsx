@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { LocateFixedIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/checkbox'
+import { Check } from '@/components/Panel'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -77,7 +77,7 @@ export function PlaceDialog({ s, set, t, onClose }: { s: Settings; set: SetSetti
             {METHODS.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
           </NativeSelect>
         </Label>
-        <Label htmlFor="hanafi" className="min-h-11"><Checkbox id="hanafi" checked={s.hanafi} onCheckedChange={(v) => set({ hanafi: v === true })} />{t('hanafi')}</Label>
+        <Check id="hanafi" on={s.hanafi} set={(hanafi) => set({ hanafi })}>{t('hanafi')}</Check>
         <p className="text-sm leading-relaxed">{t('timesNote')}</p>
         </>}
       </DialogContent>

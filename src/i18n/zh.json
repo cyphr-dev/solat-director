@@ -173,5 +173,13 @@
  "endSolat": "結束禮拜",
  "start": "開始禮拜",
  "choose": "選擇禮拜",
- "settings": "設定"
+ "settings": "設定",
+ "qShort": "短章",
+ "qLast": "與上次相同",
+ "qRandom": "隨機選擇",
+ "only": "只唸 {s}",
+ "readings": "誦讀內容",
+ "savePlan": "儲存此安排",
+ "edit": "編輯",
+ "swap": "更換"
 }

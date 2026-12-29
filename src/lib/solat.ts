@@ -3,7 +3,7 @@ import surahList from '@/data/surahs.json'
 import languageList from '@/data/languages.json'
 import type { T } from '@/lib/i18n'
 
-export interface Surah { n: number; ar: string; name: string; count: number }
+export interface Surah { n: number; ar: string; name: string; count: number; words: number }
 export interface Pick { s: number; a: number; b: number }
 interface Reading { ar: string[]; tr: string[]; mean: Record<string, string[]>; src: string }
 
@@ -48,6 +48,18 @@ export const afterName = (k: After, t: T) => (k === 'quls' ? QULS.map(pickLabel)
 
 export const whole = (s: number): Pick => ({ s, a: 1, b: surahOf(s).count })
 export const pickLabel = (p: Pick) => surahOf(p.s).name + (p.a === 1 && p.b === surahOf(p.s).count ? '' : p.a === p.b ? ` ${p.a}` : ` ${p.a}–${p.b}`)
+
+/** Seconds it takes to recite, at a pace in words a minute. Part of a surah counts by its share of the ayat. */
+export const seconds = (p: Pick, pace: number) => { const s = surahOf(p.s); return (s.words * (p.b - p.a + 1) / s.count / pace) * 60 }
+
+/** Short surahs for every rakaat that has one: the ones a usual solat starts with, or for a solat of one's own, one in each rakaat. */
+export const shortRows = (p: Plan): Pick[][] => (p.solat ? SOLAT.find((x) => x.id === p.solat)!.start : [[109], [112], [113], [114]].slice(0, p.r)).map((row) => row.map(whole))
+/** Other short surahs in the same places, in the order of the Quran and never the ones there now. */
+export function randomRows(p: Plan): Pick[][] {
+  const now = new Set(p.rows.slice(0, p.r).flat().map((x) => x.s)), rows = shortRows(p), left = Array.from({ length: 22 }, (_, i) => 93 + i).filter((n) => !now.has(n))
+  const picks = rows.flat().map(() => left.splice(Math.floor(Math.random() * left.length), 1)[0]).sort((a, b) => a - b)
+  return rows.map((row) => row.map(() => whole(picks.shift()!)))
+}
 
 /** One piece of a reading: an ayah, or a line of a doa. */
 export interface Unit { ar: string; tr: string; mean: string; n?: number; minor?: boolean; cut?: boolean }

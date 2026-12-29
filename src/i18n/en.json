@@ -173,5 +173,13 @@
  "endSolat": "End solat",
  "start": "Start solat",
  "choose": "Choose a solat",
- "settings": "Settings"
+ "settings": "Settings",
+ "qShort": "Short surahs",
+ "qLast": "Same as last time",
+ "qRandom": "Surprise me",
+ "only": "{s} only",
+ "readings": "Readings",
+ "savePlan": "Save this plan",
+ "edit": "Edit",
+ "swap": "Change"
 }

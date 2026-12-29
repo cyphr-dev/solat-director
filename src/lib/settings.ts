@@ -36,6 +36,11 @@ const usual = (s: Settings, solat: SolatId, plan?: Pick[][]): Plan => {
 /** The solat that is open in the planner. */
 export const planOf = (s: Settings): Plan => s.presets.find((x) => x.id === s.preset) ?? usual(s, s.solat, s.plans[s.solat])
 export const recentPlan = (s: Settings, x: Recent): Plan | undefined => ('preset' in x ? s.presets.find((p) => p.id === x.preset) : usual(s, x.solat, x.plan))
+/** The surahs of the last time this solat was begun, when they differ from those there now. */
+export const lastRows = (s: Settings): Pick[][] | undefined => {
+  const now = planOf(s), x = s.recent.find((y) => 'solat' in y && y.solat === s.solat)
+  return !now.id && x && 'plan' in x && JSON.stringify(x.plan) !== JSON.stringify(now.rows) ? x.plan : undefined
+}
 /** Changes the open solat: in the saved one, or in the settings that the usual ones share. */
 export const changePlan = (s: Settings, x: Partial<Omit<Plan, 'id' | 'solat'>>): Partial<Settings> => {
   const p = planOf(s)

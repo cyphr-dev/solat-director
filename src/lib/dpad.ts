@@ -95,13 +95,12 @@ function move(key: Dir): boolean {
   return true
 }
 
-/** OK on what a keyboard's Enter doesn't press. */
+/** OK on a list or a number. */
 function press() {
   const e = focused()
   if (!e) return false
   if (editing === e) { edit(null); return true }
   if (e.matches('select, input[type=number]')) { edit(e); return true }
-  if (e.matches('[role=checkbox]')) { e.click(); return true }
   return false
 }
 const settle = () => setTimeout(() => { if (on() && document.activeElement === document.body && last && !solat()) focus(near(last)) }, 90) // the pressed button is gone

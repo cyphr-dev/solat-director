@@ -173,5 +173,13 @@
  "endSolat": "Gebet beenden",
  "start": "Gebet beginnen",
  "choose": "Gebet auswählen",
- "settings": "Einstellungen"
+ "settings": "Einstellungen",
+ "qShort": "Kurze Suren",
+ "qLast": "Wie beim letzten Mal",
+ "qRandom": "Zufällig",
+ "only": "Nur {s}",
+ "readings": "Lesungen",
+ "savePlan": "Diesen Plan speichern",
+ "edit": "Bearbeiten",
+ "swap": "Ändern"
 }
