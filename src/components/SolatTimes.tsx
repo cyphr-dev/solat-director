@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { LocateFixedIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Check } from '@/components/Panel'
@@ -21,30 +21,48 @@ function span(ms: number, lang: string) {
 /** Today's solat times, worked out on the device and kept up to date. */
 export function useTimes(s: Settings, set: SetSettings) {
   const [now, setNow] = useState(() => new Date())
-  useEffect(() => { const id = setInterval(() => setNow(new Date()), 15000); return () => clearInterval(id) }, [])
+  useEffect(() => { let id = 0; const tick = () => { setNow(new Date()); wait() }, wait = () => { id = window.setTimeout(tick, 15000 - (Date.now() % 15000) + 5) }; wait(); return () => clearTimeout(id) }, []) // in step with the clock, which shows on the page
   useEffect(() => { if (!s.place) guessPlace().then((p) => p && set((o) => (o.place ? {} : { place: p }))).catch(() => {}) }, [s.place, set])
   const got = useMemo(() => (s.place ? solatTimes(s.place, s.method, s.hanafi, now) : null), [s.place, s.method, s.hanafi, now])
   return { got, now }
 }
 
 type Times = ReturnType<typeof useTimes>
-/** The next solat and how long until then. */
-export function NextSolat({ t, lang, times: { got, now }, tall }: { t: T; lang: string; times: Times; tall?: boolean }) {
+const clockOf = (d: Date, lang: string, tz: string) => new Intl.DateTimeFormat(locale(lang), { hour: 'numeric', minute: '2-digit', timeZone: tz }).format(d)
+
+/** The time now, then the next solat and how long until then, on one line that shrinks to fit. In the arch (`tall`) the countdown goes below. */
+export function NextSolat({ s, t, lang, times: { got, now }, tall }: { s: Settings; t: T; lang: string; times: Times; tall?: boolean }) {
+  const line = useRef<HTMLDivElement>(null)
+  const clock = got && clockOf(now, lang, s.place!.tz), left = got && span(+got.next.at - +now, lang)
+  useLayoutEffect(() => {
+    const el = line.current, room = el?.parentElement
+    if (!el || !room || tall) return
+    const fit = () => { el.style.fontSize = ''; const full = parseFloat(getComputedStyle(el).fontSize), c = getComputedStyle(room), have = room.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight); el.style.fontSize = `${Math.max(.5, Math.min(1, have / el.scrollWidth)) * full}px` }
+    fit()
+    const ro = new ResizeObserver(fit); ro.observe(room)
+    document.fonts.ready.then(fit)
+    return () => ro.disconnect()
+  }, [clock, left, lang, s.scale, got?.next.id, tall])
   if (!got) return null
-  const [before, after] = t('nextIn', { s: '\u0000', d: span(+got.next.at - +now, lang) }).split('\u0000')
-  return <h2 id="nextSolat" className={cn('text-base wide:text-xl', tall && 'on-sky')}>{before}<strong className={cn('me-1 font-title leading-none', tall ? 'block text-4xl/[1.3] wide:text-5xl/[1.3]' : 'text-4xl wide:text-5xl')}>{t(got.next.id)}</strong>{after}</h2>
+  const [before, after] = t('nextIn', { s: '\u0000', d: left! }).split('\u0000')
+  const time = <time id="now" className="font-title font-normal tabular-nums"><bdi>{clock}</bdi></time>, bar = <span aria-hidden="true" className="h-[.9em] w-px shrink-0 bg-current opacity-40" />
+  if (tall) return <div className="on-sky"><div className="flex items-center justify-center gap-[.5em] text-[1.6rem] leading-snug whitespace-nowrap wide:text-4xl">{time}{bar}<strong className="font-title">{t(got.next.id)}</strong></div><h2 id="nextSolat" className="text-base wide:text-xl">{before}<span className="sr-only">{t(got.next.id)}</span>{after}</h2></div>
+  return (
+    <div ref={line} className="flex w-max items-center gap-[.5em] text-4xl leading-none whitespace-nowrap wide:text-5xl short:wide:text-4xl">{time}{bar}
+      <h2 id="nextSolat"><span className="text-[.42em] tracking-normal">{before}</span><strong className="me-[.2em] font-title">{t(got.next.id)}</strong><span className="text-[.42em] tracking-normal">{after}</span></h2>
+    </div>
+  )
 }
 
 /** The day's times. */
 export function TimesList({ s, t, lang, times: { got } }: { s: Settings; t: T; lang: string; times: Times }) {
   if (!got) return null
-  const clock = (d: Date) => new Intl.DateTimeFormat(locale(lang), { hour: 'numeric', minute: '2-digit', timeZone: s.place!.tz }).format(d)
   return (
     <ul aria-label={t('solatTimes')} className="grid grid-cols-3 wide:grid-cols-6">
       {got.today.map((day) => {
         const next = day.id === got.next.id, x = next ? got.next : day // after Isyak, tomorrow's Subuh
         return <li key={x.id} aria-current={next ? 'time' : undefined} className="relative min-w-0 border-(--strip-line) px-1 py-2.5 text-center leading-snug not-[:nth-child(3n+1)]:border-s nth-[n+4]:border-t wide:px-2 wide:py-1 wide:not-first:border-s wide:nth-[n+4]:border-t-0">
-          <span className={cn('block text-[clamp(.9375rem,4vw,1.125rem)] wrap-anywhere wide:text-[clamp(.9375rem,1.7vw,1.5rem)]', next ? 'font-bold' : 'text-(--strip-soft)')}>{t(x.id)}</span><time dateTime={x.at.toISOString()} className={cn('block text-[clamp(1rem,5.4vw,1.5rem)] leading-tight whitespace-nowrap tabular-nums wide:text-[clamp(1.15rem,2.7vw,2.75rem)]', next ? 'font-bold' : 'text-(--strip-soft)')}><bdi>{clock(x.at)}</bdi></time>
+          <span className={cn('block text-[clamp(.9375rem,4vw,1.125rem)] wrap-anywhere wide:text-[clamp(.9375rem,1.7vw,1.5rem)]', next ? 'font-bold' : 'text-(--strip-soft)')}>{t(x.id)}</span><time dateTime={x.at.toISOString()} className={cn('block text-[clamp(1rem,5.4vw,1.5rem)] leading-tight whitespace-nowrap tabular-nums wide:text-[clamp(1.15rem,2.7vw,2.75rem)]', next ? 'font-bold' : 'text-(--strip-soft)')}><bdi>{clockOf(x.at, lang, s.place!.tz)}</bdi></time>
           {next && <span aria-hidden="true" className="absolute inset-x-0 bottom-1 mx-auto h-1 w-10 rounded-full bg-primary wide:-bottom-1.5 tall:wide:-bottom-2.5" />}
         </li>
       })}

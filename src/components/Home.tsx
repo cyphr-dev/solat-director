@@ -62,9 +62,9 @@ export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings
             <AppMenu s={s} set={set} t={t} />
           </div>
         </header>}
-        sky={at === 0 || !times.got ? verse : at === 1 ? <NextSolat t={t} lang={lang} times={times} tall /> : <h2 className="on-sky text-lg font-bold">{t('solatTimes')}</h2>}
+        sky={at === 0 || !times.got ? verse : at === 1 ? <NextSolat s={s} t={t} lang={lang} times={times} tall /> : <h2 className="on-sky text-lg font-bold">{t('solatTimes')}</h2>}
         floor={<div className="mx-auto grid w-full max-w-[calc(1240px+8vw)] flex-[1_0_auto] content-evenly justify-items-center gap-2 px-[max(12px,4vw)] pt-1 pb-2 text-center tall:gap-4 tall:pt-4 tall:pb-6 wide:tall:min-h-[17dvh]">
-          {!split && times.got && <NextSolat t={t} lang={lang} times={times} />}
+          {!split && times.got && <NextSolat s={s} t={t} lang={lang} times={times} />}
           {(split && times.got || unfinished) && <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             {split && times.got && <PageButtons page={at} count={pages} turn={turn} t={t} />}
             {unfinished && <Button id="resume" variant="secondary" size={split ? 'default' : 'lg'} onClick={onResume}>{t('resume', { s: `${unfinished.name}, ${t('rakaatN', { n: unfinished.r })}` })}</Button>}
