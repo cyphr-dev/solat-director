@@ -33,6 +33,8 @@ export function Screen<K extends string>({ title, note, parts, part, onPart, onB
             <h1 tabIndex={-1} dir="auto" className="line-clamp-2 max-tall:line-clamp-1 font-title text-2xl leading-tight font-bold wrap-anywhere wide:text-4xl">{title}</h1>
             {note && <span className="max-wide:text-sm max-wide:max-tall:hidden">{note}</span>}
           </div>
+          {/* beside the menu, where it covers nothing and moves nothing */}
+          {undo && <Button id="undo" autoFocus variant="secondary" className="me-1 min-h-[clamp(44px,2.75rem,56px)] shrink-0 px-3.5 shadow-lg animate-in fade-in-0 zoom-in-95 duration-200 wide:px-5" onClick={undo.run}><Undo2Icon aria-hidden="true" className="rtl:-scale-x-100" /><span className="short:max-wide:sr-only">{t('undo')}</span></Button>}
           <AppMenu s={s} set={set} t={t} />
         </div>
       </header>
@@ -47,7 +49,6 @@ export function Screen<K extends string>({ title, note, parts, part, onPart, onB
         {children}
       </div>
       {bar && <div data-row className="shrink-0 border-t border-line bg-(--g)"><div className="mx-auto flex w-full max-w-[calc(1240px+8vw)] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-[max(12px,4vw)] py-2 tall:py-3">{bar}</div></div>}
-      {undo && <Button id="undo" autoFocus variant="secondary" className="absolute bottom-[calc(clamp(44px,2.75rem,56px)+2.25rem)] left-1/2 z-30 -translate-x-1/2 shadow-lg" onClick={undo.run}><Undo2Icon aria-hidden="true" className="rtl:-scale-x-100" />{t('undo')}</Button>}
     </main>
   )
 }
