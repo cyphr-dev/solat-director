@@ -40,6 +40,17 @@ const first = () => { const all = stops(); return all.find((e) => e.matches(FIRS
 function ahead(from: HTMLElement, [dx, dy]: [number, number]) {
   const a = box(from), [ax, ay] = mid(a)
   let best: HTMLElement | null = null, low = Infinity
+  if (dy) { // from a row of buttons to the next row, to the nearest in it
+    const row = from.closest('[data-row]'), edge = row?.getBoundingClientRect(), gap = (r: DOMRect) => (dy > 0 ? r.top - edge!.bottom : edge!.top - r.bottom)
+    const off = (e: HTMLElement) => { const r = box(e); return Math.max(0, r.left - ax, ax - r.right) }
+    const inside = row ? stops().filter((e) => { const r = box(e); return row.contains(e) && (dy > 0 ? r.top >= a.bottom - 1 : r.bottom <= a.top + 1) }) : []
+    if (inside.length) return inside.sort((x, y) => off(x) - off(y))[0] // a second line in the same row
+    const next = row ? stops().filter((e) => !row.contains(e) && gap(box(e)) > -2).sort((x, y) => gap(box(x)) - gap(box(y))) : []
+    if (next[0]?.closest('[data-row]')) {
+      const near = next[0].closest('[data-row]')!.getBoundingClientRect()
+      return next.filter((e) => { const r = e.closest('[data-row]')?.getBoundingClientRect(); return r && r.top < near.bottom && r.bottom > near.top }).sort((x, y) => off(x) - off(y))[0]
+    }
+  }
   for (const e of stops()) {
     if (e === from) continue
     const b = box(e), [bx, by] = mid(b), past = dx ? (bx - ax) * dx : (by - ay) * dy
@@ -106,7 +117,14 @@ function press() {
   if (e.matches('select, input[type=number]')) { edit(e); return true }
   return false
 }
-const settle = () => setTimeout(() => { if (on() && document.activeElement === document.body && last && !solat()) focus(near(last)) }, 90) // the pressed button is gone
+/** The button that opened each pop-up, to go back to when it closes. */
+const doors: { e: HTMLElement; r: DOMRect }[] = [], depth = () => document.querySelectorAll('[role=dialog]').length
+const settle = (was = depth()) => [90, 220].forEach((ms) => setTimeout(() => {
+  if (!on() || solat()) return
+  const now = depth(), door = now < was && doors[now]
+  if (door) focus(door.e.isConnected ? door.e : near(door.r))
+  else if (document.activeElement === document.body && last) focus(near(last)) // the pressed button is gone
+}, ms))
 
 /** A game controller sends the same keys. */
 function useController() {
@@ -135,7 +153,7 @@ function useController() {
   }, [])
 }
 /** One step back, but never out of the app. */
-const back = () => { if (history.state?.d || history.state?.dialog) history.back() }
+const back = () => { if (history.state?.d || history.state?.dialog) { if (depth()) settle(); history.back() } }
 
 export function useDpad(view: string) {
   useController()
@@ -145,8 +163,9 @@ export function useDpad(view: string) {
       const done = () => { e.preventDefault(); e.stopImmediatePropagation() }
       if (e.keyCode === 10009 || e.keyCode === 461) { done(); back() } // Back on Samsung and LG remotes
       else if (e.key in DIRS) { if (move(e.key as Dir)) done() }
-      else if (e.key === 'Enter') { if (!e.repeat && press()) done(); settle() }
+      else if (e.key === 'Enter') { const e1 = focused(); if (e1) doors[depth()] = { e: e1, r: box(e1) }; if (!e.repeat && press()) done(); settle() }
       else if (e.key === 'Escape' && editing) { done(); edit(null) }
+      else if (e.key === 'Escape') settle()
       else if (e.key === 'Tab') root.removeAttribute('data-pad')
     }
     const point = (e: PointerEvent) => {

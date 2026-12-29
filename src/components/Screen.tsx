@@ -25,7 +25,7 @@ export function Screen<K extends string>({ title, note, parts, part, onPart, onB
 }) {
   return (
     <main className="relative flex h-dvh flex-col overflow-hidden bg-(--w0)">
-      <header className="relative isolate shrink-0 overflow-hidden text-white">
+      <header data-row className="relative isolate shrink-0 overflow-hidden text-white">
         <Skyline masjid={TODAY} size="hidden tall:block left-1/2 w-40 wide:w-60 -translate-x-1/2" />
         <div className="on-sky mx-auto flex w-full max-w-[calc(1240px+8vw)] items-center gap-2 px-[max(10px,4vw)] py-1.5 tall:pt-4 tall:pb-15 wide:tall:pb-24">
           <Button id="back" variant="ghost" size="icon" className="size-[clamp(44px,2.75rem,56px)]" aria-label={t('back')} title={t('back')} onClick={onBack}><ArrowLeftIcon className="size-6 rtl:rotate-180" /></Button>
@@ -38,7 +38,7 @@ export function Screen<K extends string>({ title, note, parts, part, onPart, onB
       </header>
       <div className="mx-auto flex min-h-0 w-full max-w-[calc(1240px+8vw)] flex-1 flex-col gap-3 px-[max(12px,4vw)] py-3 tall:gap-5 tall:pt-5">
         <div className="flex shrink-0 flex-col gap-3 tall:gap-5 short:wide:flex-row short:wide:items-center short:wide:justify-center">
-        <nav aria-label={title}>
+        <nav data-row aria-label={title}>
           <Segmented label={title} value={part} items={parts} onChange={onPart} className={cn('wide:mx-auto', parts.length > 2 && 'max-wide:hidden')} />
           {parts.length > 2 && <div className="wide:hidden"><NativeSelect id="part" aria-label={title} value={part} onChange={(e) => onPart(e.target.value as K)}>{parts.map(([k, name]) => <option key={k} value={k}>{name}</option>)}</NativeSelect></div>}
         </nav>
@@ -46,7 +46,7 @@ export function Screen<K extends string>({ title, note, parts, part, onPart, onB
         </div>
         {children}
       </div>
-      {bar && <div className="shrink-0 border-t border-line bg-(--g)"><div className="mx-auto flex w-full max-w-[calc(1240px+8vw)] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-[max(12px,4vw)] py-2 tall:py-3">{bar}</div></div>}
+      {bar && <div data-row className="shrink-0 border-t border-line bg-(--g)"><div className="mx-auto flex w-full max-w-[calc(1240px+8vw)] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-[max(12px,4vw)] py-2 tall:py-3">{bar}</div></div>}
       {undo && <Button id="undo" autoFocus variant="secondary" className="absolute bottom-[calc(clamp(44px,2.75rem,56px)+2.25rem)] left-1/2 z-30 -translate-x-1/2 shadow-lg" onClick={undo.run}><Undo2Icon aria-hidden="true" className="rtl:-scale-x-100" />{t('undo')}</Button>}
     </main>
   )
