@@ -57,15 +57,16 @@
   --color-secondary: var(--plate); --color-secondary-foreground: var(--plate-ink);
   --color-card: var(--card); --color-popover: var(--card); --color-popover-foreground: var(--ink);
   --color-input: var(--soft); --color-ring: var(--ink);
-  --text-sm: .9375rem;
-  --font-sans: 'B612', 'Noto Sans Variable', 'Segoe UI', sans-serif;
-  --font-title: 'Amiri', 'Noto Sans Variable', 'Segoe UI', serif;
+  --text-sm: .9375rem; --font-weight-bold: 600;
+  --font-sans: 'Geist Variable', 'Noto Sans Variable', 'Segoe UI', sans-serif;
+  --font-title: 'Geist Variable', 'Noto Sans Variable', 'Segoe UI', sans-serif;
   --font-quran: 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif;
 }
 @layer base {
   html, body { height: 100%; }
   body { margin: 0; background: var(--g); color: var(--ink); font-family: var(--font-sans); overflow-x: clip; }
-  h1, h2, h3 { text-wrap: balance; }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -.02em; }
+  :is([lang='ar'], [dir='rtl'] *) { letter-spacing: normal; }
 }
 
 h1[tabindex='-1'] { outline: none; }
@@ -86,10 +87,10 @@ h1[tabindex='-1'] { outline: none; }
   grid-template: 'text' minmax(0, 1fr) 'info' auto 'nav' auto / minmax(0, 1fr); }
 [dir='rtl'] #deck > * { direction: rtl; }
 #info { grid-area: info; min-width: 0; min-height: 0; display: grid; grid-template: calc(var(--t) * 7.4) auto / minmax(0, 2fr) minmax(0, 3fr); gap: var(--gap); font-size: var(--t); line-height: 1.2; }
-.card { min-width: 0; min-height: 0; overflow: hidden; display: flex; align-items: center; padding: .55em .7em; border-radius: 10px; background: var(--pg-card); border: 1px solid var(--pg-edge); }
+.card { min-width: 0; min-height: 0; overflow: hidden; display: flex; align-items: center; padding: .55em .7em; border-radius: 16px; background: var(--pg-card); border: 1px solid var(--pg-edge); }
 #count { position: relative; flex-direction: column; align-items: flex-start; justify-content: center; gap: .3em; color: var(--pg-say); }
 /* always in sight: the menu, Back and Next */
-#menu, #pager button { flex: none; display: grid; place-content: center; width: max(44px, 2.1em); height: max(44px, 2.1em); border-radius: 8px; color: var(--pg-ink); border: 1px solid var(--pg-fill); cursor: pointer; }
+#menu, #pager button { flex: none; display: grid; place-content: center; width: max(44px, 2.1em); height: max(44px, 2.1em); border-radius: 12px; color: var(--pg-ink); background: var(--pg-item); border: 1px solid var(--pg-edge); cursor: pointer; }
 #menu { position: absolute; top: .4em; right: .4em; }
 :is(#menu, #pager button) svg { width: max(24px, 1.2em); height: max(24px, 1.2em); }
 :is(#menu, #pager button):hover { background: #7f93a433; } :is(#menu, #pager button):focus-visible { outline: 3px solid var(--pg-ink); outline-offset: 1px; }
@@ -97,10 +98,10 @@ h1[tabindex='-1'] { outline: none; }
 #big { font-size: 2.9em; line-height: 1; font-weight: 700; color: var(--pg-ink); }
 #big small { font-size: .5em; font-weight: 400; color: var(--pg-say); }
 #dots { display: flex; gap: .3em; margin-top: .3em; }
-#dots i { width: 1.5em; height: .4em; border-radius: 2px; background: var(--pg-line); box-shadow: inset 0 0 0 1px var(--pg-fill); }
+#dots i { width: 1.5em; height: .4em; border-radius: 1em; background: var(--pg-line); box-shadow: inset 0 0 0 1px var(--pg-fill); }
 #dots i.on { background: var(--pg-fill); } #dots i.now { background: var(--cue); box-shadow: none; }
 #pos { gap: .6em; } #pos > div { min-width: 0; }
-#pos h1 { font-size: inherit; font-weight: 700; hyphens: auto; overflow-wrap: anywhere; } #pos span { display: block; font-size: max(14px, .75em); color: var(--pg-say); }
+#pos h1 { font-size: inherit; font-weight: 600; hyphens: auto; overflow-wrap: anywhere; } #pos span { display: block; font-size: max(14px, .75em); color: var(--pg-say); }
 #pos svg { width: 3.4em; height: 5.9em; flex: none; }
 #say { margin-top: .4em; font: max(14px, .75em)/1.35 'Noto Sans Variable', sans-serif; color: var(--pg-say); }
 #say:empty { display: none; } #say em { font-style: normal; font-weight: 700; color: var(--pg-ink); }
@@ -136,11 +137,11 @@ h1[tabindex='-1'] { outline: none; }
 #eye { order: 1; flex: 1 0 100%; height: 2.7em; margin-top: 4px; line-height: 1.3; overflow: hidden; }
 #eye::before { content: ''; display: inline-block; width: .7em; height: .7em; border-radius: 50%; background: var(--pg-fill); margin-inline-end: .45em; }
 #eye.on::before { background: #1fb866; }
-#foot .scale { max-width: 20em; justify-content: space-between; font-size: var(--fs); } #foot .scale button { min-width: max(44px, calc(var(--t) * 2.1)); min-height: max(44px, calc(var(--t) * 2.1)); color: var(--pg-ink); border: 1px solid var(--pg-fill); border-radius: 8px; }
+#foot .scale { max-width: 20em; justify-content: space-between; font-size: var(--fs); } #foot .scale button { min-width: max(44px, calc(var(--t) * 2.1)); min-height: max(44px, calc(var(--t) * 2.1)); color: var(--pg-ink); background: var(--pg-item); border: 1px solid var(--pg-edge); border-radius: 12px; }
 #warn { position: absolute; inset: auto 0 0 0; z-index: 1; background: var(--cue); color: #fff; font-size: max(20px, min(4cqw, 7cqh)); line-height: 1.2; font-weight: 700; text-align: center; padding: 2.4cqh 2cqw; }
 /* large buttons: a third of the short side deep, across the bottom, where a pointer or gaze can't miss them */
 #nav { grid-area: nav; display: grid; grid-template-columns: 1fr 2fr .7fr; gap: 1.4cqw; padding-bottom: .6cqh; }
-#nav button { min-height: max(72px, 17cqmin); border-radius: 10px; font-size: max(18px, 4.4cqmin); font-weight: 700; color: var(--pg-ink); background: var(--pg-item); border: 3px solid var(--pg-fill); cursor: pointer; overflow-wrap: anywhere; line-height: 1.15; }
+#nav button { min-height: max(72px, 17cqmin); border-radius: 18px; font-size: max(18px, 4.4cqmin); font-weight: 600; color: var(--pg-ink); background: var(--pg-item); border: 1px solid var(--pg-fill); cursor: pointer; overflow-wrap: anywhere; line-height: 1.15; }
 #nav button.go { color: #fff; background: var(--cue); border-color: var(--cue); }
 #nav button:hover { border-color: var(--pg-ink); } #nav button:focus-visible { outline: 4px solid var(--pg-ink); outline-offset: 2px; }
 .scale { display: flex; align-items: center; font-size: .94rem; }
@@ -151,15 +152,15 @@ h1[tabindex='-1'] { outline: none; }
 #shade { grid-area: text; z-index: 2; min-height: 0; margin: calc(var(--gap) * -1); padding: var(--gap); display: grid; place-items: center; background: color-mix(in srgb, var(--pg) 72%, transparent); }
 #tools { display: grid; gap: .5em; box-sizing: border-box; width: min(100%, 23em); max-height: 100%; overflow: auto; padding: 1em; border-radius: 18px; background: var(--pg-card); border: 1px solid var(--pg-fill); box-shadow: 0 20px 60px #0009; font-size: max(16px, calc(var(--t) * .9)); }
 #tools > div { display: flex; align-items: center; justify-content: space-between; padding-inline-start: .4em; }
-#tools h2 { font: 700 1.6em/1.2 var(--font-title); }
-#tools button { min-height: 46px; padding: .3em 1em; border-radius: 10px; cursor: pointer; }
+#tools h2 { font: 600 1.4em/1.2 var(--font-title); }
+#tools button { min-height: 46px; padding: .3em 1em; border-radius: 12px; cursor: pointer; }
 #tools > button { display: flex; align-items: center; justify-content: space-between; gap: 1em; text-align: start; line-height: 1.25; background: var(--pg-item); }
 #tools > button span { color: var(--pg-say); } #tools > button:last-child { background: none; border: 1px solid var(--pg-fill); }
 #tools div button { padding: 0; width: 46px; display: grid; place-content: center; }
 #tools button:hover { background: #7f93a455; } #tools button:focus-visible { outline: 3px solid var(--pg-ink); outline-offset: 1px; }
 /* before takbir and after salam */
 .slide.hall { display: block; } .hall > div { height: 100%; border-radius: 14px; color: var(--ink); }
-.hall h2 { font: 400 calc(min(15cqw, 10cqh) * min(var(--k), 1.2))/1.15 var(--font-title); overflow-wrap: anywhere; }
+.hall h2 { font: 600 calc(min(15cqw, 10cqh) * min(var(--k), 1.2))/1.15 var(--font-title); overflow-wrap: anywhere; }
 .hall p { font-size: calc(max(16px, min(2.6cqmax, 3.4cqmin)) * min(var(--k), 1.3)); line-height: 1.45; }
 .hall p[lang='ar'] { font: calc(min(11cqw, 8cqh) * min(var(--k), 1.2))/1.7 'Amiri', serif; margin-top: .25em; }
 .hall .floor { padding: 1.8cqh 12px 6cqh; text-align: center; }

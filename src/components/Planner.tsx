@@ -38,16 +38,16 @@ export function Planner({ s, set, t, onBegin, onBack, busy, failed }: { s: Setti
   return (
     <Screen title={name} note={`${now.r} ${t('rakaat')}`} parts={PARTS.map((k) => [k, t(k)])} part={part} onPart={open} onBack={onBack} s={s} set={set} t={t} undo={undo} bar={<>
       {now.id ? <Button id="edit" variant="outline" className="px-4" onClick={() => setEditing(true)}><PencilIcon aria-hidden="true" />{t('edit')}</Button>
-        : <Button id="savePreset" variant="outline" className="shrink px-4 leading-tight max-wide:max-w-[45%] max-wide:text-sm" onClick={() => setSaving(true)}><BookmarkPlusIcon aria-hidden="true" />{t('savePlan')}</Button>}
+        : <Button id="savePreset" variant="outline" className="shrink px-4 leading-tight max-wide:max-w-[48%] max-wide:px-3 max-wide:text-sm" onClick={() => setSaving(true)}><BookmarkPlusIcon aria-hidden="true" />{t('savePlan')}</Button>}
       <div ref={setPages} className="flex justify-center empty:hidden max-wide:order-first max-wide:basis-full" />
       <Button id="begin" size="lg" className="shrink px-5 leading-tight max-wide:min-h-12 max-wide:flex-1 wide:min-w-56 short:min-h-11" onClick={onBegin} disabled={busy}><PlayIcon aria-hidden="true" className="fill-current rtl:-scale-x-100" />{busy ? t('loading') : t('begin', { s: name })}</Button>
     </>}>
       {failed && <p role="alert" className="rounded-xl bg-primary px-4 py-2 font-bold text-primary-foreground">{t('loadFail')}</p>}
       {part === 'rakaat' && <>
         <div role="group" aria-label={t('surahsOnly')} className="flex shrink-0 justify-center gap-2 max-wide:gap-1.5">
-          {quick.map(([k, Icon, run]) => <Button key={k} id={k} variant="outline" className="shrink rounded-full px-4 text-sm leading-tight max-wide:flex-1 max-wide:gap-1.5 max-wide:px-2.5" onClick={run}><Icon aria-hidden="true" className="size-4" />{t(k)}</Button>)}
+          {quick.map(([k, Icon, run]) => <Button key={k} id={k} variant="outline" className="shrink rounded-full px-4 text-sm leading-tight max-wide:flex-1 max-wide:gap-1.5 max-wide:px-2.5" onClick={run}><Icon aria-hidden="true" className="size-4 max-wide:hidden" />{t(k)}</Button>)}
         </div>
-        <Tiles key={wide ? 'doors' : 'rows'} t={t} slot={slot} fill items={plan} minW={wide ? (innerHeight < 28 * rem() && plan.some((r) => r.length > 1) ? 16 : 10) : 99} minH={wide ? 17 : 6.4} gap={wide ? .75 : .5} maxCols={4} render={(picks, r, { w, h }) => {
+        <Tiles key={wide ? 'doors' : 'rows'} t={t} slot={slot} fill items={plan} minW={wide ? (innerHeight < 28 * rem() && plan.some((r) => r.length > 1) ? 16 : 10) : 99} minH={wide ? 17 : 3.7} gap={wide ? .75 : .5} maxCols={4} render={(picks, r, { w, h }) => {
           const Rakaat = wide ? RakaatDoor : RakaatRow
           return <Rakaat key={r} r={r} picks={picks} w={w} h={h} pace={s.pace} lang={document.documentElement.lang} t={t} onPick={(j) => setPicking({ r, j })} onRemove={(j) => { keepUndo(); change((x) => { x[r].splice(j, 1) }) }} />
         }} />

@@ -11,7 +11,7 @@ const A = ({ href, children }: { href: string; children: ReactNode }) => <a href
 export const BuiltBy = ({ t }: { t: T }) => { const [a, b] = t('love', { s: '\u0000' }).split('\u0000'); return <>{a}<A href="https://cyphr.my">cyphrlabs</A>{b}</> }
 const TOOLS: [name: string, by: string, licence: string, url: string][] = [
   ['Amiri, Amiri Quran', 'Khaled Hosny', 'OFL', 'https://github.com/aliftype/amiri'],
-  ['B612', 'Airbus and Intactile Design', 'OFL', 'https://github.com/polarsys/b612'],
+  ['Geist', 'Vercel and basement.studio', 'OFL', 'https://github.com/vercel/geist-font'],
   ['Noto Sans', 'Google', 'OFL', 'https://github.com/notofonts/latin-greek-cyrillic'],
   ['MediaPipe', 'Google', 'Apache 2.0', 'https://github.com/google-ai-edge/mediapipe'],
   ['Adhan', 'Batoul Apps', 'MIT', 'https://github.com/batoulapps/adhan-js'],

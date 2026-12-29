@@ -17,7 +17,7 @@ function Card({ plan, note, label, kind, onOpen, onRemove, t }: { plan: Plan; no
   const picks = plan.rows.slice(0, plan.r).flat()
   return (
     <div className="relative min-w-0">
-      <button data-card={kind} onClick={onOpen} className="flex size-full cursor-pointer flex-col overflow-hidden rounded-[14px] border border-line bg-card px-4 py-3 text-start leading-snug outline-none hover:border-soft focus-visible:ring-[3px] focus-visible:ring-ring">
+      <button data-card={kind} onClick={onOpen} className="flex size-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-card px-4 py-3 text-start leading-snug outline-none hover:border-soft focus-visible:ring-[3px] focus-visible:ring-ring">
         <span dir="auto" className="line-clamp-1 pe-10 text-lg font-bold wrap-anywhere">{planName(plan, t)}</span><span className="line-clamp-1 pe-8 text-sm text-soft">{note}</span>
         <span lang="ar" dir="rtl" className="mt-auto line-clamp-1 w-full font-quran text-xl leading-loose">{picks.map((p) => surahOf(p.s).ar).join('، ')}</span>
         <span dir="ltr" className="line-clamp-1 text-sm">{picks.map(pickLabel).join(', ')}</span>
@@ -32,7 +32,7 @@ function Door({ id, ar, r, next, h, onOpen, t }: { id: SolatId; ar?: string; r: 
   return (
     <button data-solat={id} data-sky={ar && id} aria-current={next || undefined} onClick={onOpen} className={cn('group relative isolate flex min-w-0 cursor-pointer flex-col items-center px-1 pb-2 text-white outline-none', next && '[--door:var(--cue)] [--door-w:5]')}>
       <SolatDoor id={id} />
-      {ar && h > (next ? 14.5 : 9.5) * rem() && <span lang="ar" aria-hidden="true" className={cn('on-sky absolute font-title', h > 14 * rem() ? 'text-4xl/[1.4]' : 'text-2xl/[1.4]')} style={id === 'maghrib' ? { top: '14%' } : { bottom: h - horizon(h) + h * .03 }}>{ar}</span>}
+      {ar && h > (next ? 14.5 : 9.5) * rem() && <span lang="ar" aria-hidden="true" className={cn('on-sky absolute font-[Amiri]', h > 14 * rem() ? 'text-4xl/[1.4]' : 'text-2xl/[1.4]')} style={id === 'maghrib' ? { top: '14%' } : { bottom: h - horizon(h) + h * .03 }}>{ar}</span>}
       <span className="mt-auto flex w-full flex-col items-center leading-tight">
         {next && <span className="mb-1.5 rounded-full bg-primary px-3 py-0.5 text-sm font-bold">{t('next')}</span>}
         <span className="max-w-full text-base font-bold wrap-anywhere hyphens-auto wide:text-lg">{t(id)}</span><span className="text-sm">{r} {t('rakaat')}</span>
@@ -61,7 +61,7 @@ export function Choose({ s, set, t, start, onPart, onPlan, onBack }: { s: Settin
         <Tiles key="mine" {...tiles} items={[null, ...s.presets]} minW={16} minH={8.5} maxCols={4} render={(p) => (p
           ? <Card key={p.id} kind="preset" plan={p} note={`${p.r} ${t('rakaat')}`} label={p.name} t={t} onOpen={() => leave({ preset: p.id })}
             onRemove={() => { const { presets, recent } = s; set((o) => removePreset(o, p.id)); setUndo(() => set({ presets, recent })) }} />
-          : <Button key="new" id="custom" variant="outline" className="h-full rounded-[14px] font-bold" onClick={() => setAdding(true)}><PlusIcon aria-hidden="true" />{t('custom')}</Button>)} />
+          : <Button key="new" id="custom" variant="outline" className="h-full rounded-2xl font-bold" onClick={() => setAdding(true)}><PlusIcon aria-hidden="true" />{t('custom')}</Button>)} />
       </>}
       {part === 'recent' && <>
         {!recent.length && <p className="mx-auto max-w-[60ch] leading-relaxed">{t('noRecent')}</p>}

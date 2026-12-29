@@ -26,8 +26,8 @@ export function Screen<K extends string>({ title, note, parts, part, onPart, onB
   return (
     <main className="relative flex h-dvh flex-col overflow-hidden bg-(--w0)">
       <header className="relative isolate shrink-0 overflow-hidden text-white">
-        <Skyline masjid={TODAY} size="hidden tall:block left-1/2 w-60 -translate-x-1/2" />
-        <div className="on-sky mx-auto flex w-full max-w-[calc(1240px+8vw)] items-center gap-2 px-[max(10px,4vw)] py-1.5 tall:pt-4 tall:pb-26 wide:tall:pb-24">
+        <Skyline masjid={TODAY} size="hidden tall:block left-1/2 w-40 wide:w-60 -translate-x-1/2" />
+        <div className="on-sky mx-auto flex w-full max-w-[calc(1240px+8vw)] items-center gap-2 px-[max(10px,4vw)] py-1.5 tall:pt-4 tall:pb-17 wide:tall:pb-24">
           <Button id="back" variant="ghost" size="icon" className="size-[clamp(44px,2.75rem,56px)]" aria-label={t('back')} title={t('back')} onClick={onBack}><ArrowLeftIcon className="size-6 rtl:rotate-180" /></Button>
           <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3">
             <h1 tabIndex={-1} dir="auto" className="line-clamp-2 font-title text-2xl leading-tight font-bold wrap-anywhere wide:text-4xl">{title}</h1>
