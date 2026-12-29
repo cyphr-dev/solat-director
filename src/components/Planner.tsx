@@ -25,7 +25,7 @@ export function Planner({ s, set, t, onBegin, onBack, busy, failed }: { s: Setti
   const edit = (x: Partial<Omit<Plan, 'id' | 'solat'>>) => set((o) => changePlan(o, x))
   const change = (f: (p: Pick[][]) => void) => { const p = now.rows.map((r) => [...r]); f(p); edit({ rows: p }) }
   const keepUndo = () => { const { plans, presets, preset, recent } = s; setUndo(() => set({ plans, presets, preset, recent })) }
-  const shows = SHOWS.filter((k) => k !== 'qunut' || !now.id || own || now.solat === 'subuh')
+  const shows = SHOWS.filter((k) => k !== 'qunut' || own || now.solat === 'subuh')
   // Qunut in a solat of one's own is a separate choice, so "Everything" leaves it as it is.
   const preset = shows.every((k) => now.show[k] || (own && k === 'qunut')) ? 'all' : shows.every((k) => now.show[k] === (k === 'surah')) ? 'surah' : ''
   const showText = { iftitah: t('p_iftitah'), fatihah: surahOf(1).name, surah: t('r_surah'), ruku: t('r_ruku'), sujud: t('r_sujud'), tahiyat: t('r_tahiyat'), doa: t('r_doa'), qunut: t(own ? 'lastQunut' : 'r_qunut') }
@@ -36,19 +36,16 @@ export function Planner({ s, set, t, onBegin, onBack, busy, failed }: { s: Setti
   const quick = [['qShort', SparklesIcon, () => fill(shortRows(now))], ...(before ? [['qLast', HistoryIcon, () => fill(before)] as const] : []), ['qRandom', ShuffleIcon, () => fill(randomRows(now))]] as const
 
   return (
-    <Screen title={name} note={`${now.r} ${t('rakaat')}`} parts={PARTS.map((k) => [k, t(k)])} part={part} onPart={open} onBack={onBack} s={s} set={set} t={t} undo={undo} bar={<>
-      {now.id ? <Button id="edit" variant="outline" className="px-4" onClick={() => setEditing(true)}><PencilIcon aria-hidden="true" />{t('edit')}</Button>
-        : <Button id="savePreset" variant="outline" className="shrink px-4 leading-tight max-wide:max-w-[48%] max-wide:px-3 max-wide:text-sm" onClick={() => setSaving(true)}><BookmarkPlusIcon aria-hidden="true" />{t('savePlan')}</Button>}
+    <Screen title={name} note={`${now.r} ${t('rakaat')}`} parts={PARTS.map((k) => [k, t(k)])} part={part} onPart={open} onBack={onBack} s={s} set={set} t={t} undo={undo} tools={part === 'rakaat' && <div role="group" aria-label={t('surahsOnly')} className="flex shrink-0 justify-center gap-2 max-wide:gap-1.5">
+          {quick.map(([k, Icon, run]) => <Button key={k} id={k} variant="outline" className="shrink rounded-full px-4 text-sm leading-tight max-wide:flex-1 max-wide:gap-1.5 max-wide:px-2.5 max-wide:max-tall:px-1 max-wide:max-tall:py-1 max-wide:max-tall:text-xs" onClick={run}><Icon aria-hidden="true" className="size-4 max-wide:hidden" />{t(k)}</Button>)}
+        </div>} bar={<>
+      {now.id ? <Button id="edit" variant="outline" className="px-4" onClick={() => setEditing(true)}><PencilIcon aria-hidden="true" /><span className="max-wide:max-tall:sr-only">{t('edit')}</span></Button>
+        : <Button id="savePreset" variant="outline" className="shrink px-4 leading-tight max-wide:max-w-[48%] max-wide:px-3 max-wide:text-sm" onClick={() => setSaving(true)}><BookmarkPlusIcon aria-hidden="true" /><span className="max-wide:max-tall:sr-only">{t('savePlan')}</span></Button>}
       <div ref={setPages} className="flex justify-center empty:hidden max-wide:order-first max-wide:basis-full" />
       <Button id="begin" size="lg" className="shrink px-5 leading-tight max-wide:min-h-12 max-wide:flex-1 wide:min-w-56 short:min-h-11" onClick={onBegin} disabled={busy}><PlayIcon aria-hidden="true" className="fill-current rtl:-scale-x-100" />{busy ? t('loading') : t('begin', { s: name })}</Button>
     </>}>
       {failed && <p role="alert" className="rounded-xl bg-primary px-4 py-2 font-bold text-primary-foreground">{t('loadFail')}</p>}
-      {part === 'rakaat' && <>
-        <div role="group" aria-label={t('surahsOnly')} className="flex shrink-0 justify-center gap-2 max-wide:gap-1.5">
-          {quick.map(([k, Icon, run]) => <Button key={k} id={k} variant="outline" className="shrink rounded-full px-4 text-sm leading-tight max-wide:flex-1 max-wide:gap-1.5 max-wide:px-2.5" onClick={run}><Icon aria-hidden="true" className="size-4 max-wide:hidden" />{t(k)}</Button>)}
-        </div>
-        <RakaatList key={now.id || now.solat} plan={plan} pace={s.pace} lang={document.documentElement.lang} t={t} onPick={(r, j) => setPicking({ r, j })} onRemove={(r, j) => { keepUndo(); change((x) => { x[r].splice(j, 1) }) }} />
-      </>}
+      {part === 'rakaat' && <RakaatList key={now.id || now.solat} plan={plan} pace={s.pace} lang={document.documentElement.lang} t={t} onPick={(r, j) => setPicking({ r, j })} onRemove={(r, j) => { keepUndo(); change((x) => { x[r].splice(j, 1) }) }} />}
       {part === 'readings' && <Flow t={t} slot={slot} minW={19}>
         <Panel title={t('show')}>
           <Choice label={t('show')} value={preset} items={[['all', t('everything')], ['surah', t('surahsOnly')]]} onChange={(v) => edit({ show: { ...showAll(v === 'all'), ...(own && v === 'all' && { qunut: now.show.qunut }) } })} />

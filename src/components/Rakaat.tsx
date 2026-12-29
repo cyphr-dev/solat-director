@@ -19,10 +19,10 @@ function Surah({ p, w, pace, lang, onPick, onRemove, t }: { p: Pick; w: number; 
   const u = rem(), note = `${t('ayat', { n: p.b - p.a + 1 })} · ${time(seconds(p, pace), lang)}`
   return (
     <div className="relative flex min-w-0">
-      <button data-surah-card onClick={onPick} aria-label={`${t('change', { s: pickLabel(p) })}. ${note}`} className="group flex min-w-0 flex-1 cursor-pointer items-center gap-3 overflow-hidden rounded-xl bg-foreground/7 ps-3.5 pe-12 text-start leading-tight outline-none hover:bg-foreground/12 focus-visible:ring-[3px] focus-visible:ring-ring">
+      <button data-surah-card onClick={onPick} className="group flex min-w-0 flex-1 cursor-pointer items-center gap-2 overflow-hidden rounded-xl bg-foreground/7 ps-3.5 pe-12 text-start leading-tight outline-none hover:bg-foreground/12 focus-visible:ring-[3px] focus-visible:ring-ring">
         <span className="min-w-0 flex-1"><span className="line-clamp-1 font-bold">{pickLabel(p)}</span><span className="line-clamp-1 text-sm text-soft">{note}</span></span>
-        {w > 26 * u && <span lang="ar" className="shrink-0 font-quran text-2xl/[1.8]">{surahOf(p.s).ar}</span>}
-        <span className={cn('flex shrink-0 items-center gap-1.5 rounded-full bg-foreground/10 py-1 text-sm font-bold group-hover:bg-foreground/18', w > 16 * u ? 'px-3' : 'px-2.5')}><RefreshCwIcon aria-hidden="true" className="size-3.5" />{t('swap')}</span>
+        {w > 26 * u && <span lang="ar" aria-hidden="true" className="shrink-0 font-quran text-2xl/[1.8]">{surahOf(p.s).ar}</span>}
+        <span className={cn('flex shrink-0 items-center gap-1.5 rounded-full bg-foreground/10 py-1 text-sm font-bold group-hover:bg-foreground/18', w < 11 * u && 'sr-only', w > 15 * u ? 'px-3' : 'px-1.5')}><RefreshCwIcon aria-hidden="true" className="size-3.5" /><span className={cn(w <= 15 * u && 'sr-only')}>{t('swap')}</span></span>
       </button>
       <Button variant="ghost" size="icon" className="absolute end-0.5 top-1/2 size-11 -translate-y-1/2" aria-label={t('remove', { s: pickLabel(p) })} onClick={onRemove}><XIcon /></Button>
     </div>
@@ -32,7 +32,7 @@ function Surah({ p, w, pace, lang, onPick, onRemove, t }: { p: Pick; w: number; 
 /** The number of a rakaat in a small arch. */
 const Arch = ({ n, open }: { n: number; open: boolean }) => (
   <span className={cn('relative grid h-9 w-8 shrink-0 place-content-center pt-1 font-bold', open && 'text-primary-foreground')}>
-    <svg viewBox="0 0 32 36" aria-hidden="true" className={cn('absolute inset-0 size-full', open ? 'fill-primary' : 'fill-foreground/12')}><path d="M0 33V17C0 7 10 6 16 0c6 6 16 7 16 17v16a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z" /></svg><span className="relative">{n}</span>
+    <svg viewBox="0 0 32 36" aria-hidden="true" className={cn('absolute inset-0 size-full', open ? 'fill-primary' : 'fill-foreground/12')}><path d="M0 33V17C0 7 10 6 16 0c6 6 16 7 16 17v16a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z" /></svg><span aria-hidden="true" className="relative">{n}</span>
   </span>
 )
 
@@ -51,10 +51,10 @@ export function RakaatList({ plan, pace, lang, onPick, onRemove, t }: { plan: Pi
           const add = <Button data-add={r + 1} variant={icon ? 'outline' : 'ghost'} size={icon ? 'icon' : 'default'} className={cn('shrink-0 text-sm leading-tight', !icon && 'px-3.5')} aria-label={icon ? name : undefined} onClick={() => onPick(r, picks.length)}><PlusIcon aria-hidden="true" className="size-4" />{!icon && name}</Button>
           return (
             <AccordionItem key={r} value={String(r)} data-rakaat={r + 1} className={cn('rounded-none border-x-0 border-t-0 bg-transparent last:border-b-0', across && 'contents')}>
-              <AccordionTrigger aria-label={`${t('rakaatN', { n: r + 1 })}. ${picks.map(pickLabel).join(', ') || only}`} style={{ minHeight: `${head}rem` }} className={cn(across && 'justify-center gap-2 rounded-xl border border-line bg-card px-2 [&>svg:last-child]:hidden')}>
+              <AccordionTrigger style={{ minHeight: `${head}rem` }} className={cn(across && 'justify-center gap-2 rounded-xl border border-line bg-card px-2 [&>svg:last-child]:hidden')}>
                 <Arch n={r + 1} open={on} />
-                {(!across || w > 38 * u) && <span className="shrink-0 text-lg font-bold">{t('rakaatN', { n: r + 1 })}</span>}
-                {!across && <span className={cn('ms-auto line-clamp-1 min-w-0 text-end text-sm', picks.length ? 'font-bold' : 'text-soft', on && 'invisible')}>{picks.map(pickLabel).join(', ') || only}</span>}
+                {<span className={cn('shrink-0 text-lg font-bold', across && w <= 38 * u && 'sr-only')}>{t('rakaatN', { n: r + 1 })}</span>}
+                {!across && <span className={cn('ms-auto min-w-0 truncate text-end text-sm', picks.length ? 'font-bold' : 'text-soft', on && 'invisible')}>{picks.map(pickLabel).join(', ') || only}</span>}
               </AccordionTrigger>
               <AccordionContent className={cn('flex gap-1.5', beside || !picks.length ? 'items-center' : 'flex-col items-start', !across && 'px-3 pb-2.5')} {...(across && { style: { gridColumn: '1 / -1', gridRow: 2 } })}>
                 {picks.length

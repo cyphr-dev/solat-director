@@ -18,7 +18,7 @@ function Card({ plan, note, label, kind, onOpen, onRemove, t }: { plan: Plan; no
   return (
     <div className="relative min-w-0">
       <button data-card={kind} onClick={onOpen} className="flex size-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-card px-4 py-3 text-start leading-snug outline-none hover:border-soft focus-visible:ring-[3px] focus-visible:ring-ring">
-        <span dir="auto" className="line-clamp-1 pe-10 text-lg font-bold wrap-anywhere">{planName(plan, t)}</span><span className="line-clamp-1 pe-8 text-sm text-soft">{note}</span>
+        <span className="w-full pe-10"><span dir="auto" className="line-clamp-1 text-lg font-bold wrap-anywhere">{planName(plan, t)}</span></span><span className="line-clamp-1 pe-8 text-sm text-soft">{note}</span>
         <span lang="ar" dir="rtl" className="mt-auto line-clamp-1 w-full font-quran text-xl leading-loose">{picks.map((p) => surahOf(p.s).ar).join('، ')}</span>
         <span dir="ltr" className="line-clamp-1 text-sm">{picks.map(pickLabel).join(', ')}</span>
       </button>

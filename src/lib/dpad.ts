@@ -27,27 +27,30 @@ function focus(e?: HTMLElement | null) {
   if (!e) return
   e.focus({ preventScroll: true }); last = e.getBoundingClientRect()
 }
+/** Where a button is. A switch counts as its whole line. */
+const box = (e: HTMLElement) => ((e.matches('[role=switch]') && e.closest('label')) || e).getBoundingClientRect()
 const mid = (r: DOMRect) => [r.left + r.width / 2, r.top + r.height / 2]
 function near(to: DOMRect) {
-  const [x, y] = mid(to), far = (e: HTMLElement) => { const [a, b] = mid(e.getBoundingClientRect()); return Math.hypot(a - x, b - y) }
+  const [x, y] = mid(to), far = (e: HTMLElement) => { const [a, b] = mid(box(e)); return Math.hypot(a - x, b - y) }
   return stops().sort((a, b) => far(a) - far(b))[0]
 }
 const first = () => { const all = stops(); return all.find((e) => e.matches(FIRST)) ?? all.find((e) => e.matches('[aria-pressed=true]')) ?? all.find((e) => e.closest('main') && !e.closest('header')) ?? all[0] }
 
 /** The closest stop that way. Something straight ahead wins over something nearer but off to the side. */
 function ahead(from: HTMLElement, [dx, dy]: [number, number]) {
-  const a = from.getBoundingClientRect(), [ax, ay] = mid(a)
+  const a = box(from), [ax, ay] = mid(a)
   let best: HTMLElement | null = null, low = Infinity
   for (const e of stops()) {
     if (e === from) continue
-    const b = e.getBoundingClientRect(), [bx, by] = mid(b), past = dx ? (bx - ax) * dx : (by - ay) * dy
+    const b = box(e), [bx, by] = mid(b), past = dx ? (bx - ax) * dx : (by - ay) * dy
     if (past < 2) continue
     const within = b.left >= a.left - 1 && b.right <= a.right + 1 && b.top >= a.top - 1 && b.bottom <= a.bottom + 1
     if (within && dy) continue // the X on a card is reached sideways
     const gap = Math.max(0, dx > 0 ? b.left - a.right : dx < 0 ? a.left - b.right : dy > 0 ? b.top - a.bottom : a.top - b.bottom)
     const aside = Math.max(0, dx ? Math.max(b.top - a.bottom, a.top - b.bottom) : Math.max(b.left - a.right, a.left - b.right))
     if (dx && aside > 0) continue // left and right stay in the row
-    const score = within ? -1 : gap + aside * 2 + Math.abs(dx ? by - ay : bx - ax) * .3
+    const under = !dx && ((b.left >= a.left - 1 && b.right <= a.right + 1) || (a.left >= b.left - 1 && a.right <= b.right + 1)) // one is as wide as the other, or wider
+    const score = within ? -1 : gap + aside * 2 + Math.abs(dx ? by - ay : bx - ax) * (under ? .05 : .3)
     if (score < low) { low = score; best = e }
   }
   return best

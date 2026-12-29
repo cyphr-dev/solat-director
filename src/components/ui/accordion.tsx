@@ -11,11 +11,11 @@ export function AccordionItem({ className, ...props }: React.ComponentProps<type
 }
 export function AccordionTrigger({ className, children, ...props }: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
   return (
-    <AccordionPrimitive.Header className="m-0 flex tracking-normal">
+    <AccordionPrimitive.Header asChild><h2 className="m-0 flex tracking-normal">
       <AccordionPrimitive.Trigger data-slot="accordion-trigger" className={cn('flex min-w-0 flex-1 cursor-pointer items-center gap-3 px-3.5 text-start outline-none hover:bg-foreground/6 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset [&[data-state=open]>svg:last-child]:rotate-180', className)} {...props}>
         {children}<ChevronDownIcon aria-hidden="true" className="size-5 shrink-0 text-soft transition-transform" />
       </AccordionPrimitive.Trigger>
-    </AccordionPrimitive.Header>
+    </h2></AccordionPrimitive.Header>
   )
 }
 export function AccordionContent({ className, children, ...props }: React.ComponentProps<typeof AccordionPrimitive.Content>) {

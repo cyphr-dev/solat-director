@@ -37,7 +37,7 @@
 :root[data-contrast][data-look='light'] { --w0: #fff; --w1: #fff; --w2: #fff; --edge: #000; --f1: #fff; --g: #fff; --card: #fff; --ink: #000; --soft: #000; --line: #000; --plate: #000; --plate-ink: #fff; --cue: #b8006b; }
 :root[data-contrast]:not([data-look='light']) { --pg: #000; --pg-ink: #fff; --pg-say: #fff; --pg-soft: #fff; --pg-no: #ffe600; --pg-tr: #ffe600; --pg-mean: #fff; --pg-line: transparent; --pg-fill: #fff; --pg-card: #000; --pg-edge: #fff; --pg-item: #000; }
 :root[data-contrast][data-look='light'] { --pg: #fff; --pg-ink: #000; --pg-say: #000; --pg-soft: #000; --pg-no: #00429e; --pg-tr: #00429e; --pg-mean: #000; --pg-line: transparent; --pg-fill: #000; --pg-card: #fff; --pg-edge: #000; --pg-item: #fff; }
-:root[data-contrast] :is([data-slot='toggle-group-item'], [data-slot='button'], [data-slot='dialog-content'], [data-slot='popover-content'], #menu, #pager button, #tools button, #nav button) { border: 2px solid var(--ink); }
+:root[data-contrast] :is([data-slot='toggle-group-item'], [data-slot='button'], [data-slot='dialog-content'], [data-slot='popover-content'], [data-surah-card], #menu, #pager button, #tools button, #nav button) { border: 2px solid var(--ink); }
 :root[data-contrast] [data-rakaat] { --ink: #fff; }
 :root[data-contrast] .card { border-width: 2px; }
 :root[data-contrast] [data-slot='toggle-group-item'][data-state='on'] { text-decoration: underline; text-underline-offset: 4px; }

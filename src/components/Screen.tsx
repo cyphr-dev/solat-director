@@ -19,9 +19,9 @@ export function useParts<K extends Key>(ids: readonly K[], start: K, t: T) {
 }
 
 /** A page of the app that fills the display: its name under the sky, its parts, and room for one of them. */
-export function Screen<K extends string>({ title, note, parts, part, onPart, onBack, s, set, t, undo, bar, children }: {
+export function Screen<K extends string>({ title, note, parts, part, onPart, onBack, s, set, t, undo, tools, bar, children }: {
   title: string; note?: string; parts: [K, string][]; part: K; onPart: (k: K) => void; onBack: () => void
-  s: Settings; set: SetSettings; t: T; undo?: { run: () => void } | null; /** what can be done with the whole page, along its bottom edge */ bar?: ReactNode; children: ReactNode
+  s: Settings; set: SetSettings; t: T; undo?: { run: () => void } | null; /** beside or under the names of the parts */ tools?: ReactNode; /** what can be done with the whole page, along its bottom edge */ bar?: ReactNode; children: ReactNode
 }) {
   return (
     <main className="relative flex h-dvh flex-col overflow-hidden bg-(--w0)">
@@ -30,17 +30,20 @@ export function Screen<K extends string>({ title, note, parts, part, onPart, onB
         <div className="on-sky mx-auto flex w-full max-w-[calc(1240px+8vw)] items-center gap-2 px-[max(10px,4vw)] py-1.5 tall:pt-4 tall:pb-15 wide:tall:pb-24">
           <Button id="back" variant="ghost" size="icon" className="size-[clamp(44px,2.75rem,56px)]" aria-label={t('back')} title={t('back')} onClick={onBack}><ArrowLeftIcon className="size-6 rtl:rotate-180" /></Button>
           <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3">
-            <h1 tabIndex={-1} dir="auto" className="line-clamp-2 font-title text-2xl leading-tight font-bold wrap-anywhere wide:text-4xl">{title}</h1>
-            {note && <span className="max-wide:text-sm">{note}</span>}
+            <h1 tabIndex={-1} dir="auto" className="line-clamp-2 max-tall:line-clamp-1 font-title text-2xl leading-tight font-bold wrap-anywhere wide:text-4xl">{title}</h1>
+            {note && <span className="max-wide:text-sm max-wide:max-tall:hidden">{note}</span>}
           </div>
           <AppMenu s={s} set={set} t={t} />
         </div>
       </header>
       <div className="mx-auto flex min-h-0 w-full max-w-[calc(1240px+8vw)] flex-1 flex-col gap-3 px-[max(12px,4vw)] py-3 tall:gap-5 tall:pt-5">
-        <nav aria-label={title} className="shrink-0">
+        <div className="flex shrink-0 flex-col gap-3 tall:gap-5 short:wide:flex-row short:wide:items-center short:wide:justify-center">
+        <nav aria-label={title}>
           <Segmented label={title} value={part} items={parts} onChange={onPart} className={cn('wide:mx-auto', parts.length > 2 && 'max-wide:hidden')} />
           {parts.length > 2 && <div className="wide:hidden"><NativeSelect id="part" aria-label={title} value={part} onChange={(e) => onPart(e.target.value as K)}>{parts.map(([k, name]) => <option key={k} value={k}>{name}</option>)}</NativeSelect></div>}
         </nav>
+        {tools}
+        </div>
         {children}
       </div>
       {bar && <div className="shrink-0 border-t border-line bg-(--g)"><div className="mx-auto flex w-full max-w-[calc(1240px+8vw)] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-[max(12px,4vw)] py-2 tall:py-3">{bar}</div></div>}
