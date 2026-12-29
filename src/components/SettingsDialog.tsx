@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogHeader, DialogTitle, Leave } from '@/components/ui/dialog'
 import { Slider } from '@/components/ui/slider'
 import { CameraTest } from '@/components/CameraTest'
 import { Flow } from '@/components/Pages'
@@ -14,7 +14,7 @@ export function SettingsDialog({ s, set, t, onClose }: { s: Settings; set: SetSe
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
       <DialogContent closeLabel={t('close')} className="h-[min(100dvh-24px,46rem)] max-w-[48rem]">
-        <DialogTitle>{t('settings')}</DialogTitle>
+        <DialogHeader><DialogTitle>{t('settings')}</DialogTitle></DialogHeader>
         <Flow minW={18} t={t}>
           <Panel title={t('looks')}>
             <Check id="meaning" on={s.meaning} set={(meaning) => set({ meaning })}>{t('meaning')}</Check>
@@ -44,7 +44,7 @@ export function SettingsDialog({ s, set, t, onClose }: { s: Settings; set: SetSe
           <Panel title={t('about')}><Note>{t('aboutNote')}</Note><Note>{t('aboutAI')}</Note></Panel>
         </Flow>
       </DialogContent>
-      {testing && <CameraTest rot={s.rot} t={t} onClose={() => setTesting(false)} />}
+      <Leave>{testing && <CameraTest rot={s.rot} t={t} onClose={() => setTesting(false)} />}</Leave>
     </Dialog>
   )
 }

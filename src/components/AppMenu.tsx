@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { MenuIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Leave } from '@/components/ui/dialog'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { About, BuiltBy } from '@/components/About'
 import { LanguageDialog } from '@/components/LanguageDialog'
@@ -24,7 +25,7 @@ export function AppMenu({ s, set, t }: { s: Settings; set: SetSettings; t: T }) 
   return <>
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild><Button id="appMenu" variant="ghost" size="icon" className="size-[clamp(44px,2.75rem,56px)] border border-white/40 bg-[#0a1026]/50 text-white hover:bg-[#0a1026]/80" aria-label={t('menu')} title={t('menu')}><MenuIcon className="size-6" /></Button></PopoverTrigger>
-      <PopoverContent align="end" aria-label={t('menu')} className="max-h-(--radix-popover-content-available-height) w-[min(22rem,calc(100vw-24px))] overflow-auto rounded-2xl border-line p-2">
+      <PopoverContent align="end" aria-label={t('menu')} className="max-h-(--radix-popover-content-available-height) w-[min(22rem,calc(100vw-24px))] overflow-auto p-2">
         <div className="flex min-h-11 flex-wrap items-center justify-between ps-3">{t('textSize')}<ScaleButtons scale={s.scale} set={set} t={t} /></div>
         {row('lang', t('language'), ownName(s.lang, LANGUAGES.find((l) => l.code === s.lang)!.name))}
         {row('place', t('place'), s.place?.name)}
@@ -34,9 +35,9 @@ export function AppMenu({ s, set, t }: { s: Settings; set: SetSettings; t: T }) 
         <p className="mt-1 border-t border-line px-3 pt-2.5 pb-1.5 text-sm"><BuiltBy t={t} /></p>
       </PopoverContent>
     </Popover>
-    {show === 'lang' && <LanguageDialog value={s.lang} onChange={(lang) => { set({ lang }); close() }} t={t} onClose={close} />}
-    {show === 'place' && <PlaceDialog s={s} set={set} t={t} onClose={close} />}
-    {show === 'settings' && <SettingsDialog s={s} set={set} t={t} onClose={close} />}
-    {show === 'about' && <About t={t} onClose={close} />}
+    <Leave>{show === 'lang' && <LanguageDialog value={s.lang} onChange={(lang) => { set({ lang }); close() }} t={t} onClose={close} />}</Leave>
+    <Leave>{show === 'place' && <PlaceDialog s={s} set={set} t={t} onClose={close} />}</Leave>
+    <Leave>{show === 'settings' && <SettingsDialog s={s} set={set} t={t} onClose={close} />}</Leave>
+    <Leave>{show === 'about' && <About t={t} onClose={close} />}</Leave>
   </>
 }

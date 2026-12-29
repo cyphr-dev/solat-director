@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Trash2Icon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Tiles } from '@/components/Pages'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -26,11 +26,11 @@ export function SurahPicker({ rakaat, current, onPick, onRemove, onClose, t }: {
   }
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent closeLabel={t('close')} className="h-[min(100dvh-24px,46rem)] short:gap-2">
-        <div className="flex shrink-0 flex-col gap-3 short:flex-row short:items-center short:pe-12">
-          <DialogTitle className="short:max-w-1/2 short:pe-2">{t('pickTitle', { n: rakaat })}</DialogTitle>
+      <DialogContent closeLabel={t('close')} className="h-[min(100dvh-24px,46rem)]">
+        <DialogHeader className="gap-3 pe-0 short:flex-row short:items-center short:pe-12">
+          <DialogTitle className="min-h-7 pe-10 short:min-h-0 short:max-w-1/2 short:pe-2">{t('pickTitle', { n: rakaat })}</DialogTitle>
           <Input id="q" type="search" autoComplete="off" placeholder={t('search')} aria-label={t('search')} value={q} onChange={(e) => setQ(e.target.value)} />
-        </div>
+        </DialogHeader>
         {hits.length ? <Tiles items={hits} minW={16} minH={3.4} gap={.3} at={Math.max(0, hits.findIndex((s) => s.n === n))} reset={key} t={t} render={(s) => (
           <button key={s.n} data-surah={s.n} aria-pressed={s.n === n} onClick={() => { setN(s.n); setFrom('1'); setTo(String(s.count)); if (document.documentElement.hasAttribute('data-pad')) setTimeout(() => document.getElementById('use')?.focus()) /* with a remote, a second OK uses it */ }}
             className={cn('grid min-w-0 cursor-pointer grid-cols-[2rem_1fr_auto] items-center gap-2 rounded-xl px-3 text-start leading-tight outline-none hover:bg-foreground/10 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset', s.n === n && 'bg-secondary text-secondary-foreground hover:bg-secondary')}>

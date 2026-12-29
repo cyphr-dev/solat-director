@@ -33,12 +33,18 @@
   --w0: #000; --w1: #000; --w2: #000; --edge: #6f7fae; --f1: #10142a; --g: #000; --card: #0b0e16; --fig: #05070f; --rim: #8f9cc8; --soft: #c3cfea; --line: #ffffff3d; --plate-ink: #000; --spill: .32;
   --pg: #000; --pg-line: #1a2040; --pg-card: #000; --pg-edge: #2c3658; --pg-item: #141a30;
 }
+/* the strip of solat times under the home page's hall */
+:root { --strip: #fff; --strip-ink: #0f172a; --strip-soft: #475569; --strip-line: #0f172a24; --cast: 0 6px 28px #0f172a80, 0 1px 5px #0f172a59; }
+:root[data-look='pure'] { --strip: #000; --strip-ink: #fff; --strip-soft: #c3cfea; --strip-line: #ffffff3d; --cast: 0 1px 0 #ffffff3d, 0 10px 34px #6f7fae4d; }
+:root[data-contrast] { --strip: #000; --strip-ink: #fff; --strip-soft: #fff; --strip-line: #fff; --cast: 0 2px 0 #fff; }
+:root[data-contrast][data-look='light'] { --strip: #fff; --strip-ink: #000; --strip-soft: #000; --strip-line: #000; --cast: 0 2px 0 #000; }
+.casts { box-shadow: var(--cast); }
 /* high contrast: works with each of the three looks */
 :root[data-contrast] { --s0: #000; --s1: #001a3d; --s2: #0a3a73; --s3: #7fb2f0; --glow: 0; --star: 0; --spill: 0; --w0: #000; --w1: #000; --w2: #000; --edge: #fff; --f1: #000; --g: #000; --card: #000; --fig: #000; --rim: #fff; --ink: #fff; --soft: #fff; --line: #fff; --plate-ink: #000; --cue: #ffd60a; --cue-ink: #000; --cue-edge: #fff; }
 :root[data-contrast][data-look='light'] { --w0: #fff; --w1: #fff; --w2: #fff; --edge: #000; --f1: #fff; --g: #fff; --card: #fff; --ink: #000; --soft: #000; --line: #000; --plate: #000; --plate-ink: #fff; --cue: #ffd60a; --cue-ink: #000; --cue-edge: #000; }
 :root[data-contrast]:not([data-look='light']) { --pg: #000; --pg-ink: #fff; --pg-say: #fff; --pg-soft: #fff; --pg-no: #ffe600; --pg-tr: #ffe600; --pg-mean: #fff; --pg-line: transparent; --pg-fill: #fff; --pg-card: #000; --pg-edge: #fff; --pg-item: #000; }
 :root[data-contrast][data-look='light'] { --pg: #fff; --pg-ink: #000; --pg-say: #000; --pg-soft: #000; --pg-no: #00429e; --pg-tr: #00429e; --pg-mean: #000; --pg-line: transparent; --pg-fill: #000; --pg-card: #fff; --pg-edge: #000; --pg-item: #fff; }
-:root[data-contrast] :is([data-slot='toggle-group-item'], [data-slot='button'], [data-slot='dialog-content'], [data-slot='popover-content'], [data-surah-card], #menu, #pager button, #tools button, #nav button) { border: 2px solid var(--ink); }
+:root[data-contrast] :is([data-slot='toggle-group-item'], [data-slot='button'], [data-slot='dialog-content'], [data-slot='popover-content'], [data-surah-card], #menu, #pager button, #nav button) { border: 2px solid var(--ink); }
 :root[data-contrast] [data-rakaat] { --ink: #fff; }
 :root[data-contrast] .card { border-width: 2px; }
 :root[data-contrast] [data-slot='toggle-group-item'][data-state='on'] { text-decoration: underline; text-underline-offset: 4px; }
@@ -145,23 +151,19 @@ h1[tabindex='-1'] { outline: none; }
 .scale button { min-width: 44px; min-height: 44px; border-radius: 6px; cursor: pointer; font-weight: 700; }
 .scale button:hover { background: #7f93a433; }
 .scale button:focus-visible { outline: 3px solid currentColor; }
-/* the menu floats over the reading only, so the cards and their buttons stay in sight */
-#shade { grid-area: text; z-index: 2; min-height: 0; margin: calc(var(--gap) * -1); padding: var(--gap); display: grid; place-items: center; background: color-mix(in srgb, var(--pg) 72%, transparent); }
-#tools { display: grid; gap: .5em; box-sizing: border-box; width: min(100%, 23em); max-height: 100%; overflow: auto; padding: 1em; border-radius: 18px; background: var(--pg-card); border: 1px solid var(--pg-fill); box-shadow: 0 20px 60px #0009; font-size: max(16px, calc(var(--t) * .9)); }
-#tools > div { display: flex; align-items: center; justify-content: space-between; padding-inline-start: .4em; }
-#tools h2 { font: 600 1.4em/1.2 var(--font-title); }
-#tools button { min-height: 46px; padding: .3em 1em; border-radius: 12px; cursor: pointer; }
-#tools > button { display: flex; align-items: center; justify-content: space-between; gap: 1em; text-align: start; line-height: 1.25; background: var(--pg-item); }
-#tools > button span { color: var(--pg-say); } #tools > button:last-child { background: none; border: 1px solid var(--pg-fill); }
-#tools div button { padding: 0; width: 46px; display: grid; place-content: center; }
-#tools button:hover { background: #7f93a455; } #tools button:focus-visible { outline: 3px solid var(--pg-ink); outline-offset: 1px; }
+/* the menu is a dialog in the middle of the reading, sized from the stage like everything here */
+#shade { grid-area: text; z-index: 3; min-width: 0; min-height: 0; display: grid; place-items: center; pointer-events: none; }
+#tools { position: relative; display: grid; gap: .5em; box-sizing: border-box; width: min(100%, 24em); max-height: 100%; overflow: auto; padding: 1.25em; font-size: max(16px, calc(var(--t) * .9)); line-height: 1.25; }
+#tools h2 { font-size: 1.125em; padding: .1em 3em .5em 0; } [dir='rtl'] #tools h2 { padding: .1em 0 .5em 3em; }
+#tools :is(label, [data-slot='button']) { min-height: max(44px, 2.75em); font-size: 1em; }
+#tools [data-slot='button'] { justify-content: space-between; text-align: start; padding: .3em 1em; border-radius: .5em; } #tools [data-slot='button'] span { font-weight: 400; color: var(--soft); }
 /* before takbir and after salam */
 .slide.hall { display: block; } .hall > div { height: 100%; border-radius: 14px; color: var(--ink); }
 .hall h2 { font: 600 calc(min(15cqw, 10cqh) * min(var(--k), 1.2))/1.15 var(--font-title); overflow-wrap: anywhere; }
 .hall p { font-size: calc(max(16px, min(2.6cqmax, 3.4cqmin)) * min(var(--k), 1.3)); line-height: 1.45; }
 .hall p[lang='ar'] { font: calc(min(11cqw, 8cqh) * min(var(--k), 1.2))/1.7 'Amiri', serif; margin-top: .25em; }
 .hall .floor { padding: 1.8cqh 12px 6cqh; text-align: center; }
-@container (max-height: 430px) { .hall .extra { display: none; } #tools { width: min(100%, 36em); grid-template-columns: 1fr 1fr; padding: .7em; } #tools > div { grid-column: 1 / -1; } }
+@container (max-height: 430px) { .hall .extra { display: none; } #tools { width: min(100%, 38em); grid-template-columns: 1fr 1fr; column-gap: 1em; padding: .8em 1em; } #tools h2 { grid-column: 1 / -1; } }
 /* every button answers a press at once */
-:is(button, [role='option']):active:not(:disabled) { filter: brightness(1.25); } :is([data-slot='button'], [data-slot='toggle-group-item'], #nav button, #tools button, #menu, #pager button):active:not(:disabled) { scale: .97; }
+:is(button, [role='option']):active:not(:disabled) { filter: brightness(1.25); } :is([data-slot='button'], [data-slot='toggle-group-item'], #nav button, #menu, #pager button):active:not(:disabled) { scale: .97; }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition: none !important; } }

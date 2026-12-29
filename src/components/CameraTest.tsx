@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { CameraFollower, type CameraState } from '@/lib/camera'
 import type { Point } from '@/lib/posture'
 import type { T } from '@/lib/i18n'
@@ -30,12 +30,11 @@ export function CameraTest({ rot, onClose, t }: { rot: number; onClose: () => vo
   }, [rot, t])
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent closeLabel={t('close')}>
-        <DialogTitle>{t('testCam')}</DialogTitle>
+      <DialogContent closeLabel={t('close')} described>
+        <DialogHeader><DialogTitle>{t('testCam')}</DialogTitle><DialogDescription>{t('camPlace')}</DialogDescription></DialogHeader>
         <canvas ref={view} width={640} height={360} className="mx-auto block max-h-[50vh] max-w-full rounded-md bg-black" />
         <p id="camSay" aria-live="polite" className="min-h-8 text-xl font-bold">{say}</p>
-        <p className="text-sm leading-relaxed">{t('camPlace')}</p>
-        <Button variant="secondary" className="self-start" onClick={() => cam.current?.tracker.reset()}>{t('recal')}</Button>
+        <DialogFooter><Button variant="outline" onClick={() => cam.current?.tracker.reset()}>{t('recal')}</Button></DialogFooter>
       </DialogContent>
     </Dialog>
   )

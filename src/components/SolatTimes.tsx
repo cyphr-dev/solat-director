@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { LocateFixedIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Check } from '@/components/Panel'
-import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { NativeSelect } from '@/components/ui/native-select'
@@ -40,10 +40,13 @@ export function TimesList({ s, t, lang, times: { got } }: { s: Settings; t: T; l
   if (!got) return null
   const clock = (d: Date) => new Intl.DateTimeFormat(locale(lang), { hour: 'numeric', minute: '2-digit', timeZone: s.place!.tz }).format(d)
   return (
-    <ul aria-label={t('solatTimes')} className="grid grid-cols-[repeat(auto-fit,minmax(6rem,1fr))] gap-x-2 gap-y-1 wide:grid-cols-6 wide:gap-x-3">
+    <ul aria-label={t('solatTimes')} className="grid grid-cols-3 wide:grid-cols-6">
       {got.today.map((day) => {
         const next = day.id === got.next.id, x = next ? got.next : day // after Isyak, tomorrow's Subuh
-        return <li key={x.id} aria-current={next ? 'time' : undefined} className={cn('min-w-0 rounded-xl px-2 py-0.5 text-center leading-snug tall:py-1.5 wide:px-3', next && 'bg-secondary text-secondary-foreground')}><span className="block text-sm wrap-anywhere">{t(x.id)}</span><time dateTime={x.at.toISOString()} className={cn('block whitespace-nowrap tabular-nums wide:text-lg wide:tall:text-xl', next && 'font-bold')}><bdi>{clock(x.at)}</bdi></time></li>
+        return <li key={x.id} aria-current={next ? 'time' : undefined} className="relative min-w-0 border-(--strip-line) px-1 py-2.5 text-center leading-snug not-[:nth-child(3n+1)]:border-s nth-[n+4]:border-t wide:px-2 wide:py-1 wide:not-first:border-s wide:nth-[n+4]:border-t-0">
+          <span className={cn('block text-sm wrap-anywhere', next ? 'font-bold' : 'text-(--strip-soft)')}>{t(x.id)}</span><time dateTime={x.at.toISOString()} className={cn('block tabular-nums wide:text-lg wide:tall:text-xl', next ? 'font-bold' : 'text-(--strip-soft)')}><bdi>{clock(x.at)}</bdi></time>
+          {next && <span aria-hidden="true" className="absolute inset-x-0 bottom-1 mx-auto h-1 w-10 rounded-full bg-primary wide:-bottom-1.5 tall:wide:-bottom-2.5" />}
+        </li>
       })}
     </ul>
   )
@@ -65,8 +68,8 @@ export function PlaceDialog({ s, set, t, onClose }: { s: Settings; set: SetSetti
   }
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent closeLabel={t('close')} className={cn('[&_label]:shrink-0', key.length > 1 && 'h-[min(100dvh-24px,40rem)]')}>
-        <DialogTitle>{t('place')}</DialogTitle>
+      <DialogContent closeLabel={t('close')} described={key.length < 2} className={cn('[&_label]:shrink-0', key.length > 1 && 'h-[min(100dvh-24px,40rem)]')}>
+        <DialogHeader><DialogTitle>{t('place')}</DialogTitle>{key.length < 2 && <DialogDescription>{t('timesNote')}</DialogDescription>}</DialogHeader>
         <Button variant="outline" onClick={here}><LocateFixedIcon aria-hidden="true" />{t('useHere')}</Button>
         {fail && <p role="alert" className="font-bold">{t('locFail')}</p>}
         <Input id="city" type="search" autoComplete="off" placeholder={t('findCity')} aria-label={t('findCity')} value={q} onChange={(e) => setQ(e.target.value)} />
@@ -78,7 +81,6 @@ export function PlaceDialog({ s, set, t, onClose }: { s: Settings; set: SetSetti
           </NativeSelect>
         </Label>
         <Check id="hanafi" on={s.hanafi} set={(hanafi) => set({ hanafi })}>{t('hanafi')}</Check>
-        <p className="text-sm leading-relaxed">{t('timesNote')}</p>
         </>}
       </DialogContent>
     </Dialog>

@@ -5,6 +5,7 @@ import { Hall, useSize } from '@/components/Hall'
 import { PageButtons } from '@/components/Pages'
 import { NextSolat, TimesList, useTimes } from '@/components/SolatTimes'
 import hadith from '@/data/hadith.json'
+import { OPEN } from '@/lib/back'
 import { cn } from '@/lib/utils'
 import type { SetSettings, Settings } from '@/lib/settings'
 import { TODAY } from '@/lib/sky'
@@ -41,33 +42,36 @@ export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings
   const verse = useMemo(() => <>
     <p lang="ar" dir="rtl" className="on-sky font-[Amiri] leading-[1.7] text-balance" style={of('clamp(2.9rem, 6.4vw, 5.75rem)', 'clamp(1.8rem, 3.75vw, 3.4rem)', 'clamp(1.25rem, 2.2vw, 2rem)')}>{ar}</p>
     <p lang={said} className="on-sky mt-1.5 font-title leading-snug text-balance" style={of('clamp(1.3rem, 2.1vw, 1.9rem)', 'clamp(1.1rem, 1.7vw, 1.5rem)', 'clamp(1rem, 1.35vw, 1.2rem)')}>{means[said]}</p>
-    <p className="on-sky mt-1.5" style={{ fontSize: `${.875 * Math.max(.7, size)}rem` }}>{src}{said !== 'en' && ` · ${t('aiMeaning')}`}</p>
+    <p className="on-sky mt-1.5 text-balance" style={{ fontSize: `${.875 * Math.max(.7, size)}rem` }}>{src}{said !== 'en' && ` · ${t('aiMeaning')}`}</p>
   </>, [ar, src, means, said, size, t]) // eslint-disable-line
   const turn = (d: 1 | -1) => setPage((p) => Math.min(pages - 1, Math.max(0, p + d)))
   const flip = useRef(turn); flip.current = turn
   useEffect(() => {
     if (!split) return
-    const key = (e: KeyboardEvent) => { if (document.querySelector('[role=dialog]')) return; if (e.key === 'PageDown') flip.current(1); if (e.key === 'PageUp') flip.current(-1) }
+    const key = (e: KeyboardEvent) => { if (document.querySelector(OPEN)) return; if (e.key === 'PageDown') flip.current(1); if (e.key === 'PageUp') flip.current(-1) }
     addEventListener('keydown', key)
     return () => removeEventListener('keydown', key)
   }, [split])
   return (
-    <main ref={box} className={cn('h-dvh overflow-hidden', !fit.done && 'invisible')}>
-      <Hall masjid={TODAY} behind className={cn('h-full', fit.done && fit.n === FITS.length - 1 && 'overflow-y-auto')} room={fit.n > 0 && at > 0 || fit.n >= FITS.length - 2 ? 'min-h-4' : s.contrast ? 'min-h-[clamp(2.5rem,13dvh,9rem)]' : 'min-h-[clamp(2rem,7dvh,6rem)]'}
-        header={<header className="flex items-center justify-between gap-4 px-[max(16px,4vw)] pt-2 tall:pt-5">
-          <div className="leading-tight"><h1 tabIndex={-1} dir="ltr" className="text-xl font-bold wide:text-2xl">Solat Director</h1><p className="text-sm max-tall:hidden">{TODAY.name}</p></div>
-          <AppMenu s={s} set={set} t={t} />
+    <main ref={box} className={cn('flex h-dvh flex-col overflow-hidden', !fit.done && 'invisible')}>
+      <Hall masjid={TODAY} behind className={cn('casts z-10 min-h-0 flex-1', fit.done && fit.n === FITS.length - 1 && 'overflow-y-auto')} room={fit.n > 0 && at > 0 || fit.n >= FITS.length - 2 ? 'min-h-4' : s.contrast ? 'min-h-[clamp(2.5rem,13dvh,9rem)]' : 'min-h-[clamp(2rem,7dvh,6rem)]'}
+        header={<header className="flex items-center justify-between gap-2.5 px-[max(12px,4vw)] wide:gap-4 pt-2 tall:pt-5">
+          <div className="min-w-min flex-1 leading-tight"><h1 tabIndex={-1} dir="ltr" className="text-xl font-bold wide:text-2xl">Solat Director</h1><p className="text-sm max-tall:hidden">{TODAY.name}</p></div>
+          <div className="flex min-w-0 items-center gap-2 wide:gap-3">
+            <Button id="start" className="min-w-0 shrink px-3 leading-tight wide:px-8 wide:text-lg" onClick={onStart}>{t('start')}</Button>
+            <AppMenu s={s} set={set} t={t} />
+          </div>
         </header>}
         sky={at === 0 || !times.got ? verse : at === 1 ? <NextSolat t={t} lang={lang} times={times} tall /> : <h2 className="on-sky text-lg font-bold">{t('solatTimes')}</h2>}
-        floor={<div className="mx-auto grid w-full max-w-[calc(1240px+8vw)] flex-[2] content-evenly gap-2 px-[max(12px,4vw)] pt-1 pb-2 tall:gap-5 tall:pt-4 tall:pb-7 wide:tall:min-h-[39dvh]">
-          {!split && times.got && <div className="text-center"><NextSolat t={t} lang={lang} times={times} /></div>}
-          {(!split || at === pages - 1) && <TimesList s={s} t={t} lang={lang} times={times} />}
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        floor={<div className="mx-auto grid w-full max-w-[calc(1240px+8vw)] flex-[1_0_auto] content-evenly justify-items-center gap-2 px-[max(12px,4vw)] pt-1 pb-2 text-center tall:gap-4 tall:pt-4 tall:pb-6 wide:tall:min-h-[17dvh]">
+          {!split && times.got && <NextSolat t={t} lang={lang} times={times} />}
+          {(split && times.got || unfinished) && <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             {split && times.got && <PageButtons page={at} count={pages} turn={turn} t={t} />}
             {unfinished && <Button id="resume" variant="secondary" size={split ? 'default' : 'lg'} onClick={onResume}>{t('resume', { s: `${unfinished.name}, ${t('rakaatN', { n: unfinished.r })}` })}</Button>}
-            <Button id="start" size={split ? 'default' : 'lg'} className="wide:px-12" onClick={onStart}>{t('start')}</Button>
-          </div>
+          </div>}
         </div>} />
+      {/* the hall lies on top of this strip and casts its shadow on it */}
+      {times.got && (!split || at === pages - 1) && <div id="times" className="shrink-0 bg-(--strip) px-[max(8px,3vw)] pt-2 pb-2 text-(--strip-ink) wide:pb-3 tall:wide:pt-7 tall:wide:pb-8"><div className="mx-auto max-w-[1240px]"><TimesList s={s} t={t} lang={lang} times={times} /></div></div>}
     </main>
   )
 }

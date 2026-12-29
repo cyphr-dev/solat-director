@@ -1,5 +1,8 @@
 import { useEffect, useRef } from 'react'
 
+/** What is open over the page, leaving out what is on its way out. */
+export const OPEN = '[role=dialog]:not([data-state=closed])'
+
 /** While something is open over the page, the browser's Back button, or Back on a remote, closes it instead of leaving the page. */
 export function useBackCloses(open: boolean, onClose: () => void) {
   const close = useRef(onClose); close.current = onClose

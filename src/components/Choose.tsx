@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { PlusIcon, XIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Leave } from '@/components/ui/dialog'
 import { horizon, SolatDoor } from '@/components/Hall'
 import { NewSolat } from '@/components/NewSolat'
 import { rem, Tiles } from '@/components/Pages'
@@ -69,11 +70,11 @@ export function Choose({ s, set, t, start, onPart, onPlan, onBack }: { s: Settin
           onOpen={() => leave('preset' in x ? { preset: x.preset } : { solat: x.solat, preset: '', plans: { ...s.plans, [x.solat]: x.plan } })}
           onRemove={() => { const was = s.recent; set((o) => ({ recent: o.recent.filter((y) => y.at !== x.at) })); setUndo(() => set({ recent: was })) }} />} />
       </>}
-      {adding && <NewSolat title={t('custom')} rakaat t={t} onClose={() => setAdding(false)} onSave={(name, r) => {
+      <Leave>{adding && <NewSolat title={t('custom')} rakaat t={t} onClose={() => setAdding(false)} onSave={(name, r) => {
         set((o) => savePreset(o, newPlan(name, r))); onPart('mine')
         addEventListener('popstate', onPlan, { once: true }) // the closing dialog steps back in the browser's history first
         setAdding(false)
-      }} />}
+      }} />}</Leave>
     </Screen>
   )
 }

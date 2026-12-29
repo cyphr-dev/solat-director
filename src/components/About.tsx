@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Skyline } from '@/components/Hall'
 import { Flow } from '@/components/Pages'
 import { masjidOf } from '@/lib/sky'
@@ -32,8 +32,8 @@ export function About({ t, onClose }: { t: T; onClose: () => void }) {
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
       <DialogContent closeLabel={t('close')} className="h-[min(100dvh-24px,48rem)] max-w-[46rem] leading-relaxed">
-        <div className="relative isolate -mx-5 -mt-5 h-36 shrink-0 max-tall:hidden sm:-mx-7 sm:-mt-7"><Skyline masjid={masjidOf('negara')} size="left-1/2 w-72 -translate-x-1/2" /></div>
-        <DialogTitle>{t('behind')}</DialogTitle>
+        <div className="relative isolate -mx-6 -mt-6 h-36 shrink-0 max-tall:hidden"><Skyline masjid={masjidOf('negara')} size="left-1/2 w-72 -translate-x-1/2" /></div>
+        <DialogHeader><DialogTitle>{t('behind')}</DialogTitle></DialogHeader>
         <Flow minW={19} maxCols={2} gap={2.5} t={t} className="[&_li]:break-inside-avoid [&_p]:mb-3 [&_p]:break-inside-avoid [&_ul]:mb-3">
         {about.story.map((p) => <p key={p} lang="en" dir="ltr" className="font-title text-xl leading-normal">{p}</p>)}
         <p className="text-lg"><BuiltBy t={t} /></p>

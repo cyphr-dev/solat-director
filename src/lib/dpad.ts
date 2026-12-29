@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { OPEN } from '@/lib/back'
 
 /* The arrows of a TV remote, a D-pad or a game controller move from button to button, and OK presses. */
 type Dir = 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown'
@@ -10,7 +11,7 @@ const FIRST = '#start, [data-solat][aria-current], #begin'
 const root = document.documentElement
 const on = () => root.hasAttribute('data-pad')
 const solat = () => document.querySelector<HTMLElement>('#stage')
-const scope = () => [...document.querySelectorAll<HTMLElement>('[role=dialog]')].at(-1) ?? solat() ?? document.querySelector<HTMLElement>('main') ?? document.body
+const scope = () => [...document.querySelectorAll<HTMLElement>(OPEN)].at(-1) ?? solat() ?? document.querySelector<HTMLElement>('main') ?? document.body
 const focused = () => { const e = document.activeElement as HTMLElement | null; return e?.matches(STOPS) && scope().contains(e) ? e : null }
 
 /** What can be reached now, leaving out what is on another page. */
@@ -83,7 +84,7 @@ function edit(e: HTMLElement | null) {
 
 /** Gives false when the arrow keeps its usual meaning. */
 function move(key: Dir): boolean {
-  const stage = solat(), menu = !!document.querySelector('#tools'), was = focused()
+  const stage = solat(), menu = !!document.querySelector(`#tools${OPEN}`), was = focused()
   if (editing && editing === was) return false
   let [x, y] = DIRS[key]
   if (stage) {
@@ -118,7 +119,7 @@ function press() {
   return false
 }
 /** The button that opened each pop-up, to go back to when it closes. */
-const doors: { e: HTMLElement; r: DOMRect }[] = [], depth = () => document.querySelectorAll('[role=dialog]').length
+const doors: { e: HTMLElement; r: DOMRect }[] = [], depth = () => document.querySelectorAll(OPEN).length
 const settle = (was = depth()) => [90, 220].forEach((ms) => setTimeout(() => {
   if (!on() || solat()) return
   const now = depth(), door = now < was && doors[now]

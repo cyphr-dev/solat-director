@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useSize } from '@/components/Hall'
+import { OPEN } from '@/lib/back'
 import { cn } from '@/lib/utils'
 import type { T } from '@/lib/i18n'
 
@@ -40,7 +41,7 @@ function useTurning(box: RefObject<HTMLElement | null>, turn: (d: 1 | -1) => voi
     const el = box.current!
     let x = 0, y = 0
     const key = (e: KeyboardEvent) => {
-      const d = e.key === 'PageDown' ? 1 : e.key === 'PageUp' ? -1 : 0, open = [...document.querySelectorAll('[role=dialog]')].at(-1)
+      const d = e.key === 'PageDown' ? 1 : e.key === 'PageUp' ? -1 : 0, open = [...document.querySelectorAll(OPEN)].at(-1)
       if (!d || (open && !open.contains(el))) return
       e.preventDefault(); now.current(d)
     }

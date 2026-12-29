@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { BookmarkPlusIcon, HistoryIcon, PencilIcon, PlayIcon, ShuffleIcon, SparklesIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Leave } from '@/components/ui/dialog'
 import { Body } from '@/components/Figure'
 import { NewSolat } from '@/components/NewSolat'
 import { Flow } from '@/components/Pages'
@@ -58,9 +59,9 @@ export function Planner({ s, set, t, onBegin, onBack, busy, failed }: { s: Setti
           </div>
         </Panel>
       </Flow>}
-      {picking && <SurahPicker rakaat={picking.r + 1} current={plan[picking.r][picking.j]} t={t} onClose={() => setPicking(null)} onRemove={() => { keepUndo(); change((x) => { x[picking.r].splice(picking.j, 1) }); setPicking(null) }} onPick={(p) => { change((x) => { x[picking.r][picking.j] = p }); setPicking(null) }} />}
-      {saving && <NewSolat title={t('savePlan')} rakaat={false} t={t} onClose={() => setSaving(false)} onSave={(name) => { set((o) => savePreset(o, { ...planOf(o), name })); setUndo(null); setSaving(false) }} />}
-      {editing && now.id && <SolatDetails plan={now} edit={edit} t={t} onClose={() => setEditing(false)} onRemove={() => { keepUndo(); setEditing(false); set((o) => removePreset(o, now.id)) }} />}
+      <Leave>{picking && <SurahPicker rakaat={picking.r + 1} current={plan[picking.r][picking.j]} t={t} onClose={() => setPicking(null)} onRemove={() => { keepUndo(); change((x) => { x[picking.r].splice(picking.j, 1) }); setPicking(null) }} onPick={(p) => { change((x) => { x[picking.r][picking.j] = p }); setPicking(null) }} />}</Leave>
+      <Leave>{saving && <NewSolat title={t('savePlan')} rakaat={false} t={t} onClose={() => setSaving(false)} onSave={(name) => { set((o) => savePreset(o, { ...planOf(o), name })); setUndo(null); setSaving(false) }} />}</Leave>
+      <Leave>{editing && now.id && <SolatDetails plan={now} edit={edit} t={t} onClose={() => setEditing(false)} onRemove={() => { keepUndo(); setEditing(false); set((o) => removePreset(o, now.id)) }} />}</Leave>
     </Screen>
   )
 }

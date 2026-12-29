@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode, type RefObject } from 'react'
-import { ChevronLeftIcon, ChevronRightIcon, MenuIcon, XIcon } from 'lucide-react'
+import { ChevronLeftIcon, ChevronRightIcon, MenuIcon } from 'lucide-react'
+import { Dialog as DialogPrimitive } from 'radix-ui'
+import { Button } from '@/components/ui/button'
+import { Dialog, DialogClose, DialogOverlay, DialogTitle, dialogBox } from '@/components/ui/dialog'
+import { Check } from '@/components/Panel'
 import { Hall, Spot } from '@/components/Hall'
 import { ScaleButtons } from '@/components/ScaleButtons'
 import { cameraText } from '@/components/CameraTest'
 import { CameraFollower } from '@/lib/camera'
 import { Follower } from '@/lib/follow'
-import { useBackCloses } from '@/lib/back'
 import { masjidOf } from '@/lib/sky'
 import { pageHtml, paginate, words, type Laid } from '@/lib/paginate'
 import type { SetSettings, Settings } from '@/lib/settings'
@@ -46,7 +49,7 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
   const [eye, setEye] = useState({ text: '', on: false })
   const [pointer, setPointer] = useState(true) // hides the resting mouse pointer, nothing else
   const [menu, setMenu] = useState(false)
-  const text = useRef<HTMLDivElement>(null), probe = useRef<HTMLDivElement>(null), main = useRef<HTMLElement>(null), hide = useRef(0), menuButton = useRef<HTMLButtonElement>(null), panel = useRef<HTMLElement>(null)
+  const text = useRef<HTMLDivElement>(null), probe = useRef<HTMLDivElement>(null), main = useRef<HTMLElement>(null), hide = useRef(0), menuButton = useRef<HTMLButtonElement>(null), refocus = useRef(false), overMenu = useRef(false)
   const step = steps[at.i], N = steps[steps.length - 1].r
   const opts = useMemo(() => ({ translit: s.translit, meaning: s.meaning, scale: s.scale }), [s.translit, s.meaning, s.scale])
 
@@ -102,26 +105,24 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
   const showPointer = useCallback(() => { setPointer(true); clearTimeout(hide.current); hide.current = window.setTimeout(() => setPointer(false), 3000) }, [])
   useEffect(() => { showPointer(); return () => clearTimeout(hide.current) }, [showPointer])
 
-  useEffect(() => { if (menu) panel.current?.querySelector('button')?.focus() }, [menu])
-  useBackCloses(menu, () => closeMenu())
-  const closeMenu = useCallback(() => { setMenu(false); menuButton.current?.focus() }, [])
+  const closeMenu = () => { refocus.current = true; setMenu(false) } // closed by hand, not by a new page: the focus goes back to its button
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
+      if (e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
       const onButton = (document.activeElement as HTMLElement | null)?.matches?.('button:focus-visible, :root[data-pad] button')
       if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key) || ([' ', 'Enter'].includes(e.key) && !onButton)) { e.preventDefault(); next() }
       else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); back() }
-      else if (e.key === 'Escape') { if (menu) closeMenu(); else onEnd() }
+      else if (e.key === 'Escape') onEnd() // an open menu takes Escape for itself
     }
     addEventListener('keydown', key)
     return () => removeEventListener('keydown', key)
-  }, [next, back, onEnd, menu, closeMenu])
+  }, [next, back, onEnd])
 
   const click = (e: MouseEvent) => {
     const on = e.target as Element, touch = (e.nativeEvent as globalThis.PointerEvent).pointerType === 'touch'
     if (on.closest('button')) return
-    if (menu) { setMenu(false); return }
+    if (menu || overMenu.current) return // that press closed the menu
     if (touch && on.closest('#info')) return // a finger that just missed a button
     if (s.bigButtons) return // with large buttons, a stray click moves nothing
     const r = main.current!.getBoundingClientRect(), y = (e.clientY - r.top) / r.height
@@ -170,14 +171,15 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
 
   const full = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}) }
   return (
-    <div id="pray" onClick={click} onContextMenu={(e) => { e.preventDefault(); if ((e.nativeEvent as globalThis.PointerEvent).pointerType !== 'touch') back() }}
+    <div id="pray" onClick={click} onContextMenu={(e) => { e.preventDefault(); if (!menu && !overMenu.current && (e.nativeEvent as globalThis.PointerEvent).pointerType !== 'touch') back() }}
+      onPointerDownCapture={() => { overMenu.current = menu }}
       onPointerMove={(e: PointerEvent) => { if (e.pointerType === 'mouse' && Math.abs(e.movementX) + Math.abs(e.movementY) > 1) showPointer() }}>
       <div id="stage" data-rot={s.rot} data-step={at.i} data-page={p} data-pages={count} className={pointer || s.bigButtons ? 'show' : ''} style={{ '--k': s.scale } as React.CSSProperties}>
         <p className="sr-only" role="status">{`${t('rakaatN', { n: step.r })} ${t('ofN', { n: N })}. ${step.name}, ${step.sub}.${slide ? ` ${t('page', { a: slide, b: total! })}.` : ''}`}</p>
         <div id="deck">
           <aside id="info" aria-label={t('rakaat')}>
             <div id="count" className="card" dir="ltr" role="group" aria-label={`${t('rakaatN', { n: step.r })} ${t('ofN', { n: N })}`}><span id="big">{step.r}<small>/{N}</small></span>
-              <button id="menu" ref={menuButton} aria-label={t('menu')} title={t('menu')} aria-expanded={menu} aria-controls="tools" onClick={() => setMenu(!menu)}><MenuIcon aria-hidden="true" /></button>
+              <button id="menu" ref={menuButton} aria-label={t('menu')} title={t('menu')} aria-haspopup="dialog" aria-expanded={menu} onClick={() => { refocus.current = false; setMenu(true) }}><MenuIcon aria-hidden="true" /></button>
               <div><div>{t('rakaat')}</div><div id="dots">{Array.from({ length: N }, (_, k) => <i key={k} className={step.done || k + 1 < step.r ? 'on' : k + 1 === step.r ? 'now' : ''} />)}</div></div></div>
             <div id="pos" className="card">
               <Spot pose={step.pose} />
@@ -199,15 +201,20 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
             <div id="text" ref={text}>{slides.map((x) => { const p = { className: `slide ${x.hall ? 'hall' : ''} ${x.role} ${x.dir}`, 'aria-hidden': x.role === 'out' }; return x.hall ? <div key={x.key} {...p}>{x.hall}</div> : <div key={x.key} {...p} dangerouslySetInnerHTML={{ __html: x.html }} /> })}</div>
             <div id="probe" ref={probe} aria-hidden="true" />
           </main>
-          {menu && <div id="shade"><section id="tools" ref={panel} role="dialog" aria-labelledby="menuTitle">
-            <div><h2 id="menuTitle">{t('menu')}</h2><button aria-label={t('close')} title={t('close')} onClick={closeMenu}><XIcon aria-hidden="true" /></button></div>
-            <button aria-pressed={s.timed} onClick={() => set((o) => ({ timed: !o.timed }))}>{t('pageTimer')}<span>{t(s.timed ? 'on' : 'off')}</span></button>
-            <button onClick={() => set((o) => ({ look: ({ light: 'dark', dark: 'pure', pure: 'light' } as const)[o.look] }))}>{t('colours')}<span>{t(s.look)}</span></button>
-            <button aria-pressed={s.contrast} onClick={() => set((o) => ({ contrast: !o.contrast }))}>{t('contrast')}<span>{t(s.contrast ? 'on' : 'off')}</span></button>
-            <button onClick={() => set((o) => ({ rot: ({ 0: 90, 90: 270, 270: 0 } as const)[o.rot] }))}>{t('turnScreen')}</button>
-            <button onClick={() => { full(); setMenu(false) }}>{t('fullScreen')}</button>
-            <button onClick={onEnd}>{t('endSolat')}</button>
-          </section></div>}
+          {/* inside the stage, so that it turns with the screen */}
+          <Dialog open={menu} onOpenChange={(o) => { if (!o) closeMenu() }}>
+            <DialogOverlay className="absolute z-2" />
+            <div id="shade"><DialogPrimitive.Content id="tools" data-slot="dialog-content" aria-describedby={undefined} className={dialogBox} onCloseAutoFocus={() => { if (refocus.current) menuButton.current?.focus() }}>
+              <DialogTitle>{t('menu')}</DialogTitle>
+              <Check id="menuTimer" on={s.timed} set={(timed) => set({ timed })}>{t('pageTimer')}</Check>
+              <Check id="menuContrast" on={s.contrast} set={(contrast) => set({ contrast })}>{t('contrast')}</Check>
+              <Button variant="outline" onClick={() => set((o) => ({ look: ({ light: 'dark', dark: 'pure', pure: 'light' } as const)[o.look] }))}>{t('colours')}<span>{t(s.look)}</span></Button>
+              <Button variant="outline" onClick={() => set((o) => ({ rot: ({ 0: 90, 90: 270, 270: 0 } as const)[o.rot] }))}>{t('turnScreen')}</Button>
+              <Button variant="outline" onClick={() => { full(); closeMenu() }}>{t('fullScreen')}</Button>
+              <Button onClick={onEnd}>{t('endSolat')}</Button>
+              <DialogClose label={t('close')} />
+            </DialogPrimitive.Content></div>
+          </Dialog>
           {s.bigButtons && <nav id="nav" aria-label={t('moves')}><button onClick={back}>{t('back')}</button><button className="go" onClick={next}>{step.done ? t('end') : t('next')}</button><button onClick={onEnd}>{t('end')}</button></nav>}
         </div>
         {warn && <div id="warn" role="alert">{warn}</div>}
