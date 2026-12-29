@@ -62,13 +62,13 @@
   --color-input: var(--soft); --color-ring: var(--ink);
   --text-sm: .9375rem; --font-weight-bold: 600;
   --font-sans: 'Geist Variable', 'Noto Sans Variable', 'Segoe UI', sans-serif;
-  --font-title: 'Geist Variable', 'Noto Sans Variable', 'Segoe UI', sans-serif;
+  --font-title: 'Playfair Display Variable', 'Geist Variable', 'Noto Sans Variable', 'Segoe UI', sans-serif;
   --font-quran: 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif;
 }
 @layer base {
   html, body { height: 100%; }
   body { margin: 0; background: var(--g); color: var(--ink); font-family: var(--font-sans); overflow-x: clip; }
-  h1, h2, h3 { text-wrap: balance; letter-spacing: -.02em; }
+  h1, h2, h3 { font-family: var(--font-title); font-variant-numeric: lining-nums; text-wrap: balance; letter-spacing: -.01em; }
   :is([lang='ar'], [dir='rtl'] *) { letter-spacing: normal; }
 }
 

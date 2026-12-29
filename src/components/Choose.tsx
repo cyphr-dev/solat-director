@@ -19,7 +19,7 @@ function Card({ plan, note, label, kind, onOpen, onRemove, t }: { plan: Plan; no
   return (
     <div className="relative min-w-0">
       <button data-card={kind} onClick={onOpen} className="flex size-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-card px-4 py-3 text-start leading-snug outline-none hover:border-soft focus-visible:ring-[3px] focus-visible:ring-ring">
-        <span className="w-full pe-10"><span dir="auto" className="line-clamp-1 text-lg font-bold wrap-anywhere">{planName(plan, t)}</span></span><span className="line-clamp-1 pe-8 text-sm text-soft">{note}</span>
+        <span className="w-full pe-10"><span dir="auto" className="line-clamp-1 font-title text-lg font-bold lining-nums wrap-anywhere">{planName(plan, t)}</span></span><span className="line-clamp-1 pe-8 text-sm text-soft">{note}</span>
         <span lang="ar" dir="rtl" className="mt-auto line-clamp-1 w-full font-quran text-xl leading-loose">{picks.map((p) => surahOf(p.s).ar).join('، ')}</span>
         <span dir="ltr" className="line-clamp-1 text-sm">{picks.map(pickLabel).join(', ')}</span>
       </button>
@@ -36,7 +36,7 @@ function Door({ id, ar, r, next, h, onOpen, t }: { id: SolatId; ar?: string; r: 
       {ar && h > (next ? 14.5 : 9.5) * rem() && <span lang="ar" aria-hidden="true" className={cn('on-sky absolute font-[Amiri]', h > 14 * rem() ? 'text-4xl/[1.4]' : 'text-2xl/[1.4]')} style={id === 'maghrib' ? { top: '14%' } : { bottom: h - horizon(h) + h * .03 }}>{ar}</span>}
       <span className="mt-auto flex w-full flex-col items-center leading-tight">
         {next && <span className="mb-1.5 rounded-full bg-primary px-3 py-0.5 text-sm font-bold text-primary-foreground">{t('next')}</span>}
-        <span className="max-w-full text-base font-bold wrap-anywhere hyphens-auto wide:text-lg">{t(id)}</span><span className="text-sm">{r} {t('rakaat')}</span>
+        <span className="max-w-full font-title text-base font-bold wrap-anywhere hyphens-auto wide:text-lg">{t(id)}</span><span className="text-sm">{r} {t('rakaat')}</span>
       </span>
     </button>
   )

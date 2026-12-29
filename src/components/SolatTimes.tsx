@@ -45,7 +45,7 @@ export function NextSolat({ s, t, lang, times: { got, now }, tall }: { s: Settin
   }, [clock, left, lang, s.scale, got?.next.id, tall])
   if (!got) return null
   const [before, after] = t('nextIn', { s: '\u0000', d: left! }).split('\u0000')
-  const time = <time id="now" className="font-title font-normal tabular-nums"><bdi>{clock}</bdi></time>, bar = <span aria-hidden="true" className="h-[.9em] w-px shrink-0 bg-current opacity-40" />
+  const time = <time id="now" className="font-title font-normal lining-nums tabular-nums"><bdi>{clock}</bdi></time>, bar = <span aria-hidden="true" className="h-[.9em] w-px shrink-0 bg-current opacity-40" />
   if (tall) return <div className="on-sky"><div className="flex items-center justify-center gap-[.5em] text-[1.6rem] leading-snug whitespace-nowrap wide:text-4xl">{time}{bar}<strong className="font-title">{t(got.next.id)}</strong></div><h2 id="nextSolat" className="text-base wide:text-xl">{before}<span className="sr-only">{t(got.next.id)}</span>{after}</h2></div>
   return (
     <div ref={line} className="flex w-max items-center gap-[.5em] text-4xl leading-none whitespace-nowrap wide:text-5xl short:wide:text-4xl">{time}{bar}
@@ -61,8 +61,8 @@ export function TimesList({ s, t, lang, times: { got } }: { s: Settings; t: T; l
     <ul aria-label={t('solatTimes')} className="grid grid-cols-3 wide:grid-cols-6">
       {got.today.map((day) => {
         const next = day.id === got.next.id, x = next ? got.next : day // after Isyak, tomorrow's Subuh
-        return <li key={x.id} aria-current={next ? 'time' : undefined} className="relative min-w-0 border-(--strip-line) px-1 py-2.5 text-center leading-snug not-[:nth-child(3n+1)]:border-s nth-[n+4]:border-t wide:px-2 wide:py-1 wide:not-first:border-s wide:nth-[n+4]:border-t-0">
-          <span className={cn('block text-[clamp(.9375rem,4vw,1.125rem)] wrap-anywhere wide:text-[clamp(.9375rem,1.7vw,1.5rem)]', next ? 'font-bold' : 'text-(--strip-soft)')}>{t(x.id)}</span><time dateTime={x.at.toISOString()} className={cn('block text-[clamp(1rem,5.4vw,1.5rem)] leading-tight whitespace-nowrap tabular-nums wide:text-[clamp(1.15rem,2.7vw,2.75rem)]', next ? 'font-bold' : 'text-(--strip-soft)')}><bdi>{clockOf(x.at, lang, s.place!.tz)}</bdi></time>
+        return <li key={x.id} aria-current={next ? 'time' : undefined} className="relative min-w-0 border-(--strip-line) font-title px-1 py-2.5 text-center leading-snug not-[:nth-child(3n+1)]:border-s nth-[n+4]:border-t wide:px-2 wide:py-1 wide:not-first:border-s wide:nth-[n+4]:border-t-0">
+          <span className={cn('block text-[clamp(.9375rem,4vw,1.125rem)] wrap-anywhere wide:text-[clamp(.9375rem,1.7vw,1.5rem)]', next ? 'font-bold' : 'text-(--strip-soft)')}>{t(x.id)}</span><time dateTime={x.at.toISOString()} className={cn('block text-[clamp(1rem,5.4vw,1.5rem)] leading-tight whitespace-nowrap lining-nums tabular-nums wide:text-[clamp(1.15rem,2.7vw,2.75rem)]', next ? 'font-bold' : 'text-(--strip-soft)')}><bdi>{clockOf(x.at, lang, s.place!.tz)}</bdi></time>
           {next && <span aria-hidden="true" className="absolute inset-x-0 bottom-1 mx-auto h-1 w-10 rounded-full bg-primary wide:-bottom-1.5 tall:wide:-bottom-2.5" />}
         </li>
       })}
