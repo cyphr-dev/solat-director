@@ -38,13 +38,14 @@ export function RakaatList({ plan, pace, lang, onPick, slot, t }: { plan: Pick[]
   return (
     <div ref={box} className="flex min-h-0 flex-1 flex-col">
       {h > 0 && <div className={cn('mx-auto flex min-h-0 w-full flex-1 flex-col', !low && 'max-w-[56rem]')} style={{ maxHeight: many ? undefined : `${n * 5}rem` }}>
-        <Tiles t={t} slot={slot} fill items={plan} minW={low && wide ? 18 : 99} maxCols={2} minH={3.25} gap={.4} render={(picks, r, { w }) => {
+        <Tiles t={t} slot={slot} fill items={plan} minW={low && wide ? 18 : 99} maxCols={2} minH={3.25} gap={.4} render={(picks, r, { w, h }) => {
+          const cols = Math.floor((w / u - (w < 30 * u ? 7.2 : 13)) / 7.35), fits = cols * Math.floor((h / u - .3) / 2.95) >= picks.length // else one at a time, so that its name can be read
           const name = t('rakaatN', { n: r + 1 }), title = <><Arch n={r + 1} on={!!picks.length} /><span className={cn('min-w-[5.4rem] shrink-0 text-lg font-bold', w < 30 * u && picks.length && 'sr-only')}>{name}</span></>
           const row = 'flex min-w-0 items-center gap-2.5 rounded-2xl border border-line'
           return picks.length ? (
             <div key={r} data-rakaat={r + 1} data-row role="group" aria-label={name} className={cn(row, 'items-stretch bg-card p-1 ps-2.5')}>
               <span className="flex items-center gap-2.5" aria-hidden="true">{title}</span>
-              <Tiles t={t} fill side items={picks} minW={7} minH={2.6} gap={.35} render={(p, j, { w }) => <Surah key={j} p={p} w={w} pace={pace} lang={lang} t={t} onPick={() => onPick(r, j)} />} />
+              <Tiles t={t} fill side items={picks} minW={fits ? 7 : 99} minH={2.6} gap={.35} render={(p, j, { w }) => <Surah key={j} p={p} w={w} pace={pace} lang={lang} t={t} onPick={() => onPick(r, j)} />} />
               <Button data-add={r + 1} variant="ghost" size="icon" className="h-auto min-h-11 self-stretch" aria-label={`${t('addSurah')}, ${name}`} title={t('addSurah')} onClick={() => onPick(r, picks.length)}><PlusIcon aria-hidden="true" /></Button>
             </div>
           ) : (
