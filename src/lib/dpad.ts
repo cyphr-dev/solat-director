@@ -4,7 +4,7 @@ import { OPEN } from '@/lib/back'
 /* The arrows of a TV remote, a D-pad or a game controller move from button to button, and OK presses. */
 type Dir = 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown'
 const DIRS: Record<Dir, [x: number, y: number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
-const STOPS = 'button:not(:disabled), a[href], input, select, [role=slider]'
+const STOPS = 'button:not(:disabled), a[href], input, [role=slider]'
 /** Where the arrows start on a page: its main button, or the solat that comes next. */
 const FIRST = '#start, [data-solat][aria-current], #begin'
 
@@ -76,14 +76,14 @@ function turn(dx: number, from: DOMRect) {
   setTimeout(() => focus(near(new DOMRect(dx > 0 ? 0 : innerWidth, from.top, 0, from.height))), 80)
 }
 
-let editing: Element | null = null // a list or a number that Up and Down change, after OK
+let editing: Element | null = null // a number that Up and Down change, after OK
 function edit(e: HTMLElement | null) {
   editing?.removeAttribute('data-editing'); editing = e; e?.setAttribute('data-editing', '')
-  if (e instanceof HTMLSelectElement) try { e.showPicker() } catch { /* Up and Down still change it */ }
 }
 
 /** Gives false when the arrow keeps its usual meaning. */
 function move(key: Dir): boolean {
+  if (document.querySelector('[role=listbox]')) return false // an open dropdown moves through its own list
   const stage = solat(), menu = !!document.querySelector(`#tools${OPEN}`), was = focused()
   if (editing && editing === was) return false
   let [x, y] = DIRS[key]
@@ -110,12 +110,12 @@ function move(key: Dir): boolean {
   return true
 }
 
-/** OK on a list or a number. */
+/** OK on a number. */
 function press() {
   const e = focused()
   if (!e) return false
   if (editing === e) { edit(null); return true }
-  if (e.matches('select, input[type=number]')) { edit(e); return true }
+  if (e.matches('input[type=number]')) { edit(e); return true }
   return false
 }
 /** The button that opened each pop-up, to go back to when it closes. */
@@ -171,7 +171,7 @@ export function useDpad(view: string) {
     }
     const point = (e: PointerEvent) => {
       root.removeAttribute('data-pad'); edit(null)
-      editing = (e.target as Element).closest?.('select, input[type=number]') ?? null // with a mouse, these work as they always do
+      editing = (e.target as Element).closest?.('input[type=number]') ?? null // with a mouse, these work as they always do
     }
     const left = (e: FocusEvent) => { if (editing === e.target) { editing?.removeAttribute('data-editing'); editing = null } }
     addEventListener('keydown', key, true); addEventListener('pointerdown', point, true); addEventListener('focusout', left)

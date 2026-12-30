@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { ArrowLeftIcon, Undo2Icon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
+import { Dropdown } from '@/components/Panel'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { AppMenu } from '@/components/AppMenu'
 import { Skyline } from '@/components/Hall'
@@ -43,7 +43,7 @@ export function Screen<K extends string>({ title, note, parts, part, onPart, onB
         <div className="flex shrink-0 flex-col gap-3 tall:gap-5 short:wide:flex-row short:wide:items-center short:wide:justify-center">
         <div data-row>
           <TabsList aria-label={title} className={cn('flex w-full wide:mx-auto wide:w-fit', parts.length > 2 && 'max-wide:hidden')}>{parts.map(([k, name]) => <TabsTrigger key={k} data-part={k} value={k} className="wide:px-6">{name}</TabsTrigger>)}</TabsList>
-          {parts.length > 2 && <div className="wide:hidden"><NativeSelect id="part" aria-label={title} value={part} onChange={(e) => onPart(e.target.value as K)}>{parts.map(([k, name]) => <NativeSelectOption key={k} value={k}>{name}</NativeSelectOption>)}</NativeSelect></div>}
+          {parts.length > 2 && <div className="wide:hidden"><Dropdown id="part" label={title} value={part} items={parts} onChange={onPart} /></div>}
         </div>
         {tools}
         </div>

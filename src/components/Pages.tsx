@@ -42,7 +42,7 @@ function useTurning(box: RefObject<HTMLElement | null>, turn: (d: 1 | -1) => voi
     let x = 0, y = 0
     const key = (e: KeyboardEvent) => {
       const d = e.key === 'PageDown' ? 1 : e.key === 'PageUp' ? -1 : 0, open = [...document.querySelectorAll(OPEN)].at(-1)
-      if (!d || (open && !open.contains(el))) return
+      if (!d || document.querySelector('[role=listbox]') || (open && !open.contains(el))) return
       e.preventDefault(); now.current(d)
     }
     const down = (e: TouchEvent) => { x = e.touches[0].clientX; y = e.touches[0].clientY }

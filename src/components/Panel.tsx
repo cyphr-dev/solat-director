@@ -1,11 +1,24 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Card, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
+import { useBackCloses } from '@/lib/back'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 
 export function Choice<V extends string>({ label, value, items, onChange }: { label: string; value: V | ''; items: [V, string][]; onChange: (v: V) => void }) {
   return <ToggleGroup type="single" variant="outline" spacing={2} aria-label={label} value={value} onValueChange={(v) => v && onChange(v as V)} className="flex-wrap">{items.map(([v, text]) => <ToggleGroupItem key={v} value={v}>{text}</ToggleGroupItem>)}</ToggleGroup>
+}
+/** The same as a list that opens, where there is no room for the options side by side. */
+export function Dropdown<V extends string>({ id, label, value, items, onChange }: { id: string; /** when no Label points to it */ label?: string; value: V; items: [V, string][]; onChange: (v: V) => void }) {
+  const [open, setOpen] = useState(false)
+  useBackCloses(open, () => setOpen(false))
+  return (
+    <Select open={open} onOpenChange={setOpen} value={value} onValueChange={(v) => onChange(v as V)} dir={document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr'}>
+      <SelectTrigger id={id} aria-label={label}><SelectValue /></SelectTrigger>
+      <SelectContent>{items.map(([v, text]) => <SelectItem key={v} value={v}>{text}</SelectItem>)}</SelectContent>
+    </Select>
+  )
 }
 export const Check = ({ id, on, set, children }: { id: string; on: boolean; set: (v: boolean) => void; children: ReactNode }) => <Label htmlFor={id} className="min-h-11 justify-between gap-4 font-normal"><span className="min-w-0">{children}</span><Switch id={id} checked={on} onCheckedChange={set} /></Label>
 /** A group of settings. It may go on in the next column or on the next page, but no single setting is split. */

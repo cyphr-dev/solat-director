@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, Leave } from '@/components/ui/dialog'
-import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Slider } from '@/components/ui/slider'
 import { CameraTest } from '@/components/CameraTest'
 import { Flow } from '@/components/Pages'
-import { Check, Choice, H, Note, Panel } from '@/components/Panel'
+import { Check, Choice, Dropdown, H, Note, Panel } from '@/components/Panel'
 import type { SetSettings, Settings } from '@/lib/settings'
 import type { T } from '@/lib/i18n'
 
@@ -29,7 +28,7 @@ export function SettingsDialog({ s, set, t, onClose }: { s: Settings; set: SetSe
               <H>{t('screen')}</H>
               <div className="max-tall:hidden"><Choice label={t('screen')} value={String(s.rot) as `${Settings['rot']}`} items={turns} onChange={turn} /></div>
               {/* a list takes less height, which keeps the note on the same page on a low display */}
-              <div className="tall:hidden"><NativeSelect aria-label={t('screen')} value={s.rot} onChange={(e) => turn(e.target.value)}>{turns.map(([v, name]) => <NativeSelectOption key={v} value={v}>{name}</NativeSelectOption>)}</NativeSelect></div>
+              <div className="tall:hidden"><Dropdown id="turned" label={t('screen')} value={String(s.rot) as `${Settings['rot']}`} items={turns} onChange={turn} /></div>
               <Note>{t('screenNote')}</Note>
             </div>
           </Panel>

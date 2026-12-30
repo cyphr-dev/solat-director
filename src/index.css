@@ -45,8 +45,9 @@
 :root[data-contrast][data-look='light'] { --w0: #fff; --w1: #fff; --w2: #fff; --edge: #000; --f1: #fff; --g: #fff; --card: #fff; --ink: #000; --soft: #000; --line: #000; --field: #000; --muted: #fff; --accent: #000; --accent-ink: #fff; --cue: #ffd60a; --cue-ink: #000; --cue-edge: #000; }
 :root[data-contrast]:not([data-look='light']) { --pg: #000; --pg-ink: #fff; --pg-say: #fff; --pg-soft: #fff; --pg-no: #ffe600; --pg-tr: #ffe600; --pg-mean: #fff; --pg-line: transparent; --pg-fill: #fff; --pg-card: #000; --pg-edge: #fff; --pg-item: #000; }
 :root[data-contrast][data-look='light'] { --pg: #fff; --pg-ink: #000; --pg-say: #000; --pg-soft: #000; --pg-no: #00429e; --pg-tr: #00429e; --pg-mean: #000; --pg-line: transparent; --pg-fill: #000; --pg-card: #fff; --pg-edge: #000; --pg-item: #fff; }
-:root[data-contrast] :is([data-slot='toggle-group-item'], [data-slot='button'], [data-slot='tabs-list'], [data-slot='badge'], [data-slot='dialog-content'], [data-slot='popover-content'], [data-surah-card]) { border: 2px solid var(--ink); }
-:root[data-contrast] :is([data-variant='outline'], [data-variant='secondary'], [data-slot='input'], [data-slot='native-select']):not([data-slot='badge'], [data-slot='toggle-group-item'], [data-slot='item'], :hover) { background-color: var(--g); color: var(--ink); }
+:root[data-contrast] :is([data-slot='toggle-group-item'], [data-slot='button'], [data-slot='select-trigger'], [data-slot='select-content'], [data-slot='tabs-list'], [data-slot='badge'], [data-slot='dialog-content'], [data-slot='popover-content'], [data-surah-card]) { border: 2px solid var(--ink); }
+:root[data-contrast] :is([data-variant='outline'], [data-variant='secondary'], [data-slot='input'], [data-slot='select-trigger']):not([data-slot='badge'], [data-slot='toggle-group-item'], [data-slot='item'], :hover) { background-color: var(--g); color: var(--ink); }
+:root[data-contrast] [data-slot='select-item']:focus svg { color: inherit; }
 :root[data-contrast] button[data-slot='item']:is(:hover, [aria-pressed='true']) * { color: inherit; border-color: currentColor; }
 :root[data-contrast] [data-slot='tabs-trigger'][data-state='active'] { background: var(--ink); color: var(--g); }
 :root[data-contrast] [data-slot='switch'] { border-color: var(--ink); } :root[data-contrast] [data-slot='switch'][data-state='unchecked'] { background: var(--g); } :root[data-contrast] [data-slot='switch'][data-state='unchecked'] > span { background: var(--ink); }
@@ -82,7 +83,7 @@
 
 h1[tabindex='-1'] { outline: none; }
 /* moving with a D-pad: the button it is on has to show from across the room */
-:root[data-pad] :is(button, a, input, select, [role='slider']):focus { outline: 4px solid var(--ink) !important; outline-offset: 1px; box-shadow: 0 0 0 8px var(--cue) !important; }
+:root[data-pad] :is(button, a, input, [role='slider']):focus { outline: 4px solid var(--ink) !important; outline-offset: 1px; box-shadow: 0 0 0 8px var(--cue) !important; }
 :root[data-pad] [data-solat]:focus > div { box-shadow: none; }
 :root[data-pad] #pray button:focus { outline-color: var(--pg-ink) !important; }
 [data-editing] { box-shadow: inset 0 0 0 3px var(--cue) !important; }
