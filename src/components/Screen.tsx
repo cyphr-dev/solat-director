@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from 'react'
 import { ArrowLeftIcon, Undo2Icon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { NativeSelect } from '@/components/ui/native-select'
-import { Segmented } from '@/components/Panel'
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { AppMenu } from '@/components/AppMenu'
 import { Skyline } from '@/components/Hall'
 import type { Past } from '@/components/Pages'
@@ -28,27 +28,28 @@ export function Screen<K extends string>({ title, note, parts, part, onPart, onB
       <header data-row className="relative isolate shrink-0 overflow-hidden text-white">
         <Skyline masjid={TODAY} size="hidden tall:block left-1/2 w-40 wide:w-60 -translate-x-1/2" />
         <div className="on-sky mx-auto flex w-full max-w-[calc(1240px+8vw)] items-center gap-2 px-[max(10px,4vw)] py-1.5 tall:pt-4 tall:pb-15 wide:tall:pb-24">
-          <Button id="back" variant="ghost" size="icon" className="size-[clamp(44px,2.75rem,56px)]" aria-label={t('back')} title={t('back')} onClick={onBack}><ArrowLeftIcon className="size-6 rtl:rotate-180" /></Button>
+          <Button id="back" variant="ghost" size="icon-lg" className="hover:bg-white/15 hover:text-white dark:hover:bg-white/15" aria-label={t('back')} title={t('back')} onClick={onBack}><ArrowLeftIcon className="size-6 rtl:rotate-180" /></Button>
           <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3">
             <h1 tabIndex={-1} dir="auto" className="line-clamp-2 max-tall:line-clamp-1 font-title text-2xl leading-tight font-bold wrap-anywhere wide:text-4xl">{title}</h1>
             {note && <span className="max-wide:text-sm max-wide:max-tall:hidden">{note}</span>}
           </div>
           {/* beside the menu, where it covers nothing and moves nothing */}
-          {undo && <Button id="undo" autoFocus variant="secondary" className="me-1 min-h-[clamp(44px,2.75rem,56px)] shrink-0 px-3.5 shadow-lg animate-in fade-in-0 zoom-in-95 duration-200 wide:px-5" onClick={undo.run}><Undo2Icon aria-hidden="true" className="rtl:-scale-x-100" /><span className="short:max-wide:sr-only">{t('undo')}</span></Button>}
+          {undo && <Button id="undo" autoFocus variant="secondary" className="me-1 min-h-[clamp(44px,2.75rem,56px)] shadow-lg animate-in fade-in-0 zoom-in-95 duration-200" onClick={undo.run}><Undo2Icon aria-hidden="true" className="rtl:-scale-x-100" /><span className="short:max-wide:sr-only">{t('undo')}</span></Button>}
           <AppMenu s={s} set={set} t={t} />
         </div>
       </header>
-      <div className="mx-auto flex min-h-0 w-full max-w-[calc(1240px+8vw)] flex-1 flex-col gap-3 px-[max(12px,4vw)] py-3 tall:gap-5 tall:pt-5">
+      {/* `manual`: with a D-pad, a part opens on OK, not as the arrows pass over its name */}
+      <Tabs value={part} onValueChange={(v) => onPart(v as K)} activationMode="manual" dir={document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr'} className="mx-auto min-h-0 w-full max-w-[calc(1240px+8vw)] flex-1 gap-3 px-[max(12px,4vw)] py-3 tall:gap-5 tall:pt-5">
         <div className="flex shrink-0 flex-col gap-3 tall:gap-5 short:wide:flex-row short:wide:items-center short:wide:justify-center">
-        <nav data-row aria-label={title}>
-          <Segmented label={title} value={part} items={parts} onChange={onPart} className={cn('wide:mx-auto', parts.length > 2 && 'max-wide:hidden')} />
-          {parts.length > 2 && <div className="wide:hidden"><NativeSelect id="part" aria-label={title} value={part} onChange={(e) => onPart(e.target.value as K)}>{parts.map(([k, name]) => <option key={k} value={k}>{name}</option>)}</NativeSelect></div>}
-        </nav>
+        <div data-row>
+          <TabsList aria-label={title} className={cn('flex w-full wide:mx-auto wide:w-fit', parts.length > 2 && 'max-wide:hidden')}>{parts.map(([k, name]) => <TabsTrigger key={k} data-part={k} value={k} className="wide:px-6">{name}</TabsTrigger>)}</TabsList>
+          {parts.length > 2 && <div className="wide:hidden"><NativeSelect id="part" aria-label={title} value={part} onChange={(e) => onPart(e.target.value as K)}>{parts.map(([k, name]) => <NativeSelectOption key={k} value={k}>{name}</NativeSelectOption>)}</NativeSelect></div>}
+        </div>
         {tools}
         </div>
-        {children}
-      </div>
-      {bar && <div data-row className="shrink-0 border-t border-line bg-(--g)"><div className="mx-auto flex w-full max-w-[calc(1240px+8vw)] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-[max(12px,4vw)] py-2 tall:py-3">{bar}</div></div>}
+        <TabsContent value={part} className="flex min-h-0 flex-col gap-3 tall:gap-5">{children}</TabsContent>
+      </Tabs>
+      {bar && <div data-row className="shrink-0 border-t bg-(--g)"><div className="mx-auto flex w-full max-w-[calc(1240px+8vw)] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-[max(12px,4vw)] py-2 tall:py-3">{bar}</div></div>}
     </main>
   )
 }

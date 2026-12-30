@@ -2,6 +2,8 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { ChevronLeftIcon, ChevronRightIcon, MenuIcon } from 'lucide-react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
 import { Button } from '@/components/ui/button'
+import { Alert } from '@/components/ui/alert'
+import { Card } from '@/components/ui/card'
 import { Dialog, DialogClose, DialogOverlay, DialogTitle, dialogBox } from '@/components/ui/dialog'
 import { Check } from '@/components/Panel'
 import { Hall, Spot } from '@/components/Hall'
@@ -178,24 +180,24 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
         <p className="sr-only" role="status">{`${inRow && inRow + '. '}${t('rakaatN', { n: step.r })} ${t('ofN', { n: N })}. ${step.name}, ${step.sub}.${slide ? ` ${t('page', { a: slide, b: total! })}.` : ''}`}</p>
         <div id="deck">
           <aside id="info" aria-label={t('rakaat')}>
-            <div id="count" className="card" dir="ltr" role="group" aria-label={`${t('rakaatN', { n: step.r })} ${t('ofN', { n: N })}`}><span id="big">{step.r}<small>/{N}</small></span>
-              <button id="menu" ref={menuButton} aria-label={t('menu')} title={t('menu')} aria-haspopup="dialog" aria-expanded={menu} onClick={() => { refocus.current = false; setMenu(true) }}><MenuIcon aria-hidden="true" /></button>
-              <div><div>{t('rakaat')}</div>{inRow && <div id="set">{inRow}</div>}<div id="dots">{Array.from({ length: N }, (_, k) => <i key={k} className={step.done || k + 1 < step.r ? 'on' : k + 1 === step.r ? 'now' : ''} />)}</div></div></div>
-            <div id="pos" className="card">
+            <Card id="count" className="card" dir="ltr" role="group" aria-label={`${t('rakaatN', { n: step.r })} ${t('ofN', { n: N })}`}><span id="big">{step.r}<small>/{N}</small></span>
+              <Button id="menu" variant="outline" size="icon" ref={menuButton} aria-label={t('menu')} title={t('menu')} aria-haspopup="dialog" aria-expanded={menu} onClick={() => { refocus.current = false; setMenu(true) }}><MenuIcon aria-hidden="true" /></Button>
+              <div><div>{t('rakaat')}</div>{inRow && <div id="set">{inRow}</div>}<div id="dots">{Array.from({ length: N }, (_, k) => <i key={k} className={step.done || k + 1 < step.r ? 'on' : k + 1 === step.r ? 'now' : ''} />)}</div></div></Card>
+            <Card id="pos" className="card">
               <Spot pose={step.pose} />
               <div><h1 tabIndex={-1}>{step.name}</h1><span>{step.sub}</span>
                 <p id="say">{step.units && step.move ? <>{t('asMove')} <em lang="ar-Latn">Allāhu akbar</em>{step.times && <> · <em>{t('times', { n: step.times })}</em></>}</> : step.times ? <em className="tabular-nums">{counting ? <bdi dir="ltr">{Math.min(said, step.times)} / {step.times}</bdi> : t('times', { n: step.times })}</em> : null}</p>
               </div>
-            </div>
-            <div id="foot" className="card">
+            </Card>
+            <Card id="foot" className="card">
               <div id="pager" dir="ltr">
-                {!s.bigButtons && <button aria-label={t('back')} title={t('back')} onClick={back}><ChevronLeftIcon aria-hidden="true" /></button>}
+                {!s.bigButtons && <Button variant="outline" size="icon" aria-label={t('back')} title={t('back')} onClick={back}><ChevronLeftIcon aria-hidden="true" /></Button>}
                 <span id="slide" className="tabular-nums" aria-label={slide ? t('page', { a: slide, b: total! }) : undefined}>{slide ? `${slide} / ${total}` : ''}</span>
-                {!s.bigButtons && <button aria-label={t('next')} title={t('next')} onClick={next}><ChevronRightIcon aria-hidden="true" /></button>}
+                {!s.bigButtons && <Button variant="outline" size="icon" aria-label={t('next')} title={t('next')} onClick={next}><ChevronRightIcon aria-hidden="true" /></Button>}
               </div>
               {s.camera && <span id="eye" className={eye.on ? 'on' : ''}>{eye.text}</span>}
               <ScaleButtons scale={s.scale} set={set} t={t} />
-            </div>
+            </Card>
           </aside>
           <main id="main" ref={main}>
             <div id="text" ref={text}>{slides.map((x) => { const p = { className: `slide ${x.hall ? 'hall' : ''} ${x.role} ${x.dir}`, 'aria-hidden': x.role === 'out' }; return x.hall ? <div key={x.key} {...p}>{x.hall}</div> : <div key={x.key} {...p} dangerouslySetInnerHTML={{ __html: x.html }} /> })}</div>
@@ -215,9 +217,9 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
               <DialogClose label={t('close')} />
             </DialogPrimitive.Content></div>
           </Dialog>
-          {s.bigButtons && <nav id="nav" aria-label={t('moves')}><button onClick={back}>{t('back')}</button><button className="go" onClick={next}>{step.done ? t('end') : t('next')}</button><button onClick={onEnd}>{t('end')}</button></nav>}
+          {s.bigButtons && <nav id="nav" aria-label={t('moves')}><Button variant="outline" onClick={back}>{t('back')}</Button><Button className="go" onClick={next}>{step.done ? t('end') : t('next')}</Button><Button variant="outline" onClick={onEnd}>{t('end')}</Button></nav>}
         </div>
-        {warn && <div id="warn" role="alert">{warn}</div>}
+        {warn && <Alert id="warn">{warn}</Alert>}
       </div>
     </div>
   )

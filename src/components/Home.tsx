@@ -58,7 +58,7 @@ export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings
         header={<header className="flex items-center justify-between gap-2.5 px-[max(12px,4vw)] wide:gap-4 pt-2 tall:pt-5">
           <div className="min-w-min flex-1 leading-tight"><h1 tabIndex={-1} dir="ltr" className="text-xl font-bold wide:text-2xl">Solat Director</h1><p className="text-sm max-tall:hidden">{TODAY.name}</p></div>
           <div className="flex min-w-0 items-center gap-2 wide:gap-3">
-            <Button id="start" className="min-w-0 shrink px-3 leading-tight wide:px-8 wide:text-lg" onClick={onStart}>{t('start')}</Button>
+            <Button id="start" size="lg" className="min-h-[clamp(44px,2.75rem,56px)] min-w-0 shrink px-3 text-base wide:px-8 wide:text-lg" onClick={onStart}>{t('start')}</Button>
             <AppMenu s={s} set={set} t={t} />
           </div>
         </header>}

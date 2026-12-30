@@ -157,7 +157,7 @@ export function SolatDoor({ id: solat }: { id: string }) {
   const [ref, { w, h }] = useSize<HTMLDivElement>(), id = useId(), a = arch(w / 2, w / 2 - 2.5, Math.min(h * .44, w * .9), 3, h - 2), sun = SUN[solat], low = horizon(h), k = Math.min(w, h * .85)
   return (
     <div ref={ref} aria-hidden="true" className="absolute inset-0 -z-10 rounded-t-[45%] group-hover:brightness-115 group-focus-visible:ring-[3px] group-focus-visible:ring-ring">
-      {w > 0 && <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} className="block">
+      {w > 0 && <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} className="block size-full">
         <defs><linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1"><Sky at={[0, .4, .72, .8]} /></linearGradient><clipPath id={`${id}c`}><path d={a} /></clipPath></defs>
         <g clipPath={`url(#${id}c)`}>
           <rect width={w} height={h} fill={`url(#${id}s)`} /><Stars w={w} h={h * .5} n={Math.round(w / 8)} seed={solat.length * 31 + 232} />

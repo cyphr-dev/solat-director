@@ -24,7 +24,7 @@ export function Dialog({ open: asked = true, ...props }: React.ComponentProps<ty
 
 const MOVE = 'duration-200 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0'
 /** The look of every dialog, also used by the menu of the solat screen, which is placed inside its turned screen. */
-export const dialogBox = cn('rounded-[.625rem] border border-line bg-popover text-popover-foreground shadow-lg outline-none data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95', MOVE)
+export const dialogBox = cn('rounded-lg border bg-popover text-popover-foreground shadow-lg outline-none data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95', MOVE)
 
 export function DialogOverlay({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Overlay>) {
   return <DialogPrimitive.Overlay data-slot="dialog-overlay" className={cn('fixed inset-0 z-50 bg-black/50', MOVE, className)} {...props} />
@@ -58,5 +58,5 @@ export function DialogTitle({ className, ...props }: React.ComponentProps<typeof
   return <DialogPrimitive.Title data-slot="dialog-title" className={cn('hyphens-auto wrap-anywhere text-lg leading-tight font-semibold', className)} {...props} />
 }
 export function DialogDescription({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Description>) {
-  return <DialogPrimitive.Description data-slot="dialog-description" className={cn('text-sm leading-normal text-soft', className)} {...props} />
+  return <DialogPrimitive.Description data-slot="dialog-description" className={cn('text-sm leading-normal text-muted-foreground', className)} {...props} />
 }

@@ -16,11 +16,11 @@ interface Shared { t: T; /** where the page buttons go, when not under the page 
 
 /** Back, the page number and Next. */
 export function PageButtons({ page, count, turn, past, t }: { page: number; count: number; turn: (d: 1 | -1) => void; past?: Past; t: T }) {
-  const size = 'size-[clamp(44px,2.75rem,56px)] border border-line bg-card', Arrow = { [-1]: ChevronLeftIcon, 1: ChevronRightIcon }
+  const Arrow = { [-1]: ChevronLeftIcon, 1: ChevronRightIcon }
   const step = (d: 1 | -1, id: string) => {
     const end = d < 0 ? page === 0 : page >= count - 1, to = end ? past?.[d]?.name : undefined, name = t(d < 0 ? 'back' : 'next'), I = Arrow[d]
     return (
-      <Button data-turn={id} data-more={!end || undefined} variant="ghost" size="icon" className={cn(size, to && 'wide:w-auto wide:px-3.5')} aria-label={to ? `${name}: ${to}` : name} title={to ?? name} disabled={end && !to} onClick={() => turn(d)}>
+      <Button data-turn={id} data-more={!end || undefined} variant="outline" size="icon-lg" className={cn(to && 'wide:w-auto wide:px-3.5')} aria-label={to ? `${name}: ${to}` : name} title={to ?? name} disabled={end && !to} onClick={() => turn(d)}>
         {to && d > 0 && <span className="max-wide:hidden">{to}</span>}<I aria-hidden="true" className="rtl:-scale-x-100" />{to && d < 0 && <span className="max-wide:hidden">{to}</span>}
       </Button>
     )
@@ -84,7 +84,7 @@ export function Tiles<X>({ items, minW, minH, maxCols = 9, fill, side, gap = .75
       <div className={cn('grid min-h-0 flex-1 content-start', beside && 'mx-12')} style={{ gap: g, gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridAutoRows: cell.h }}>
         {h > 0 && items.slice(page * per, (page + 1) * per).map((x, i) => render(x, page * per + i, cell))}
       </div>
-      {beside && ([-1, 1] as const).map((d) => <Button key={d} variant="ghost" size="icon" className={cn('absolute top-1/2 size-11 -translate-y-1/2 focus-visible:ring-white', d < 0 ? 'start-0' : 'end-0')} aria-label={`${t(d < 0 ? 'back' : 'next')}, ${t('page', { a: page + 1, b: count })}`} disabled={d < 0 ? !page : page === count - 1} onClick={() => turn(d)}>{d < 0 ? <ChevronLeftIcon aria-hidden="true" className="rtl:-scale-x-100" /> : <ChevronRightIcon aria-hidden="true" className="rtl:-scale-x-100" />}</Button>)}
+      {beside && ([-1, 1] as const).map((d) => <Button key={d} variant="ghost" size="icon" className={cn('absolute top-1/2 -translate-y-1/2', d < 0 ? 'start-0' : 'end-0')} aria-label={`${t(d < 0 ? 'back' : 'next')}, ${t('page', { a: page + 1, b: count })}`} disabled={d < 0 ? !page : page === count - 1} onClick={() => turn(d)}>{d < 0 ? <ChevronLeftIcon aria-hidden="true" className="rtl:-scale-x-100" /> : <ChevronRightIcon aria-hidden="true" className="rtl:-scale-x-100" />}</Button>)}
       {paged && !beside && <Foot ref={footer} slot={slot} buttons={(count > 1 || past) && <PageButtons page={page} count={count} turn={turn} past={past} t={t} />} />}
     </div>
   )

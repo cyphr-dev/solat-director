@@ -32,7 +32,7 @@ export function SettingsDialog({ s, set, t, onClose }: { s: Settings; set: SetSe
             <Check id="timed" on={s.timed} set={(timed) => set({ timed })}>{t('timed')}</Check>
             {s.timed && <div><p>{t('pace', { n: s.pace })}</p><Slider aria-label={t('pace', { n: s.pace })} min={15} max={110} step={5} value={[s.pace]} onValueChange={([pace]) => set({ pace })} /></div>}
             <ul className="mt-3 text-[.95rem]">
-              {[[t('next'), `${t('click')}, →, Space, Page Down`], [t('back'), `${t('rightClick')}, ←, Page Up`], [t('menu'), '↑, ↓'], [t('end'), 'Esc']].map(([a, b]) => <li key={a} className="flex justify-between gap-4 border-t border-line py-2"><span>{a}</span><span className="text-end">{b}</span></li>)}
+              {[[t('next'), `${t('click')}, →, Space, Page Down`], [t('back'), `${t('rightClick')}, ←, Page Up`], [t('menu'), '↑, ↓'], [t('end'), 'Esc']].map(([a, b]) => <li key={a} className="flex justify-between gap-4 border-t border-border py-2"><span>{a}</span><span className="text-end">{b}</span></li>)}
             </ul>
             <div><Note>{t('keysNote')}</Note><Note>{t('touchNote')}</Note></div>
           </Panel>

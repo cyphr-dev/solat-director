@@ -1,5 +1,7 @@
 import { PlusIcon, RefreshCwIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@/components/ui/item'
 import { useSize } from '@/components/Hall'
 import { rem, Tiles } from '@/components/Pages'
 import { pickLabel, seconds, surahOf, type Part, type Pick } from '@/lib/solat'
@@ -16,11 +18,11 @@ function time(sec: number, lang: string) {
 function Surah({ p, w, pace, lang, onPick, t }: { p: Pick; w: number; pace: number; lang: string; onPick: () => void; t: T }) {
   const u = rem(), swap = w > 15 * u
   return (
-    <button data-surah-card onClick={onPick} className="group flex min-w-0 cursor-pointer items-center gap-2 overflow-hidden rounded-xl bg-foreground/7 px-3 text-start leading-tight outline-none hover:bg-foreground/12 focus-visible:ring-[3px] focus-visible:ring-ring">
-      <span className="min-w-0 flex-1"><span className="line-clamp-1 font-bold">{pickLabel(p)}</span><span className="line-clamp-1 text-sm text-soft">{t('ayat', { n: p.b - p.a + 1 })} · {time(seconds(p, pace), lang)}</span></span>
+    <Item asChild variant="muted" size="sm" className="min-w-0 flex-nowrap gap-2 overflow-hidden bg-muted px-3 py-0"><button data-surah-card onClick={onPick}>
+      <ItemContent className="min-w-0 gap-0"><ItemTitle className="line-clamp-1">{pickLabel(p)}</ItemTitle><ItemDescription className="line-clamp-1">{t('ayat', { n: p.b - p.a + 1 })} · {time(seconds(p, pace), lang)}</ItemDescription></ItemContent>
       {w > 22 * u && <span lang="ar" aria-hidden="true" className="shrink-0 font-quran text-2xl/[1.6]">{surahOf(p.s).ar}</span>}
-      <span className={cn(swap ? 'flex shrink-0 items-center gap-1.5 rounded-full bg-foreground/10 px-3 py-1 text-sm font-bold group-hover:bg-foreground/18' : 'sr-only')}><RefreshCwIcon aria-hidden="true" className="size-3.5" />{t('swap')}</span>
-    </button>
+      <ItemActions className={swap ? undefined : 'sr-only'}><Badge variant="outline"><RefreshCwIcon aria-hidden="true" />{t('swap')}</Badge></ItemActions>
+    </button></Item>
   )
 }
 
@@ -36,19 +38,19 @@ interface List { pace: number; lang: string; t: T }
 function Row({ picks, r, w, h, of, pace, lang, onPick, t }: List & { picks: Pick[]; r: number; w: number; h: number; of?: string; onPick: (j: number) => void }) {
   const u = rem(), cols = Math.floor((w / u - (w < 30 * u ? 7.2 : 13)) / 7.35), fits = cols * Math.floor((h / u - .3) / 2.95) >= picks.length // else one at a time, so that its name can be read
   const name = t('rakaatN', { n: r + 1 }), full = of ? `${of}, ${name}` : name
-  const title = <><Arch n={r + 1} on={!!picks.length} /><span className={cn('min-w-[5.4rem] shrink-0 text-lg font-bold', w < 30 * u && (picks.length || of) && 'sr-only')}>{name}</span></>
-  const row = 'flex min-w-0 items-center gap-2.5 rounded-2xl border border-line'
+  const title = <><Arch n={r + 1} on={!!picks.length} /><span className={cn('min-w-[5.4rem] shrink-0 text-lg font-semibold', w < 30 * u && (picks.length || of) && 'sr-only')}>{name}</span></>
+  const row = 'min-w-0 flex-nowrap gap-2.5'
   return picks.length ? (
-    <div data-rakaat={r + 1} data-row role="group" aria-label={full} className={cn(row, 'items-stretch bg-card p-1 ps-2.5')}>
+    <Item variant="outline" data-rakaat={r + 1} data-row role="group" aria-label={full} className={cn(row, 'items-stretch bg-card p-1 ps-2.5')}>
       <span className="flex items-center gap-2.5" aria-hidden="true">{title}</span>
       <Tiles t={t} fill side items={picks} minW={fits ? 7 : 99} minH={2.6} gap={.35} render={(p, j, { w }) => <Surah key={j} p={p} w={w} pace={pace} lang={lang} t={t} onPick={() => onPick(j)} />} />
       <Button data-add={r + 1} variant="ghost" size="icon" className="h-auto min-h-11 self-stretch" aria-label={`${t('addSurah')}, ${full}`} title={t('addSurah')} onClick={() => onPick(picks.length)}><PlusIcon aria-hidden="true" /></Button>
-    </div>
+    </Item>
   ) : (
-    <button data-rakaat={r + 1} data-row data-add={r + 1} aria-label={of && `${t('addSurah')}, ${full}`} onClick={() => onPick(0)} className={cn(row, 'cursor-pointer py-1 ps-2.5 pe-1 text-start leading-tight outline-none hover:bg-foreground/6 focus-visible:ring-[3px] focus-visible:ring-ring')}>
-      {title}<span className="min-w-0 flex-1 text-soft">{t('only', { s: surahOf(1).name })}</span>
+    <Item asChild variant="outline" className={cn(row, 'py-1 ps-2.5 pe-1')}><button data-rakaat={r + 1} data-row data-add={r + 1} aria-label={of && `${t('addSurah')}, ${full}`} onClick={() => onPick(0)}>
+      {title}<span className="min-w-0 flex-1 text-muted-foreground">{t('only', { s: surahOf(1).name })}</span>
       {w > 26 * u ? <span className="text-sm">{t('addSurah')}</span> : <span className="sr-only">{t('addSurah')}</span>}<span className="grid size-11 shrink-0 place-content-center"><PlusIcon aria-hidden="true" className="size-5" /></span>
-    </button>
+    </button></Item>
   )
 }
 
@@ -76,7 +78,7 @@ export function SeriesList({ parts, onPick, slot, ...list }: List & { parts: Par
       const name = t('solatN', { n: k + 1 }), each = Math.min(4.5 * u, (h - (head + .4 * (rows.length - 1)) * u) / rows.length)
       return (
         <section key={`${k}-${from}`} data-set={k + 1} aria-label={name} className="flex min-w-0 flex-col">
-          <h2 className="flex shrink-0 items-center gap-2 px-1 text-lg font-bold" style={{ height: `${head}rem` }}>{name}{x.solat && <span className="font-sans text-base font-normal text-soft">{t(x.solat)}</span>}</h2>
+          <h2 className="flex shrink-0 items-center gap-2 px-1 text-lg font-bold" style={{ height: `${head}rem` }}>{name}{x.solat && <span className="font-sans text-base font-normal text-muted-foreground">{t(x.solat)}</span>}</h2>
           <div className="grid gap-[.4rem]" style={{ gridAutoRows: each }}>{rows.map((picks, i) => <Row key={i} picks={picks} r={from + i} w={w} h={each} of={name} {...list} onPick={(j) => onPick(k, from + i, j)} />)}</div>
         </section>
       )

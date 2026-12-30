@@ -3,9 +3,11 @@ import { LocateFixedIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Check } from '@/components/Panel'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Alert } from '@/components/ui/alert'
+import { Item, ItemContent, ItemDescription, ItemTitle } from '@/components/ui/item'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { NativeSelect } from '@/components/ui/native-select'
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import type { SetSettings, Settings } from '@/lib/settings'
 import type { T } from '@/lib/i18n'
 import { Tiles } from '@/components/Pages'
@@ -89,13 +91,13 @@ export function PlaceDialog({ s, set, t, onClose }: { s: Settings; set: SetSetti
       <DialogContent closeLabel={t('close')} described={key.length < 2} className={cn('[&_label]:shrink-0', key.length > 1 && 'h-[min(100dvh-24px,40rem)]')}>
         <DialogHeader><DialogTitle>{t('place')}</DialogTitle>{key.length < 2 && <DialogDescription>{t('timesNote')}</DialogDescription>}</DialogHeader>
         <Button variant="outline" onClick={here}><LocateFixedIcon aria-hidden="true" />{t('useHere')}</Button>
-        {fail && <p role="alert" className="font-bold">{t('locFail')}</p>}
+        {fail && <Alert className="block">{t('locFail')}</Alert>}
         <Input id="city" type="search" autoComplete="off" placeholder={t('findCity')} aria-label={t('findCity')} value={q} onChange={(e) => setQ(e.target.value)} />
-        {key.length > 1 ? hits.length || !cities.length ? <Tiles items={hits} minW={15} minH={3.4} gap={.3} reset={key} t={t} render={(c) => <button key={c.join()} data-city onClick={() => { set({ place: { name: c[0], lat: c[3], lng: c[4], tz: c[5] } }); onClose() }} className="flex min-w-0 cursor-pointer flex-col justify-center rounded-xl px-3 text-start leading-tight outline-none hover:bg-foreground/10 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset"><span className="line-clamp-1 font-bold">{c[0]}</span><span className="line-clamp-1 text-sm text-soft">{[c[1], c[2]].filter(Boolean).join(', ')}</span></button>} /> : <p className="flex-1" role="status">{t('noCity')}</p> : <>
+        {key.length > 1 ? hits.length || !cities.length ? <Tiles items={hits} minW={15} minH={3.4} gap={.3} reset={key} t={t} render={(c) => <Item key={c.join()} asChild size="sm" className="min-w-0 flex-nowrap px-3 py-0"><button data-city onClick={() => { set({ place: { name: c[0], lat: c[3], lng: c[4], tz: c[5] } }); onClose() }}><ItemContent className="min-w-0 gap-0"><ItemTitle className="line-clamp-1">{c[0]}</ItemTitle><ItemDescription className="line-clamp-1">{[c[1], c[2]].filter(Boolean).join(', ')}</ItemDescription></ItemContent></button></Item>} /> : <p className="flex-1" role="status">{t('noCity')}</p> : <>
         <Label htmlFor="method" className="flex-col items-start gap-1.5">{t('method')}
           <NativeSelect id="method" value={s.method} onChange={(e) => set({ method: e.target.value })}>
-            <option value="">{t('auto')}{s.place ? `: ${METHODS.find((m) => m.id === autoMethod(s.place!.tz))!.name}` : ''}</option>
-            {METHODS.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+            <NativeSelectOption value="">{t('auto')}{s.place ? `: ${METHODS.find((m) => m.id === autoMethod(s.place!.tz))!.name}` : ''}</NativeSelectOption>
+            {METHODS.map((m) => <NativeSelectOption key={m.id} value={m.id}>{m.name}</NativeSelectOption>)}
           </NativeSelect>
         </Label>
         <Check id="hanafi" on={s.hanafi} set={(hanafi) => set({ hanafi })}>{t('hanafi')}</Check>

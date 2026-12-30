@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { BookmarkPlusIcon, CopyIcon, HistoryIcon, PencilIcon, PlayIcon, ShuffleIcon, SparklesIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Alert } from '@/components/ui/alert'
 import { Leave } from '@/components/ui/dialog'
 import { Body } from '@/components/Figure'
 import { NewSolat } from '@/components/NewSolat'
@@ -44,14 +45,14 @@ export function Planner({ s, set, t, onBegin, onBack, busy, failed }: { s: Setti
 
   return (
     <Screen title={name} note={planNote(now, t)} parts={PARTS.map((k) => [k, t(k)])} part={part} onPart={open} onBack={onBack} s={s} set={set} t={t} undo={undo} tools={part === 'rakaat' && <div data-row role="group" aria-label={t('surahsOnly')} className="flex shrink-0 justify-center gap-2 max-wide:gap-1.5">
-          {quick.map(([k, Icon, run]) => <Button key={k} id={k} variant="outline" className="shrink rounded-full px-4 text-sm leading-tight max-wide:flex-1 max-wide:gap-1.5 max-wide:px-2.5 max-wide:max-tall:px-1 max-wide:max-tall:py-1 max-wide:max-tall:text-xs" onClick={run}><Icon aria-hidden="true" className="size-4 max-wide:hidden" />{t(k)}</Button>)}
+          {quick.map(([k, Icon, run]) => <Button key={k} id={k} variant="outline" className="shrink text-sm max-wide:flex-1 max-wide:gap-1.5 max-wide:has-[>svg]:px-2 max-wide:max-tall:has-[>svg]:px-1 max-wide:max-tall:py-1 max-wide:max-tall:text-xs" onClick={run}><Icon aria-hidden="true" className="size-4 max-wide:hidden" />{t(k)}</Button>)}
         </div>} bar={<>
-      {now.id ? <Button id="edit" variant="outline" className="px-4" onClick={() => setEditing(true)}><PencilIcon aria-hidden="true" /><span className="max-wide:max-tall:sr-only">{t('edit')}</span></Button>
-        : <Button id="savePreset" variant="outline" className="shrink px-4 leading-tight max-wide:max-w-[48%] max-wide:px-3 max-wide:text-sm" onClick={() => setSaving(true)}><BookmarkPlusIcon aria-hidden="true" /><span className="max-wide:max-tall:sr-only">{t('savePlan')}</span></Button>}
+      {now.id ? <Button id="edit" variant="outline" onClick={() => setEditing(true)}><PencilIcon aria-hidden="true" /><span className="max-wide:max-tall:sr-only">{t('edit')}</span></Button>
+        : <Button id="savePreset" variant="outline" className="shrink max-wide:max-w-[48%] max-wide:px-3 max-wide:text-sm" onClick={() => setSaving(true)}><BookmarkPlusIcon aria-hidden="true" /><span className="max-wide:max-tall:sr-only">{t('savePlan')}</span></Button>}
       <div ref={setPages} className="flex justify-center empty:hidden max-wide:order-first max-wide:basis-full" />
-      <Button id="begin" size="lg" className="shrink px-5 leading-tight max-wide:min-h-12 max-wide:flex-1 wide:min-w-56 short:min-h-11" onClick={onBegin} disabled={busy}><PlayIcon aria-hidden="true" className="fill-current rtl:-scale-x-100" />{busy ? t('loading') : t('begin', { s: name })}</Button>
+      <Button id="begin" size="lg" className="shrink max-wide:min-h-12 max-wide:flex-1 wide:min-w-56 short:min-h-11" onClick={onBegin} disabled={busy}><PlayIcon aria-hidden="true" className="fill-current rtl:-scale-x-100" />{busy ? t('loading') : t('begin', { s: name })}</Button>
     </>}>
-      {failed && <p role="alert" className="rounded-xl bg-primary px-4 py-2 font-bold text-primary-foreground">{t('loadFail')}</p>}
+      {failed && <Alert className="block font-medium">{t('loadFail')}</Alert>}
       {part === 'rakaat' && (row ? <SeriesList key={now.id} parts={parts} pace={s.pace} lang={document.documentElement.lang} t={t} onPick={(k, r, j) => setPicking({ k, r, j })} slot={slot} />
         : <RakaatList key={now.id || now.solat} plan={parts[0].rows} pace={s.pace} lang={document.documentElement.lang} t={t} onPick={(r, j) => setPicking({ k: 0, r, j })} slot={slot} />)}
       {part === 'readings' && <Flow t={t} slot={slot} minW={19}>
