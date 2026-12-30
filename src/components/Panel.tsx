@@ -10,7 +10,7 @@ export function Choice<V extends string>({ label, value, items, onChange }: { la
 export const Check = ({ id, on, set, children }: { id: string; on: boolean; set: (v: boolean) => void; children: ReactNode }) => <Label htmlFor={id} className="min-h-11 justify-between gap-4 font-normal"><span className="min-w-0">{children}</span><Switch id={id} checked={on} onCheckedChange={set} /></Label>
 /** A group of settings. It may go on in the next column or on the next page, but no single setting is split. */
 export const Panel = ({ title, children }: { title?: string; children: ReactNode }) => (
-  <Card className="mb-4 block box-decoration-clone px-5 py-4 [&>*]:break-inside-avoid">
+  <Card className="mb-4 block box-decoration-clone px-5 py-4 short:px-3 short:py-2 [&>*]:break-inside-avoid">
     {title && <CardTitle className="mb-2.5 break-after-avoid font-title text-2xl leading-tight"><h2>{title}</h2></CardTitle>}{children}
   </Card>
 )
