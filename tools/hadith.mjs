@@ -1,0 +1,39 @@
+// Writes src/data/hadith.json: the home page hadith, with every translation HadeethEnc.com has published in one of the app's languages.
+// Its terms: nothing changed, added or left out; the source named; the version number given. So each hadith is shown whole, narrator included.
+// Run `node tools/hadith.mjs` again to bring in newer versions.
+import { readFile, writeFile } from 'node:fs/promises'
+
+const SITE = 'https://hadeethenc.com'
+/** HadeethEnc's number for each hadith, and where it stands in the book. Short ones, because they fill the home page. Every language has its own round of those published in it; Malay has the fewest. */
+const PICKS = [[5382, 'Sahih Muslim 482'], [4968, 'Sahih al-Bukhari 528'], [3591, 'Sahih Muslim 233'], [65000, 'Sahih Muslim 16'], [4198, 'Sahih al-Bukhari 574'], [65053, 'Sahih Muslim 802'], [3567, 'Jami‘ at-Tirmidhi 3383'], [3588, 'Sunan an-Nasa’i 5']]
+/** The app's language code, where HadeethEnc uses another. */
+const CODES = { 'zh-Hans': 'zh', 'fa-AF': 'prs', fil: 'tl', ckb: 'ku', tw: 'ak' }
+
+async function get(url, options) {
+  for (let i = 1; ; i++) {
+    try { const r = await fetch(url, options); if (r.status >= 400) throw new Error(`${r.status} ${url}`); return r } catch (e) { if (i === 4) throw e; await new Promise((r) => setTimeout(r, i * 2000)) }
+  }
+}
+const one = async (id, code) => (await get(`${SITE}/api/v1/hadeeths/one/?language=${code}&id=${id}`)).json()
+const tidy = (s) => s.replace(/\s+/g, ' ').trim() // line breaks and double spaces only
+
+const langs = JSON.parse(await readFile('src/data/languages.json', 'utf8')).map((l) => l.code), hadith = [], used = new Set()
+for (const [id, src] of PICKS) {
+  const en = await one(id, 'en'), mean = {}
+  for (const lang of langs) {
+    const code = CODES[lang] ?? lang
+    if (!en.translations.includes(code)) continue
+    const x = await one(id, code)
+    if (!x.hadeeth || String(x.id) !== String(id)) throw new Error(`${id} ${code}: no text`)
+    mean[lang] = tidy(x.hadeeth); used.add(lang)
+  }
+  hadith.push({ id, src, ar: tidy(en.hadeeth_ar), mean })
+  console.log(src, Object.keys(mean).length, 'languages')
+}
+const versions = {}
+for (const lang of langs.filter((l) => used.has(l))) {
+  const to = (await get(`${SITE}/en/browse/download/${CODES[lang] ?? lang}/csv`, { redirect: 'manual' })).headers.get('location')
+  versions[lang] = to?.match(/-v([\d.]+)\.csv$/)?.[1]
+  if (!versions[lang]) throw new Error(`${lang}: no version`)
+}
+await writeFile('src/data/hadith.json', JSON.stringify({ versions, hadith }, null, 1) + '\n')

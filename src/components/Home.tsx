@@ -4,45 +4,47 @@ import { AppMenu } from '@/components/AppMenu'
 import { Hall, useSize } from '@/components/Hall'
 import { PageButtons } from '@/components/Pages'
 import { NowSolat, TimesList, useTimes } from '@/components/SolatTimes'
-import hadith from '@/data/hadith.json'
+import { hadithOf } from '@/lib/hadith'
 import { OPEN } from '@/lib/back'
 import { cn } from '@/lib/utils'
 import type { SetSettings, Settings } from '@/lib/settings'
-import { menuLang, type T } from '@/lib/i18n'
+import { isRtl, menuLang, type T } from '@/lib/i18n'
 
-/** Ways to fit the display, tried in this order: the size of the hadith, and whether the solat times go on a page of their own. The last two also give the lattice less room. */
-const FITS: [size: number, split: boolean][] = [[1, false], [.85, false], [.72, false], [1, true], [.85, true], [.7, true], [.6, true], [.6, true], [.5, true]]
+/** Ways to fit the display, tried in this order: the size of the hadith, whether the solat times go on a page of their own, and whether the meaning does too. The last three also give the lattice less room. */
+const FITS: [size: number, split: boolean, halves?: boolean][] = [[1, false], [.85, false], [.72, false], [1, true], [.85, true], [1, true, true], [.85, true, true], [.7, true, true], [.7, true, true], [.6, true, true], [.5, true, true]]
 
 export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings; set: SetSettings; t: T; onStart: () => void; unfinished: { name: string; r: number } | null; onResume: () => void }) {
   const [box, { w, h }] = useSize<HTMLElement>(), times = useTimes(s, set), lang = menuLang(s.lang)
   const now = new Date(), day = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 864e5) // one hadith a day, changing at local midnight
-  const { ar, src, mean } = hadith[day % hadith.length], means = mean as Record<string, string>
-  const said = means[s.lang] ? s.lang : s.lang.startsWith('zh') ? 'zh' : 'en'
+  const { ar, src, text, said } = hadithOf(s.lang, day)
 
   const [page, setPage] = useState(0), [fonts, setFonts] = useState(false), key = [w, h, s.scale, s.lang, day, !!times.got, !!unfinished, fonts].join()
-  const [fit, setFit] = useState({ key, n: 0, done: false }), [size, split] = FITS[fit.n], [three, setThree] = useState(false), pages = !split ? 1 : three ? 3 : 2, at = Math.min(page, pages - 1)
+  const [fit, setFit] = useState({ key, n: 0, done: false, part: 0 }), [size, split, halves] = FITS[fit.n], [three, setThree] = useState(false)
+  const words = halves ? 2 : 1, pages = !split || !times.got ? words : words + (three ? 2 : 1), at = fit.done ? Math.min(page, pages - 1) : fit.part
   useEffect(() => { document.fonts.ready.then(() => setFonts(true)) }, [])
   const tries = useRef(0)
   useLayoutEffect(() => {
-    if (fit.key !== key) { setFit({ key, n: 0, done: false }); setPage(0); setThree(false); return }
-    if (!w || (fit.done && (at === 0 || three))) return
+    if (fit.key !== key) { setFit({ key, n: 0, done: false, part: 0 }); setPage(0); setThree(false); return }
+    if (!w || (fit.done && (at < words || three))) return
     let id = 0
     const look = () => { // two frames later, once the arch has settled around the words
       const hall = box.current!.firstElementChild!
-      const over = hall.scrollHeight > hall.clientHeight + 1
+      const over = hall.scrollHeight > hall.clientHeight + 1 || !fit.done && size === .72 && Math.min(w, h) < 600 // too small to read on a phone
       if (fit.done) { if (over) setThree(true) } // the solat now and the times each get a page
-      else if (over && fit.n < FITS.length - 1) setFit({ key, n: fit.n + 1, done: false }); else setFit({ key, n: fit.n, done: true })
+      else if (over && fit.n < FITS.length - 1) setFit({ key, n: fit.n + 1, done: false, part: 0 })
+      else if (fit.part < words - 1) setFit({ ...fit, part: fit.part + 1 }) // the meaning has to fit as well
+      else setFit({ ...fit, done: true })
     }
     tries.current = requestAnimationFrame(() => { id = requestAnimationFrame(look) })
     return () => { cancelAnimationFrame(tries.current); cancelAnimationFrame(id) }
-  }, [fit, key, w, box, at, three])
+  }, [fit, key, w, h, size, box, at, words, three])
 
   const long = ar.length, of = (a: string, b: string, c: string) => ({ fontSize: `calc(${long < 45 ? a : long < 130 ? b : c} * ${size})` })
   const verse = useMemo(() => <>
-    <p lang="ar" dir="rtl" className="on-sky font-[Amiri] leading-[1.7] text-balance" style={of('clamp(2.9rem, 6.4vw, 5.75rem)', 'clamp(1.8rem, 3.75vw, 3.4rem)', 'clamp(1.25rem, 2.2vw, 2rem)')}>{ar}</p>
-    <p lang={said} className="on-sky mt-1.5 font-title leading-snug text-balance" style={of('clamp(1.3rem, 2.1vw, 1.9rem)', 'clamp(1.1rem, 1.7vw, 1.5rem)', 'clamp(1rem, 1.35vw, 1.2rem)')}>{means[said]}</p>
-    <p className="on-sky mt-1.5 text-balance" style={{ fontSize: `${.875 * Math.max(.7, size)}rem` }}>{src}{said !== 'en' && ` · ${t('aiMeaning')}`}</p>
-  </>, [ar, src, means, said, size, t]) // eslint-disable-line
+    {!(halves && at) && <p lang="ar" dir="rtl" className="on-sky font-[Amiri] leading-[1.7] text-balance" style={of('clamp(2.9rem, 6.4vw, 5.75rem)', 'clamp(1.8rem, 3.75vw, 3.4rem)', 'clamp(1.25rem, 2.2vw, 2rem)')}>{ar}</p>}
+    {!(halves && !at) && <p lang={said} dir={isRtl(said) ? 'rtl' : 'ltr'} className="on-sky mt-1.5 font-title leading-snug text-balance" style={of('clamp(1.3rem, 2.1vw, 1.9rem)', 'clamp(1.1rem, 1.7vw, 1.5rem)', 'clamp(1rem, 1.35vw, 1.2rem)')}>{text}</p>}
+    <p className="on-sky mt-1.5 text-balance" style={{ fontSize: `${.875 * Math.max(.7, size)}rem` }}>{src} · <bdi>HadeethEnc.com</bdi></p>
+  </>, [ar, src, text, said, size, halves, at > 0]) // eslint-disable-line
   const turn = (d: 1 | -1) => setPage((p) => Math.min(pages - 1, Math.max(0, p + d)))
   const flip = useRef(turn); flip.current = turn
   useEffect(() => {
@@ -53,7 +55,7 @@ export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings
   }, [split])
   return (
     <main ref={box} className={cn('flex h-dvh flex-col overflow-hidden', !fit.done && 'invisible')}>
-      <Hall className={cn('casts z-10 min-h-0 flex-1', fit.done && fit.n === FITS.length - 1 && 'overflow-y-auto')} room={fit.n > 0 && at > 0 || fit.n >= FITS.length - 2 ? 'min-h-4' : 'min-h-[clamp(.5rem,5dvh,5rem)]'}
+      <Hall className={cn('casts z-10 min-h-0 flex-1', fit.done && fit.n === FITS.length - 1 && 'overflow-y-auto')} room={fit.n > 0 && at >= words || fit.n >= FITS.length - 3 ? 'min-h-4' : 'min-h-[clamp(.5rem,5dvh,5rem)]'}
         header={<header className="flex items-center justify-between gap-2.5 px-[max(12px,4vw)] wide:gap-4 pt-2 tall:pt-5">
           <div className="min-w-min flex-1 leading-tight"><h1 tabIndex={-1} dir="ltr" className="text-xl font-bold rtl:text-right wide:text-2xl">Solat Director</h1><p className="text-sm max-tall:hidden">{s.place?.name}</p></div>
           <div className="flex min-w-0 items-center gap-2 wide:gap-3">
@@ -61,16 +63,16 @@ export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings
             <AppMenu s={s} set={set} t={t} />
           </div>
         </header>}
-        sky={at === 0 || !times.got ? verse : at === 1 ? <NowSolat s={s} t={t} lang={lang} times={times} tall stack={h > w} /> : <h2 className="on-sky text-lg font-bold">{t('solatTimes')}</h2>}
+        sky={at < words || !times.got ? verse : at === words ? <NowSolat s={s} t={t} lang={lang} times={times} tall stack={h > w} /> : <h2 className="on-sky text-lg font-bold">{t('solatTimes')}</h2>}
         floor={<div className="mx-auto grid w-full max-w-[calc(1240px+8vw)] flex-[1_0_auto] content-evenly justify-items-center gap-2 px-[max(12px,4vw)] pt-1 pb-2 text-center tall:gap-4 tall:pt-[min(1rem,1.6dvh)] tall:pb-[min(1.5rem,2dvh)] wide:tall:min-h-[17dvh]">
           {!split && times.got && <NowSolat s={s} t={t} lang={lang} times={times} stack={h > w} />}
-          {(split && times.got || unfinished) && <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-            {split && times.got && <PageButtons page={at} count={pages} turn={turn} t={t} />}
+          {(pages > 1 || unfinished) && <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            {pages > 1 && <PageButtons page={at} count={pages} turn={turn} t={t} />}
             {unfinished && <Button id="resume" variant="secondary" size={split ? 'default' : 'lg'} onClick={onResume}>{t('resume', { s: `${unfinished.name}, ${t('rakaatN', { n: unfinished.r })}` })}</Button>}
           </div>}
         </div>} />
       {/* the hall lies on top of this strip and casts its shadow on it */}
-      {times.got && (!split || at === pages - 1) && <div id="times" className="shrink-0 bg-(--strip) pt-2 pb-2 text-(--strip-ink) wide:pb-3 tall:wide:pt-7 tall:wide:pb-8"><TimesList s={s} t={t} lang={lang} times={times} /></div>}
+      {times.got && (!split || at === pages - 1 && fit.done) && <div id="times" className="shrink-0 bg-(--strip) pt-2 pb-2 text-(--strip-ink) wide:pb-3 tall:wide:pt-7 tall:wide:pb-8"><TimesList s={s} t={t} lang={lang} times={times} /></div>}
     </main>
   )
 }

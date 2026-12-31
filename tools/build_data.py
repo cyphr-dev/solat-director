@@ -3,7 +3,7 @@ published source between a first and a last word, and the build stops if the sou
 Usage: python3 build_data.py <quran-json chapters/en dir> <dir of hadith and quran editions> <project dir>
 Editions come from github.com/fawazahmed0/hadith-api and quran-api, and from the npm package quran-json."""
 import json,re,sys
-from meanings import KEYS,M,EDITIONS,FATIHAH,H as HADITH,AFTER,AFTER_KEYS
+from meanings import KEYS,M,EDITIONS,FATIHAH,AFTER,AFTER_KEYS
 QJ,H,ROOT=sys.argv[1:4]; OUT=ROOT+'/public'
 MARK='[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u08d0-\u08ff\u0640\u200e\u200f]'
 def bare(s): return re.sub('[إأآٱ]','ا',re.sub(MARK,'',s)).replace('ی','ي').replace('ى','ي')
@@ -68,20 +68,6 @@ for (k,_),ar,tr,cite in zip(AFTER_KEYS,[
   'Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ‘alā kulli shay’in qadīr','Allāhumma a‘innī ‘alā dhikrika wa shukrika wa ḥusni ‘ibādatik'],
   ['Sahih Muslim 591']*2+['Sahih al-Bukhari 843']*3+['Sahih Muslim 597','Sunan Abi Dawud 1522']):
     i=[x for x,_ in AFTER_KEYS].index(k); R[k]=dict(ar=[ar],tr=[tr],mean={l:[v[i]] for l,v in AFTER.items()},src=cite); print(k,ar)
-# Hadith for the home page: Arabic and English cut from the published books
-HAD=[('muslim',1083,'اقرب ما يكون','الدعاء','The nearest a servant','supplication','Sahih Muslim 482'),
- ('bukhari',528,'ارايتم لو','الخطايا','"If there was a river','evil deeds','Sahih al-Bukhari 528'),
- ('bukhari',527,'سالت النبي','وقتها','I asked the Prophet','fixed times."','Sahih al-Bukhari 527'),
- ('bukhari',631,'وصلوا كما','اصلي','Pray as you','me praying','Sahih al-Bukhari 631'),
- ('muslim',534,'والصلاة نور','نور','prayer is a light','light','Sahih Muslim 223')]
-hadith=[]
-for i,(b,n,f,l,ef,el,cite) in enumerate(HAD):
-    e=next(h['text'] for h in json.load(open(f'{H}/eng-{b}.json'))['hadiths'] if h['hadithnumber']==n)
-    x=e.index(ef); y=e.index(el,x)+len(el); en=e[x:y]; en=en[0].upper()+en[1:]
-    if en[-1] not in '."': en+='.'
-    if en.count('"')%2: en+='"'
-    ar=src(b,n,f,l); ar=ar[2:] if ar.startswith('وَ') else ar
-    hadith.append(dict(ar=ar.strip('ـ '),src=cite,mean=dict(en=en,**{k:v[i] for k,v in HADITH.items()}))); print(cite,ar,en,sep='\n   ')
 # Quran text: Khaled Hosny's edition (made for the Amiri Quran font), checked against quran-json
 def norm(s):
     s=re.sub('[^\u0621-\u063a\u0641-\u064a\u0671]','',re.sub(MARK,'',s.replace('ی','ي').replace('ى','ي')))
@@ -128,4 +114,4 @@ for ed,code,name in EDITIONS:
     rep=sum(a==b for a,b in zip(rows,rows[1:])); emp=sum(not r for r in rows)
     if rep>60 or emp: print('  ',name,'repeated',rep,'empty',emp)
 dump=lambda f,o:open(f'{ROOT}/src/data/{f}.json','w').write(json.dumps(o,ensure_ascii=False,indent=1))
-dump('readings',R); dump('hadith',hadith); dump('surahs',[dict(n=a,ar=b,name=c,count=d,words=e) for a,b,c,d,e in idx]); dump('languages',langs)
+dump('readings',R); dump('surahs',[dict(n=a,ar=b,name=c,count=d,words=e) for a,b,c,d,e in idx]); dump('languages',langs)

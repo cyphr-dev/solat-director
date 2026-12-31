@@ -31,6 +31,7 @@ npm run dev
 | Sky colours for each solat | `src/index.css` |
 | Calculation methods for solat times | `src/lib/times.ts` |
 | The Behind the scenes window | `src/components/About.tsx`, `src/data/about.json` |
+| Hadith on the home page | `tools/hadith.mjs`, which writes `src/data/hadith.json` |
 | Meanings of the readings other than surahs | `tools/meanings.py`, then `tools/build_data.py` |
 | Which translation a language uses | `tools/editions.json` and `src/data/languages.json` |
 
@@ -41,8 +42,9 @@ Arabic text is never typed by hand. `tools/build_data.py` cuts it out of publish
 The app lists every source, translator and tool under Behind the scenes.
 
 - Quran text and most translations: [quran-api](https://github.com/fawazahmed0/quran-api), which collects them from [Tanzil](https://tanzil.net), [QuranEnc](https://quranenc.com) and other publishers.
-- Hadith: [hadith-api](https://github.com/fawazahmed0/hadith-api). Transliteration: [quran-json](https://github.com/risan/quran-json) (CC BY 4.0).
-- The translations belong to their translators and publishers. They aren't stored in this repository, and the setup step fetches them. Tanzil offers them for non-commercial use, and QuranEnc asks for its text to stay unchanged and credited. Keep to those terms if you publish your own copy.
+- Home page hadith: [HadeethEnc](https://hadeethenc.com), whole and unchanged. Its terms allow republishing with the source and version named, so `src/data/hadith.json` holds them.
+- Arabic of the solat readings: [hadith-api](https://github.com/fawazahmed0/hadith-api). Transliteration: [quran-json](https://github.com/risan/quran-json) (CC BY 4.0).
+- The translations belong to their translators and publishers. The surah translations aren't stored in this repository, and the setup step fetches them. Tanzil offers them for non-commercial use, and QuranEnc asks for its text to stay unchanged and credited. Keep to those terms if you publish your own copy.
 - Meanings of the readings other than surahs were written by AI and still need checking by people who know each language.
 
 Built with love by [cyphrlabs](https://cyphr.my), with help from Claude, by Anthropic.
