@@ -198,5 +198,22 @@
  "afterLast": "Son namazdan sonra",
  "afterEach": "Her namazdan sonra",
  "fewer": "Azalt",
- "more": "Artır"
+ "more": "Artır",
+ "others": "Diğer namazlar",
+ "jumaat": "Cuma",
+ "dhuha": "Duha (Kuşluk)",
+ "tahajjud": "Teheccüd",
+ "hajat": "Hacet",
+ "istikharah": "İstihare",
+ "taubat": "Tövbe",
+ "masjid": "Tahiyyetü’l-Mescid",
+ "beforeS": "{s} öncesi",
+ "afterS": "{s} sonrası",
+ "nFard": "Niyet: Yüce Allah için, kıbleye dönerek, vaktinde, {n} rekât {s} namazının farzını kılmaya.",
+ "nJumaat": "Niyet: Yüce Allah için, kıbleye dönerek, vaktinde, imama uyarak, {n} rekât {s} namazının farzını kılmaya.",
+ "nQasar": "Niyet: Yüce Allah için, kıbleye dönerek, kısaltarak, {n} rekât {s} namazının farzını kılmaya.",
+ "nSunnah": "Niyet: Yüce Allah için {n} rekât sünnet olan {s} namazını kılmaya.",
+ "nWitir3": "Niyet: Yüce Allah için, kıbleye dönerek, vaktinde, {n} rekât sünnet olan {s} namazını kılmaya.",
+ "nBefore": "Niyet: Yüce Allah için {s} namazından önceki {n} rekât sünneti kılmaya.",
+ "nAfter": "Niyet: Yüce Allah için {s} namazından sonraki {n} rekât sünneti kılmaya."
 }

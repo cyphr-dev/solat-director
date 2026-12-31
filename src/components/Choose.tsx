@@ -9,7 +9,7 @@ import { NewSolat } from '@/components/NewSolat'
 import { rem, Tiles } from '@/components/Pages'
 import { Screen, useParts } from '@/components/Screen'
 import { cn } from '@/lib/utils'
-import { pickLabel, planName, planNote, planPicks, SOLAT, surahOf, type Plan, type SolatId } from '@/lib/solat'
+import { pickLabel, planName, planNote, planPicks, OTHERS, SOLAT, solatName, surahOf, type Plan, type SolatId } from '@/lib/solat'
 import { recentPlan, removePreset, savePreset, type SetSettings, type Settings } from '@/lib/settings'
 import { useTimes } from '@/components/SolatTimes'
 import { useUndo } from '@/lib/undo'
@@ -31,21 +31,21 @@ function Card({ plan, note, label, kind, onOpen, onRemove, t }: { plan: Plan; no
 }
 
 /** The way in to one of the usual solat, the five daily ones each under its own sky. The one whose time it is, or else the next one, has a tag below its Arabic name. */
-function Door({ id, ar, r, tag, h, onOpen, t }: { id: SolatId; ar?: string; r: number; tag?: 'nowTag' | 'nextTag'; h: number; onOpen: () => void; t: T }) {
+function Door({ id, ar, sky, r, tag, h, onOpen, t }: { id: SolatId; ar?: string; sky?: SolatId; r: number; tag?: 'nowTag' | 'nextTag'; h: number; onOpen: () => void; t: T }) {
   return (
-    <Button variant="ghost" data-solat={id} data-sky={ar && id} data-lit={tag} aria-current={tag === 'nowTag' || undefined} onClick={onOpen} className={cn('group relative isolate h-full min-w-0 flex-col justify-start gap-0 border-0! px-1 pt-0 pb-3 font-normal text-white hover:bg-transparent hover:text-white focus-visible:ring-0 dark:hover:bg-transparent', tag && '[--door:var(--cue)] [--door-w:5]')}>
-      <SolatDoor id={id} />
+    <Button variant="ghost" data-solat={id} data-sky={sky ?? (ar && id)} data-lit={tag} aria-current={tag === 'nowTag' || undefined} onClick={onOpen} className={cn('group relative isolate h-full min-w-0 flex-col justify-start gap-0 border-0! px-1 pt-0 pb-3 font-normal text-white hover:bg-transparent hover:text-white focus-visible:ring-0 dark:hover:bg-transparent', tag && '[--door:var(--cue)] [--door-w:5]')}>
+      <SolatDoor id={sky ?? id} />
       {ar && h > (tag ? 11 : 9.5) * rem() && <span lang="ar" aria-hidden="true" className={cn('on-sky absolute font-[Amiri]', h > 14 * rem() ? 'text-4xl/[1.4]' : 'text-2xl/[1.4]')} style={id === 'maghrib' ? { top: '14%' } : { bottom: Math.max(h - horizon(h) + h * .03, tag ? 6.1 * rem() : 0) }}>{ar}</span>}
       <span className="mt-auto flex w-full flex-col items-center leading-tight">
         {tag && <Badge className="mb-1.5">{t(tag)}</Badge>}
-        <span className="max-w-full font-title text-base font-bold wrap-anywhere hyphens-auto wide:text-lg">{t(id)}</span><span className="text-sm">{r} {t('rakaat')}</span>
+        <span className="max-w-full font-title text-base font-bold wrap-anywhere hyphens-auto wide:text-lg">{solatName(id, t)}</span><span className="text-sm">{r} {t('rakaat')}</span>
       </span>
     </Button>
   )
 }
 
 const NEW = [['one', 'custom', PlusIcon], ['row', 'row', ListPlusIcon]] as const
-const PARTS = ['usual', 'mine', 'recent'] as const
+const PARTS = ['usual', 'others', 'mine', 'recent'] as const
 export type ChoosePart = (typeof PARTS)[number]
 
 /** Choose what to pray: one of the usual solat, one the user made, or one begun before. */
@@ -59,7 +59,11 @@ export function Choose({ s, set, t, start, onPart, onPlan, onBack }: { s: Settin
   const tiles = { t, past, last }
   return (
     <Screen title={t('choose')} parts={PARTS.map((k) => [k, t(k)])} part={part} onPart={open} onBack={onBack} s={s} set={set} t={t} undo={undo}>
-      {part === 'usual' && <Tiles key="usual" {...tiles} fill items={SOLAT} at={Math.max(0, SOLAT.findIndex((x) => x.id === turn?.id))} minW={6.4} minH={7.5} maxCols={4} render={(x, _, { h }) => <Door key={x.id} id={x.id} ar={x.ar} r={x.r} h={h} tag={x.id === turn?.id ? (turn.on ? 'nowTag' : 'nextTag') : undefined} onOpen={() => leave({ solat: x.id, preset: '' })} t={t} />} />}
+      {part === 'usual' && <Tiles key="usual" {...tiles} fill items={SOLAT} at={Math.max(0, SOLAT.findIndex((x) => x.id === turn?.id))} minW={6.4} minH={7.5} maxCols={4} render={(x, _, { h }) => <Door key={x.id} id={x.id} ar={x.ar} sky={x.sky} r={x.r} h={h} tag={x.id === turn?.id ? (turn.on ? 'nowTag' : 'nextTag') : undefined} onOpen={() => leave({ solat: x.id, preset: '' })} t={t} />} />}
+      {part === 'others' && <Tiles key="others" {...tiles} fill items={OTHERS} minW={9.5} minH={4.75} maxCols={4} render={(x) => (
+        <Item key={x.id} asChild variant="outline" className="size-full flex-col flex-nowrap items-start justify-center gap-0 overflow-hidden bg-card px-4 py-1.5 leading-snug shadow-xs"><button data-solat={x.id} onClick={() => leave({ solat: x.id, preset: '' })}>
+          <span className="line-clamp-2 w-full text-start font-title text-base/tight font-bold wrap-anywhere hyphens-auto wide:text-lg/tight">{solatName(x.id, t)}</span><span className="text-sm text-muted-foreground">{x.r} {t('rakaat')}</span>
+        </button></Item>)} />}
       {part === 'mine' && <>
         {!s.presets.length && <p className="mx-auto max-w-[60ch] leading-relaxed">{t('noMine')}</p>}
         <Tiles key="mine" {...tiles} items={[null, ...s.presets]} minW={16} minH={8.5} maxCols={4} render={(p) => (p

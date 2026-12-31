@@ -198,5 +198,22 @@
  "afterLast": "Après la dernière prière",
  "afterEach": "Après chaque prière",
  "fewer": "Moins",
- "more": "Plus"
+ "more": "Plus",
+ "others": "Autres prières",
+ "jumaat": "Joumou‘a",
+ "dhuha": "Doha",
+ "tahajjud": "Tahajjoud",
+ "hajat": "Haja",
+ "istikharah": "Istikhara",
+ "taubat": "Tawba",
+ "masjid": "Tahiyat al-Masjid",
+ "beforeS": "Avant {s}",
+ "afterS": "Après {s}",
+ "nFard": "Intention : je prie la prière obligatoire de {s}, {n} rakaa, face à la qibla, en son temps, pour Allah le Très-Haut.",
+ "nJumaat": "Intention : je prie la prière obligatoire de {s}, {n} rakaa, face à la qibla, en son temps, derrière un imam, pour Allah le Très-Haut.",
+ "nQasar": "Intention : je prie la prière obligatoire de {s}, {n} rakaa, face à la qibla, raccourcie, pour Allah le Très-Haut.",
+ "nSunnah": "Intention : je prie la sunna de {s}, {n} rakaa, pour Allah le Très-Haut.",
+ "nWitir3": "Intention : je prie la sunna de {s}, {n} rakaa, face à la qibla, en son temps, pour Allah le Très-Haut.",
+ "nBefore": "Intention : je prie la sunna avant {s}, {n} rakaa, pour Allah le Très-Haut.",
+ "nAfter": "Intention : je prie la sunna après {s}, {n} rakaa, pour Allah le Très-Haut."
 }

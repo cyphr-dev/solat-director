@@ -50,11 +50,11 @@ function Fitted({ scale, children }: { scale: number; children: ReactNode }) {
     if (!w || fit.done) return
     let id = requestAnimationFrame(() => { id = requestAnimationFrame(() => { // once the arch has settled around the words
       const el = box.current!.firstElementChild!
-      setFit({ key, n: el.scrollHeight > el.clientHeight + 1 && fit.n < 9 ? fit.n + 1 : fit.n, done: el.scrollHeight <= el.clientHeight + 1 || fit.n >= 9 })
+      setFit({ key, n: el.scrollHeight > el.clientHeight + 1 && fit.n < 10 ? fit.n + 1 : fit.n, done: el.scrollHeight <= el.clientHeight + 1 || fit.n >= 10 })
     }) })
     return () => cancelAnimationFrame(id)
   }, [fit, key, w, box])
-  return <div ref={box} data-tight={fit.n > 8 || undefined} style={{ '--fit': 1 - Math.min(8, fit.n) * .07 } as React.CSSProperties}>{children}</div>
+  return <div ref={box} data-tight={fit.n > 9 ? 'very' : fit.n > 8 ? 'yes' : undefined} style={{ '--fit': 1 - Math.min(8, fit.n) * .07 } as React.CSSProperties}>{children}</div>
 }
 
 export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; at0: RefObject<{ i: number; p: number }>; s: Settings; set: SetSettings; t: T; onEnd: () => void }) {
@@ -112,9 +112,10 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
     return (
       <Fitted scale={s.scale}><Hall className="h-full" room="min-h-[7cqh]" sky={step.done
         ? <><h2 className="on-sky" lang="ar-Latn">{step.sub}</h2><p className="on-sky">{step.name}</p></>
-        : <><h2 className="on-sky" dir="auto">{step.start}</h2><p className="on-sky">{inRow && <><b>{inRow}</b> · </>}{N} {t('rakaat')}</p><p lang="ar" className="on-sky">{u.ar}</p>
+        : <><h2 className="on-sky" dir="auto">{step.start}</h2><p className="count on-sky">{inRow && <><b>{inRow}</b> · </>}{N} {t('rakaat')}</p><p lang="ar" className="on-sky">{u.ar}</p>
           {(s.translit || s.meaning) && <p className="extra on-sky">{s.translit && <i lang="ar-Latn">{u.tr}</i>}{s.translit && s.meaning && u.mean && ' · '}{s.meaning && <span lang={step.lang}>{u.mean}</span>}</p>}</>}
-        floor={<div className="floor">{step.start && <><p>{step.say}</p><p className="extra">{t('f_hands')}</p></>}</div>} /></Fitted>
+        floor={<div className="floor">{step.start && <>{step.niat && <p lang="ar" dir="rtl" className="niat">{step.niat.ar}</p>}{step.niat && s.translit && <p lang="ar-Latn" dir="ltr" className="said"><i>{step.niat.tr}</i></p>}
+          {(s.meaning || !step.niat) && <p dir="auto" className="said">{step.say}</p>}<p className="extra">{t('f_hands')}</p></>}</div>} /></Fitted>
     )
   }, [step, N, inRow, t, s.translit, s.meaning, s.scale])
   const slides = useSlides(order, html, hall)

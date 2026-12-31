@@ -1,7 +1,8 @@
 import readings from '@/data/readings.json'
 import surahList from '@/data/surahs.json'
 import languageList from '@/data/languages.json'
-import type { T } from '@/lib/i18n'
+import niatList from '@/data/niat.json'
+import type { Key, T } from '@/lib/i18n'
 
 export interface Surah { n: number; ar: string; name: string; count: number; words: number }
 export interface Pick { s: number; a: number; b: number }
@@ -13,17 +14,36 @@ export const LANGUAGES = languageList as { code: string; name: string; by: strin
 const START = SURAHS.reduce<number[]>((at, s, i) => { at[s.n] = i ? at[s.n - 1] + SURAHS[i - 1].count : 0; return at }, [])
 export const surahOf = (n: number) => SURAHS[n - 1]
 
-export type SolatId = 'subuh' | 'zohor' | 'asar' | 'maghrib' | 'isyak' | 'sunat' | 'qasar' | 'witir'
-export const SOLAT: { id: SolatId; r: number; ar?: string; start: number[][] }[] = [
+type Daily = 'subuh' | 'zohor' | 'asar' | 'maghrib' | 'isyak'
+export type SolatId = Daily | 'jumaat' | 'sunat' | 'qasar' | 'witir' | 'terawih' | 'dhuha' | 'tahajjud' | 'hajat' | 'istikharah' | 'taubat' | 'masjid'
+  | `q_${'zohor' | 'asar' | 'isyak'}` | `b_${Daily}` | `a_${'zohor' | 'maghrib' | 'isyak'}`
+/** `ar` is written in the doorway of the daily ones. `sky` is the time of day a solat belongs to. */
+interface Solat { id: SolatId; r: number; ar?: string; start: number[][]; sky?: Daily }
+const two = (id: SolatId, sky?: Daily): Solat => ({ id, r: 2, start: [[109], [112]], sky })
+export const SOLAT: Solat[] = [
   { id: 'subuh', r: 2, ar: 'الفجر', start: [[93], [94]] },
   { id: 'zohor', r: 4, ar: 'الظهر', start: [[107], [108], [], []] },
   { id: 'asar', r: 4, ar: 'العصر', start: [[103], [105], [], []] },
   { id: 'maghrib', r: 3, ar: 'المغرب', start: [[109], [112], []] },
   { id: 'isyak', r: 4, ar: 'العشاء', start: [[95], [97], [], []] },
-  { id: 'sunat', r: 2, start: [[109], [112]] },
-  { id: 'qasar', r: 2, start: [[108], [112]] },
+  { id: 'jumaat', r: 2, start: [[87], [88]], sky: 'zohor' },
+  two('sunat'),
   { id: 'witir', r: 1, start: [[112, 113, 114]] },
 ]
+export const OTHERS: Solat[] = [
+  ...(['terawih', 'dhuha', 'tahajjud', 'hajat', 'istikharah', 'taubat', 'masjid'] as const).map((id) => two(id)),
+  two('b_subuh', 'subuh'), two('b_zohor', 'zohor'), two('a_zohor', 'zohor'), two('b_asar', 'asar'), two('b_maghrib', 'maghrib'), two('a_maghrib', 'maghrib'), two('b_isyak', 'isyak'), two('a_isyak', 'isyak'),
+  two('q_zohor', 'zohor'), two('q_asar', 'asar'), two('q_isyak', 'isyak'),
+]
+/** 'qasar' names no solat. It is no longer offered, but is kept for those who planned it before. */
+const ALL = [...SOLAT, ...OTHERS, two('qasar')]
+export const solatOf = (id: SolatId) => ALL.find((x) => x.id === id)!
+export const solatName = (id: SolatId, t: T): string => {
+  const [k, of] = id.split('_') as [string, Daily | undefined]
+  return !of ? t(id as Key) : k === 'q' ? `${t('qasar')} ${t(of)}` : t(k === 'b' ? 'beforeS' : 'afterS', { s: t(of) })
+}
+/** The niat of a solat prayed alone (Jumaat: behind an imam), as published. A solat without a published wording has none. */
+export const NIAT = niatList as Record<string, { ar: string; tr: string; say: string; src: string }>
 export const SHOWS = ['iftitah', 'fatihah', 'surah', 'ruku', 'sujud', 'tahiyat', 'doa', 'qunut'] as const
 export type Show = Record<(typeof SHOWS)[number], boolean>
 
@@ -85,7 +105,7 @@ export function randomSeries(p: Plan) {
 export const planPicks = (p: Plan) => partsOf(p).flatMap((x) => x.rows.flat())
 export const planNote = (p: Plan, t: T) => (p.series ? `${p.series.n} × ${p.series.r} ${t('rakaat')}${p.series.witir && ` + ${t('witir')} ${p.series.witir}`}` : `${p.r} ${t('rakaat')}`)
 export const MAX_RAKAAT = 4
-export const planName = (p: Plan, t: T) => p.name || t(p.solat!)
+export const planName = (p: Plan, t: T) => p.name || solatName(p.solat!, t)
 
 /** Readings after salam, in this order, for those who choose them. */
 export const AFTERS = ['istighfar', 'antas', 'kursi', 'tasbih', 'tahlil', 'quls', 'ainni', 'ayat'] as const
@@ -100,7 +120,7 @@ export const pickLabel = (p: Pick) => surahOf(p.s).name + (p.a === 1 && p.b === 
 export const seconds = (p: Pick, pace: number) => { const s = surahOf(p.s); return (s.words * (p.b - p.a + 1) / s.count / pace) * 60 }
 
 /** Short surahs for every rakaat that has one: the ones a usual solat starts with, or for a solat of one's own, one in each rakaat. */
-export const shortRows = (p: Plan): Pick[][] => (p.solat ? SOLAT.find((x) => x.id === p.solat)!.start : [[109], [112], [113], [114]].slice(0, p.r)).map((row) => row.map(whole))
+export const shortRows = (p: Plan): Pick[][] => (p.solat ? solatOf(p.solat).start : [[109], [112], [113], [114]].slice(0, p.r)).map((row) => row.map(whole))
 /** Other short surahs in the same places, in the order of the Quran and never the ones there now. */
 export function randomRows(p: Plan): Pick[][] {
   const now = new Set(p.rows.slice(0, p.r).flat().map((x) => x.s)), rows = shortRows(p), left = Array.from({ length: 22 }, (_, i) => 93 + i).filter((n) => !now.has(n))
@@ -119,7 +139,7 @@ export interface Step {
   units: Unit[] | null
   doa?: boolean; say?: string; move?: boolean; times?: number
   /** the first page: the solat's name and its niat */
-  start?: string; sujud?: 1 | 2; last?: boolean; salam?: 1 | -1; after?: boolean; done?: boolean
+  start?: string; niat?: { ar: string; tr: string }; sujud?: 1 | 2; last?: boolean; salam?: 1 | -1; after?: boolean; done?: boolean
   /** language the meaning is written in */
   lang: string
   /** rakaat in this solat, which solat it is, and how many there are in a row */
@@ -150,8 +170,11 @@ export async function buildSteps(o: { plan: Plan; lang: string; meaning: boolean
   const [bas] = await ayat({ s: 1, a: 1, b: 1 })
   for (const part of parts) {
     N = part.r; set++
+    // a series that has kept the name Terawih is Terawih
+    const id = part.solat ?? (plan.series && part.r === 2 && part.name === t('terawih') ? 'terawih' : null)
+    const niat = id ? NIAT[id === 'witir' ? `witir${N}` : id] : undefined, of = id?.split('_') as [string, Key?] | undefined
     const final = set === parts.length
-    add(1, 'takbir', t('p_takbir'), t('s_hands'), 'up', doa('takbir'), { doa: true, start: part.name || t(part.solat!), say: t('niat', { s: part.solat ? t(part.solat) : part.name, n: N }) })
+    add(1, 'takbir', t('p_takbir'), t('s_hands'), 'up', doa('takbir'), { doa: true, start: part.name || solatName(part.solat!, t), niat, say: t((niat?.say ?? 'niat') as Key, { s: niat && of ? t(of[1] ?? (of[0] as Key)) : part.solat ? solatName(part.solat, t) : part.name, n: N }) })
     if (W.iftitah) add(1, 'stand', t('p_iftitah'), t('s_standing'), 'up', doa('iftitah'), { doa: true })
     for (let r = 1; r <= N; r++) {
       const picks = W.surah ? part.rows[r - 1] : []

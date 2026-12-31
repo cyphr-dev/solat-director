@@ -198,5 +198,22 @@
  "afterLast": "Setelah salat terakhir",
  "afterEach": "Setelah setiap salat",
  "fewer": "Kurangi",
- "more": "Tambah"
+ "more": "Tambah",
+ "others": "Salat lain",
+ "jumaat": "Jumat",
+ "dhuha": "Duha",
+ "tahajjud": "Tahajud",
+ "hajat": "Hajat",
+ "istikharah": "Istikharah",
+ "taubat": "Tobat",
+ "masjid": "Tahiyatul Masjid",
+ "beforeS": "Qabliyah {s}",
+ "afterS": "Ba‘diyah {s}",
+ "nFard": "Niat: Aku salat fardu {s} {n} rakaat menghadap kiblat, tepat waktu, karena Allah Taala.",
+ "nJumaat": "Niat: Aku salat fardu {s} {n} rakaat menghadap kiblat, tepat waktu, sebagai makmum, karena Allah Taala.",
+ "nQasar": "Niat: Aku salat fardu {s} {n} rakaat menghadap kiblat, qasar, karena Allah Taala.",
+ "nSunnah": "Niat: Aku salat sunah {s} {n} rakaat karena Allah Taala.",
+ "nWitir3": "Niat: Aku salat sunah {s} {n} rakaat menghadap kiblat, tepat waktu, karena Allah Taala.",
+ "nBefore": "Niat: Aku salat sunah sebelum {s} {n} rakaat karena Allah Taala.",
+ "nAfter": "Niat: Aku salat sunah sesudah {s} {n} rakaat karena Allah Taala."
 }

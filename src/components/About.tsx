@@ -3,7 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Skyline } from '@/components/Hall'
 import { Flow } from '@/components/Pages'
 import about from '@/data/about.json'
-import { LANGUAGES, READINGS } from '@/lib/solat'
+import { LANGUAGES, NIAT, READINGS, solatName, type SolatId } from '@/lib/solat'
 import type { T } from '@/lib/i18n'
 
 const A = ({ href, children }: { href: string; children: ReactNode }) => <a href={href} target="_blank" rel="noreferrer" className="underline underline-offset-4 outline-none hover:no-underline focus-visible:ring-[3px] focus-visible:ring-ring">{children}</a>
@@ -48,6 +48,8 @@ export function About({ t, onClose }: { t: T; onClose: () => void }) {
         <p>{t('aboutNote')}</p><p>{t('aboutAI')}</p>
         <ul lang="en" dir="ltr" className={LIST}>
           {PARTS.map(([name, k]) => <li key={k}><bdi>{t(name)}</bdi>: {READINGS[k].src}</li>)}
+          <li>Niat before takbir: not from hadith. The niat itself is in the heart, and these are wordings taught to help it. They are for praying alone, except Jumaat, which is behind an imam. Their spelling and vowel marks are made alike here.
+            {' '}{Object.entries(NIAT).reduce<[string, string[]][]>((a, [k, x]) => { const name = k.startsWith('witir') ? `${t('witir')} ${k.slice(5)}` : solatName(k as SolatId, t), had = a.find(([src]) => src === x.src); if (had) had[1].push(name); else a.push([x.src, [name]]); return a }, []).map(([src, names]) => `${names.join(', ')}: ${src}.`).join(' ')}</li>
           <li>Home page hadith in English: M. Muhsin Khan (Sahih al-Bukhari), Abdul Hamid Siddiqui (Sahih Muslim).</li>
           <li>Collected in <A href="https://github.com/fawazahmed0/hadith-api">hadith-api</A> by Fawaz Ahmed.</li>
         </ul>

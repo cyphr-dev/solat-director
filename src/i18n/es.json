@@ -198,5 +198,22 @@
  "afterLast": "Después de la última oración",
  "afterEach": "Después de cada oración",
  "fewer": "Menos",
- "more": "Más"
+ "more": "Más",
+ "others": "Otras oraciones",
+ "jumaat": "Yumu‘a",
+ "dhuha": "Duha",
+ "tahajjud": "Tahayyud",
+ "hajat": "Hayá",
+ "istikharah": "Istijara",
+ "taubat": "Tawba",
+ "masjid": "Tahiyat al-Masyid",
+ "beforeS": "Antes de {s}",
+ "afterS": "Después de {s}",
+ "nFard": "Intención: rezo la oración obligatoria de {s}, {n} rakaas, hacia la alquibla, en su tiempo, por Alá el Altísimo.",
+ "nJumaat": "Intención: rezo la oración obligatoria de {s}, {n} rakaas, hacia la alquibla, en su tiempo, detrás de un imán, por Alá el Altísimo.",
+ "nQasar": "Intención: rezo la oración obligatoria de {s}, {n} rakaas, hacia la alquibla, acortada, por Alá el Altísimo.",
+ "nSunnah": "Intención: rezo la sunna de {s}, {n} rakaas, por Alá el Altísimo.",
+ "nWitir3": "Intención: rezo la sunna de {s}, {n} rakaas, hacia la alquibla, en su tiempo, por Alá el Altísimo.",
+ "nBefore": "Intención: rezo la sunna antes de {s}, {n} rakaas, por Alá el Altísimo.",
+ "nAfter": "Intención: rezo la sunna después de {s}, {n} rakaas, por Alá el Altísimo."
 }

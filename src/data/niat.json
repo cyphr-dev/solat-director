@@ -1,0 +1,164 @@
+{
+ "subuh": {
+  "ar": "أُصَلِّي فَرْضَ الصُّبْحِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī farḍaṣ-ṣubḥi rak‘atayni mustaqbilal-qiblati adā’an lillāhi ta‘ālā.",
+  "say": "nFard",
+  "src": "Shalat itu Indah dan Mudah, Pustaka Sidogiri"
+ },
+ "zohor": {
+  "ar": "أُصَلِّي فَرْضَ الظُّهْرِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī farḍaẓ-ẓuhri arba‘a raka‘ātin mustaqbilal-qiblati adā’an lillāhi ta‘ālā.",
+  "say": "nFard",
+  "src": "Shalat itu Indah dan Mudah, Pustaka Sidogiri"
+ },
+ "asar": {
+  "ar": "أُصَلِّي فَرْضَ الْعَصْرِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī farḍal-‘aṣri arba‘a raka‘ātin mustaqbilal-qiblati adā’an lillāhi ta‘ālā.",
+  "say": "nFard",
+  "src": "Shalat itu Indah dan Mudah, Pustaka Sidogiri"
+ },
+ "maghrib": {
+  "ar": "أُصَلِّي فَرْضَ الْمَغْرِبِ ثَلَاثَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī farḍal-maghribi thalātha raka‘ātin mustaqbilal-qiblati adā’an lillāhi ta‘ālā.",
+  "say": "nFard",
+  "src": "Shalat itu Indah dan Mudah, Pustaka Sidogiri"
+ },
+ "isyak": {
+  "ar": "أُصَلِّي فَرْضَ الْعِشَاءِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī farḍal-‘ishā’i arba‘a raka‘ātin mustaqbilal-qiblati adā’an lillāhi ta‘ālā.",
+  "say": "nFard",
+  "src": "Shalat itu Indah dan Mudah, Pustaka Sidogiri"
+ },
+ "jumaat": {
+  "ar": "أُصَلِّي فَرْضَ الْجُمْعَةِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً مَأْمُومًا لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī farḍal-jum‘ati rak‘atayni mustaqbilal-qiblati adā’an ma’mūman lillāhi ta‘ālā.",
+  "say": "nJumaat",
+  "src": "Buku Praktis Ibadah, Irwan and others"
+ },
+ "q_zohor": {
+  "ar": "أُصَلِّي فَرْضَ الظُّهْرِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ قَصْرًا لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī farḍaẓ-ẓuhri rak‘atayni mustaqbilal-qiblati qaṣran lillāhi ta‘ālā.",
+  "say": "nQasar",
+  "src": "Majelis Ulama Indonesia"
+ },
+ "q_asar": {
+  "ar": "أُصَلِّي فَرْضَ الْعَصْرِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ قَصْرًا لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī farḍal-‘aṣri rak‘atayni mustaqbilal-qiblati qaṣran lillāhi ta‘ālā.",
+  "say": "nQasar",
+  "src": "detikJogja, in the wording of Majelis Ulama Indonesia for Zohor"
+ },
+ "q_isyak": {
+  "ar": "أُصَلِّي فَرْضَ الْعِشَاءِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ قَصْرًا لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī farḍal-‘ishā’i rak‘atayni mustaqbilal-qiblati qaṣran lillāhi ta‘ālā.",
+  "say": "nQasar",
+  "src": "detikJogja, in the wording of Majelis Ulama Indonesia for Zohor"
+ },
+ "witir1": {
+  "ar": "أُصَلِّي سُنَّةَ الْوِتْرِ رَكْعَةً لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī sunnatal-witri rak‘atan lillāhi ta‘ālā.",
+  "say": "nSunnah",
+  "src": "JAKIM, published in Latin letters"
+ },
+ "witir2": {
+  "ar": "أُصَلِّي سُنَّةَ الْوِتْرِ رَكْعَتَيْنِ لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī sunnatal-witri rak‘atayni lillāhi ta‘ālā.",
+  "say": "nSunnah",
+  "src": "JAKIM, published in Latin letters"
+ },
+ "witir3": {
+  "ar": "أُصَلِّي سُنَّةَ الْوِتْرِ ثَلَاثَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī sunnatal-witri thalātha raka‘ātin mustaqbilal-qiblati adā’an lillāhi ta‘ālā.",
+  "say": "nWitir3",
+  "src": "detikEdu"
+ },
+ "terawih": {
+  "ar": "أُصَلِّي سُنَّةَ التَّرَاوِيحِ رَكْعَتَيْنِ لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī sunnatat-tarāwīḥi rak‘atayni lillāhi ta‘ālā.",
+  "say": "nSunnah",
+  "src": "Majlis Ugama Islam Singapura (MUIS)"
+ },
+ "tahajjud": {
+  "ar": "أُصَلِّي سُنَّةَ التَّهَجُّدِ رَكْعَتَيْنِ لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī sunnatat-tahajjudi rak‘atayni lillāhi ta‘ālā.",
+  "say": "nSunnah",
+  "src": "Majlis Ugama Islam Singapura (MUIS)"
+ },
+ "hajat": {
+  "ar": "أُصَلِّي سُنَّةَ الْحَاجَةِ رَكْعَتَيْنِ لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī sunnatal-ḥājati rak‘atayni lillāhi ta‘ālā.",
+  "say": "nSunnah",
+  "src": "Majlis Ugama Islam Singapura (MUIS)"
+ },
+ "istikharah": {
+  "ar": "أُصَلِّي سُنَّةَ الِاسْتِخَارَةِ رَكْعَتَيْنِ لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī sunnatal-istikhārati rak‘atayni lillāhi ta‘ālā.",
+  "say": "nSunnah",
+  "src": "Majlis Ugama Islam Singapura (MUIS)"
+ },
+ "dhuha": {
+  "ar": "أُصَلِّي سُنَّةَ الضُّحَى رَكْعَتَيْنِ لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī sunnataḍ-ḍuḥā rak‘atayni lillāhi ta‘ālā.",
+  "say": "nSunnah",
+  "src": "detikSulsel"
+ },
+ "taubat": {
+  "ar": "أُصَلِّي سُنَّةَ التَّوْبَةِ رَكْعَتَيْنِ لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī sunnatat-tawbati rak‘atayni lillāhi ta‘ālā.",
+  "say": "nSunnah",
+  "src": "Panduan Shalat untuk Wanita, Ria Khoerunnisa"
+ },
+ "masjid": {
+  "ar": "أُصَلِّي سُنَّةً تَحِيَّةَ الْمَسْجِدِ رَكْعَتَيْنِ لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī sunnatan taḥiyyatal-masjidi rak‘atayni lillāhi ta‘ālā.",
+  "say": "nSunnah",
+  "src": "detikHikmah"
+ },
+ "b_subuh": {
+  "ar": "أُصَلِّي سُنَّةَ الصُّبْحِ رَكْعَتَيْنِ قَبْلِيَّةً لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī sunnataṣ-ṣubḥi rak‘atayni qabliyyatan lillāhi ta‘ālā.",
+  "say": "nBefore",
+  "src": "Panduan Sholat Wajib dan Sunnah Sepanjang Masa Rasulullah, Arif Rahman"
+ },
+ "b_zohor": {
+  "ar": "أُصَلِّي سُنَّةَ الظُّهْرِ رَكْعَتَيْنِ قَبْلِيَّةً لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī sunnataẓ-ẓuhri rak‘atayni qabliyyatan lillāhi ta‘ālā.",
+  "say": "nBefore",
+  "src": "Panduan Sholat Wajib dan Sunnah Sepanjang Masa Rasulullah, Arif Rahman"
+ },
+ "b_asar": {
+  "ar": "أُصَلِّي سُنَّةَ الْعَصْرِ رَكْعَتَيْنِ قَبْلِيَّةً لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī sunnatal-‘aṣri rak‘atayni qabliyyatan lillāhi ta‘ālā.",
+  "say": "nBefore",
+  "src": "taqwa.my"
+ },
+ "b_maghrib": {
+  "ar": "أُصَلِّي سُنَّةَ الْمَغْرِبِ رَكْعَتَيْنِ قَبْلِيَّةً لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī sunnatal-maghribi rak‘atayni qabliyyatan lillāhi ta‘ālā.",
+  "say": "nBefore",
+  "src": "Panduan Sholat Wajib dan Sunnah Sepanjang Masa Rasulullah, Arif Rahman"
+ },
+ "b_isyak": {
+  "ar": "أُصَلِّي سُنَّةَ الْعِشَاءِ رَكْعَتَيْنِ قَبْلِيَّةً لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī sunnatal-‘ishā’i rak‘atayni qabliyyatan lillāhi ta‘ālā.",
+  "say": "nBefore",
+  "src": "Panduan Sholat Wajib dan Sunnah Sepanjang Masa Rasulullah, Arif Rahman"
+ },
+ "a_zohor": {
+  "ar": "أُصَلِّي سُنَّةَ الظُّهْرِ رَكْعَتَيْنِ بَعْدِيَّةً لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī sunnataẓ-ẓuhri rak‘atayni ba‘diyyatan lillāhi ta‘ālā.",
+  "say": "nAfter",
+  "src": "Panduan Sholat Wajib dan Sunnah Sepanjang Masa Rasulullah, Arif Rahman"
+ },
+ "a_maghrib": {
+  "ar": "أُصَلِّي سُنَّةَ الْمَغْرِبِ رَكْعَتَيْنِ بَعْدِيَّةً لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī sunnatal-maghribi rak‘atayni ba‘diyyatan lillāhi ta‘ālā.",
+  "say": "nAfter",
+  "src": "Panduan Sholat Wajib dan Sunnah Sepanjang Masa Rasulullah, Arif Rahman"
+ },
+ "a_isyak": {
+  "ar": "أُصَلِّي سُنَّةَ الْعِشَاءِ رَكْعَتَيْنِ بَعْدِيَّةً لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī sunnatal-‘ishā’i rak‘atayni ba‘diyyatan lillāhi ta‘ālā.",
+  "say": "nAfter",
+  "src": "Panduan Sholat Wajib dan Sunnah Sepanjang Masa Rasulullah, Arif Rahman"
+ }
+}

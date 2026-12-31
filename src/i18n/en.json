@@ -198,5 +198,22 @@
  "afterLast": "After the last solat",
  "afterEach": "After every solat",
  "fewer": "Fewer",
- "more": "More"
+ "more": "More",
+ "others": "Other solat",
+ "jumaat": "Jumaat",
+ "dhuha": "Dhuha",
+ "tahajjud": "Tahajjud",
+ "hajat": "Hajat",
+ "istikharah": "Istikharah",
+ "taubat": "Taubat",
+ "masjid": "Tahiyatul Masjid",
+ "beforeS": "Before {s}",
+ "afterS": "After {s}",
+ "nFard": "Niat: I pray the fardu of {s}, {n} rakaat, facing the qiblah, in its time, for Allah the Exalted.",
+ "nJumaat": "Niat: I pray the fardu of {s}, {n} rakaat, facing the qiblah, in its time, behind an imam, for Allah the Exalted.",
+ "nQasar": "Niat: I pray the fardu of {s}, {n} rakaat, facing the qiblah, shortened, for Allah the Exalted.",
+ "nSunnah": "Niat: I pray the sunnah of {s}, {n} rakaat, for Allah the Exalted.",
+ "nWitir3": "Niat: I pray the sunnah of {s}, {n} rakaat, facing the qiblah, in its time, for Allah the Exalted.",
+ "nBefore": "Niat: I pray the sunnah before {s}, {n} rakaat, for Allah the Exalted.",
+ "nAfter": "Niat: I pray the sunnah after {s}, {n} rakaat, for Allah the Exalted."
 }

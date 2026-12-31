@@ -198,5 +198,22 @@
  "afterLast": "Nach dem letzten Gebet",
  "afterEach": "Nach jedem Gebet",
  "fewer": "Weniger",
- "more": "Mehr"
+ "more": "Mehr",
+ "others": "Andere Gebete",
+ "jumaat": "Dschumu‘a",
+ "dhuha": "Duha",
+ "tahajjud": "Tahaddschud",
+ "hajat": "Hadscha",
+ "istikharah": "Istichara",
+ "taubat": "Tauba",
+ "masjid": "Tahiyyat al-Masdschid",
+ "beforeS": "Vor {s}",
+ "afterS": "Nach {s}",
+ "nFard": "Absicht: Ich bete das Pflichtgebet {s}, {n} Raka, zur Qibla gewandt, zu seiner Zeit, für Allah den Erhabenen.",
+ "nJumaat": "Absicht: Ich bete das Pflichtgebet {s}, {n} Raka, zur Qibla gewandt, zu seiner Zeit, hinter einem Imam, für Allah den Erhabenen.",
+ "nQasar": "Absicht: Ich bete das Pflichtgebet {s}, {n} Raka, zur Qibla gewandt, verkürzt, für Allah den Erhabenen.",
+ "nSunnah": "Absicht: Ich bete das Sunna-Gebet {s}, {n} Raka, für Allah den Erhabenen.",
+ "nWitir3": "Absicht: Ich bete das Sunna-Gebet {s}, {n} Raka, zur Qibla gewandt, zu seiner Zeit, für Allah den Erhabenen.",
+ "nBefore": "Absicht: Ich bete das Sunna-Gebet vor {s}, {n} Raka, für Allah den Erhabenen.",
+ "nAfter": "Absicht: Ich bete das Sunna-Gebet nach {s}, {n} Raka, für Allah den Erhabenen."
 }

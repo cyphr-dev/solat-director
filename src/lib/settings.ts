@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import type { Place } from '@/lib/times'
-import { LANGUAGES, MAX_RAKAAT, SHOWS, shortSeries, SOLAT, whole, withRows, type After, type Pick, type Plan, type Series, type Show, type SolatId } from '@/lib/solat'
+import { LANGUAGES, MAX_RAKAAT, SHOWS, shortSeries, solatOf, whole, withRows, type After, type Pick, type Plan, type Series, type Show, type SolatId } from '@/lib/solat'
 
 /** A solat begun before. A saved solat is kept by its id, so the list always shows it as it is now. */
 export type Recent = { at: number; solat: SolatId; plan: Pick[][] } | { at: number; preset: string }
@@ -30,7 +30,7 @@ function read(): Settings {
   return s
 }
 const usual = (s: Settings, solat: SolatId, plan?: Pick[][]): Plan => {
-  const { r, start } = SOLAT.find((x) => x.id === solat)!
+  const { r, start } = solatOf(solat)
   return { id: '', name: '', solat, r, rows: plan ?? start.map((row) => row.map(whole)), show: s.show, after: s.after, awal: true }
 }
 /** The solat that is open in the planner. */

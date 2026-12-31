@@ -5,7 +5,7 @@ import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@/co
 import { opening } from '@/components/Ornament'
 import { useSize } from '@/components/Hall'
 import { rem, Tiles } from '@/components/Pages'
-import { pickLabel, seconds, surahOf, type Part, type Pick } from '@/lib/solat'
+import { solatName, pickLabel, seconds, surahOf, type Part, type Pick } from '@/lib/solat'
 import { cn } from '@/lib/utils'
 import type { T } from '@/lib/i18n'
 
@@ -80,7 +80,7 @@ export function SeriesList({ parts, onPick, slot, ...list }: List & { parts: Par
       const name = t('solatN', { n: k + 1 }), each = Math.min(4.5 * u, (h - (head + .4 * (rows.length - 1)) * u) / rows.length)
       return (
         <section key={`${k}-${from}`} data-set={k + 1} aria-label={name} className="flex min-w-0 flex-col">
-          <h2 className="flex shrink-0 items-center gap-2 px-1 text-lg font-bold" style={{ height: `${head}rem` }}>{name}{x.solat && <span className="font-sans text-base font-normal text-muted-foreground">{t(x.solat)}</span>}</h2>
+          <h2 className="flex shrink-0 items-center gap-2 px-1 text-lg font-bold" style={{ height: `${head}rem` }}>{name}{x.solat && <span className="font-sans text-base font-normal text-muted-foreground">{solatName(x.solat, t)}</span>}</h2>
           <div className="grid gap-[.4rem]" style={{ gridAutoRows: each }}>{rows.map((picks, i) => <Row key={i} picks={picks} r={from + i} w={w} h={each} of={name} {...list} onPick={(j) => onPick(k, from + i, j)} />)}</div>
         </section>
       )
