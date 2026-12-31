@@ -52,7 +52,7 @@ export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings
   const verse = useMemo(() => <>
     {!(halves && at) && <p lang="ar" dir="rtl" className="on-sky font-[Amiri] leading-[1.7] text-balance" style={of('clamp(2.9rem, 6.4vw, 5.75rem)', 'clamp(1.8rem, 3.75vw, 3.4rem)', 'clamp(1.25rem, 2.2vw, 2rem)')}>{ar}</p>}
     {!(halves && !at) && <p lang={said} dir={isRtl(said) ? 'rtl' : 'ltr'} className="on-sky mt-1.5 font-title leading-snug text-balance" style={of('clamp(1.3rem, 2.1vw, 1.9rem)', 'clamp(1.1rem, 1.7vw, 1.5rem)', 'clamp(1rem, 1.35vw, 1.2rem)')}>{text}</p>}
-    <p className="on-sky mt-1.5 text-balance" style={{ fontSize: `${.875 * Math.max(.7, size)}rem` }}>{src} · <bdi>HadeethEnc.com</bdi></p>
+    <p className="on-sky mt-1.5 text-balance" style={{ fontSize: `${.875 * Math.max(.86, size)}rem` }}>{src} · <bdi>HadeethEnc.com</bdi></p>
   </>, [ar, src, text, said, size, halves, at > 0]) // eslint-disable-line
   const turn = (d: 1 | -1) => setPage((p) => Math.min(pages - 1, Math.max(0, p + d)))
   const flip = useRef(turn); flip.current = turn
