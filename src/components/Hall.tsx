@@ -24,7 +24,7 @@ export function Stars({ w, h, n, seed = 7 }: { w: number; h: number; n: number; 
 
 const Sky = ({ at = [0, .5, .84, 1] }: { at?: number[] }) => <>{at.map((o, i) => <stop key={i} offset={o} style={{ stopColor: `var(--s${i})` }} />)}</>
 
-/** The top of a page: a wall with a bordered panel, and a scalloped opening in it that shows the sky. `sky` is written in the opening, on the home page in the middle of the room there is below the scallops, and `floor` below the panel.
+/** The top of a page: a wall with a bordered panel, and a scalloped opening in it that shows the sky. `sky` is written in the opening, in the middle of the room there is below the scallops, and `floor` below the panel.
     The opening is drawn around the words, whatever their language, length and size. */
 export function Hall({ header, sky, floor, className, room }: { header?: ReactNode; sky: ReactNode; floor?: ReactNode; className?: string; room: string }) {
   const [ref, { w: W, h: H }] = useSize<HTMLDivElement>(), verse = useRef<HTMLDivElement>(null), ground = useRef<HTMLDivElement>(null), id = useId()
@@ -69,8 +69,8 @@ export function Hall({ header, sky, floor, className, room }: { header?: ReactNo
         <Frame x={side} y={y0} w={W - 2 * side} h={hor - y0} T={T} />
       </svg>}
       {header}
-      <div ref={verse} className={cn('mx-auto flex flex-col items-center text-center text-white', header && 'flex-[.5_0_auto] justify-end')} style={{ paddingTop: m.pad, maxWidth: w * 1.74 || undefined }}>{sky}</div>
-      <div ref={ground} className={cn('w-px', header ? 'flex-[.5_1_0%]' : 'flex-1', room)} style={{ paddingTop: T + gap }} />
+      <div ref={verse} className="mx-auto flex flex-[.5_0_auto] flex-col items-center justify-end text-center text-white" style={{ paddingTop: m.pad, maxWidth: w * 1.74 || undefined }}>{sky}</div>
+      <div ref={ground} className={cn('w-px flex-[.5_1_0%]', room)} style={{ paddingTop: T + gap }} />
       {floor}
     </div>
   )
