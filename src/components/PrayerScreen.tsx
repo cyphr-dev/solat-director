@@ -6,6 +6,7 @@ import { Alert } from '@/components/ui/alert'
 import { Card } from '@/components/ui/card'
 import { Dialog, DialogClose, DialogOverlay, DialogTitle, dialogBox } from '@/components/ui/dialog'
 import { Check } from '@/components/Panel'
+import { Border, GEO } from '@/components/Geometry'
 import { Hall, Spot } from '@/components/Hall'
 import { ScaleButtons } from '@/components/ScaleButtons'
 import { cameraText } from '@/components/CameraTest'
@@ -202,6 +203,7 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
           <main id="main" ref={main}>
             <div id="text" ref={text}>{slides.map((x) => { const p = { className: `slide ${x.hall ? 'hall' : ''} ${x.role} ${x.dir}`, 'aria-hidden': x.role === 'out' }; return x.hall ? <div key={x.key} {...p}>{x.hall}</div> : <div key={x.key} {...p} dangerouslySetInnerHTML={{ __html: x.html }} /> })}</div>
             <div id="probe" ref={probe} aria-hidden="true" />
+            {GEO && !hall && [0, 1].map((i) => <div key={i} className={i ? 'geo-edge bottom-0' : 'geo-edge top-0'}><Border T={14} ink={{ line: 'var(--pg-fill)', gem: 'var(--cue)' }} /></div>)}
           </main>
           {/* inside the stage, so that it turns with the screen */}
           <Dialog open={menu} onOpenChange={(o) => { if (!o) closeMenu() }}>

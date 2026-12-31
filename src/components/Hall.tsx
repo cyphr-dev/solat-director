@@ -3,6 +3,7 @@ import { Body } from '@/components/Figure'
 import { cn } from '@/lib/utils'
 import type { Pose } from '@/lib/solat'
 import type { Masjid } from '@/lib/sky'
+import { Border, Frame, GEO, StarsOnArch, Weave } from '@/components/Geometry'
 
 /** A pointed arch around the line x = cx: half width w, sides that rise from `base` to `spring`, and the point at `apex`. */
 export function arch(cx: number, w: number, spring: number, apex: number, base: number) {
@@ -46,7 +47,9 @@ const Sky = ({ at = [0, .5, .84, 1] }: { at?: number[] }) => <>{at.map((o, i) =>
 const WALLS = [[1.39, 1.297, -136, -64], [1.18, 1.137, -60, -28], [1, 1, 0, 0]] // half width and point of each arch, on a wide screen and on a phone
 /** A hall of arches that opens on the sky, with a masjid on the horizon. `sky` is written in the opening and `floor` below the horizon.
     The arches are drawn around the words, whatever their language, length and size. */
-export function Hall({ masjid, header, sky, floor, className, room, behind }: { masjid: Masjid; header?: ReactNode; sky: ReactNode; floor?: ReactNode; className?: string; room: string; /** the masjid may rise behind the last of the words */ behind?: boolean }) {
+type HallProps = { masjid: Masjid; header?: ReactNode; sky: ReactNode; floor?: ReactNode; className?: string; room: string; behind?: boolean }
+export const Hall = (p: HallProps) => (GEO === 'b' ? <Page {...p} /> : <Arches {...p} />)
+function Arches({ masjid, header, sky, floor, className, room, behind }: { masjid: Masjid; header?: ReactNode; sky: ReactNode; floor?: ReactNode; className?: string; room: string; /** the masjid may rise behind the last of the words */ behind?: boolean }) {
   const [ref, { w: W, h: H }] = useSize<HTMLDivElement>(), verse = useRef<HTMLDivElement>(null), ground = useRef<HTMLDivElement>(null), id = useId()
   const [m, setM] = useState({ top: 0, pad: 0, end: 0, hor: 0 })
   const phone = Math.min(1, Math.max(0, (1440 - W) / 1050)) // 0 on a wide screen, 1 on a phone
@@ -74,6 +77,7 @@ export function Hall({ masjid, header, sky, floor, className, room, behind }: { 
   const { hor, end } = m, cx = W / 2, spring = apex + rise
   const over = behind && !document.documentElement.hasAttribute('data-contrast') ? Math.max(0, Math.min((end - apex) * .5, H * .2)) : 0
   const said = Math.min(over ? .95 : .8, Math.max(.5, (end - apex) / (hor - apex || 1))) // the bright low sky starts below the words
+  const L = 74 + 50 * (1 - phone)
   const k = Math.max(0, Math.min((hor - end - 6 + over) / 215, w * .9 / 220, .94 * Math.max(1, W / 1440)))
   return (
     <div ref={ref} className={cn('relative isolate flex flex-col overflow-hidden', className)}>
@@ -95,12 +99,21 @@ export function Hall({ masjid, header, sky, floor, className, room, behind }: { 
         <rect width={W} height={H} fill={`url(#${id}g)`} />
         {over > 0 && <rect width={W} height={hor} fill={`url(#${id}q)`} />}
         <rect y={hor} width={W} height={Math.max(0, H - hor)} fill={`url(#${id}f)`} />
-        <g clipPath={`url(#${id}c)`} mask={over ? `url(#${id}m)` : undefined}><g transform={`translate(${cx} ${hor + 1}) scale(${k})`}><MasjidShape masjid={masjid} /></g></g>
+        {!GEO && <g clipPath={`url(#${id}c)`} mask={over ? `url(#${id}m)` : undefined}><g transform={`translate(${cx} ${hor + 1}) scale(${k})`}><MasjidShape masjid={masjid} /></g></g>}
+        {GEO && <>
+          <defs>
+            <Weave id={`${id}l`} L={L} x={cx} y={hor - L * .5} line="var(--screen)" width={L / 26} />
+            <Weave id={`${id}z`} L={L * 1.15} x={cx} y={apex} line="var(--edge)" width={1.1} />
+            <linearGradient id={`${id}lf`} x1="0" y1={apex} x2="0" y2={hor} gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#fff" stopOpacity=".05" /><stop offset={said * .8} stopColor="#fff" stopOpacity=".08" /><stop offset={Math.min(.97, said + .06)} stopColor="#fff" stopOpacity=".9" /><stop offset="1" stopColor="#fff" /></linearGradient>
+            <mask id={`${id}lm`} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}><rect width={W} height={H} fill={`url(#${id}lf)`} /></mask>
+          </defs>
+          <g clipPath={`url(#${id}c)`}><rect width={W} height={hor + 1} fill={`url(#${id}l)`} mask={`url(#${id}lm)`} /></g>
+        </>}
         <path d={`M${cx - w} ${hor}H${cx + w}L${cx + w * 1.75} ${H}H${cx - w * 1.75}Z`} fill={`url(#${id}p)`} />
         {[2, 1, 0].map((i) => {
           const [wide, tall, up, upPhone] = WALLS[i], g = wide + (tall - wide) * phone, a = apex + up + (upPhone - up) * phone, s = spring + (2 - i) * 12 * (1 - phone) + 4, b = hor + [34 + 18 * (1 - phone), 14 + 8 * (1 - phone), 0][i], t = thick * (1 - .22 * i)
           const outer = arch(cx, w * g, i === 2 ? spring : s, a, b), band = outer + arch(cx, w * g - t, i === 2 ? spring : s, a + t * 1.25, b)
-          return <g key={i} fillRule="evenodd"><path d={`M-9 -400H${W + 9}V${b}H-9Z${outer}`} fill={`url(#${id}w${i})`} /><path d={band} style={{ fill: `var(--w${Math.min(i + 1, 2)})` }} /><path d={band} fill={`url(#${id}e)`} opacity={.35 + .3 * i} /></g>
+          return <g key={i} fillRule="evenodd"><path d={`M-9 -400H${W + 9}V${b}H-9Z${outer}`} fill={`url(#${id}w${i})`} /><path d={band} style={{ fill: `var(--w${Math.min(i + 1, 2)})` }} /><path d={band} fill={`url(#${id}e)`} opacity={.35 + .3 * i} />{GEO && <path d={`M-9 -400H${W + 9}V${b}H-9Z${outer}`} fill={`url(#${id}z)`} opacity=".13" />}{GEO && i === 2 && <StarsOnArch cx={cx} w={w - t / 2} spring={spring} apex={a + t * .62} base={b - t * .3} size={Math.max(12, t * .95)} ink={{ line: 'var(--ink)', gem: 'var(--gem)' }} />}</g>
         })}
       </svg>}
       {header}
@@ -111,12 +124,52 @@ export function Hall({ masjid, header, sky, floor, className, room, behind }: { 
   )
 }
 
+/** DRAFT B: no arches. The words stand in a bordered panel, like the opening page of a mushaf, on a field of stars under the sky. */
+function Page({ header, sky, floor, className }: HallProps) {
+  const [ref, { w: W, h: H }] = useSize<HTMLDivElement>(), id = useId(), phone = Math.min(1, Math.max(0, (1440 - W) / 1050)), T = 34 - 12 * phone, L = 190 - 70 * phone
+  return (
+    <div ref={ref} className={cn('relative isolate flex flex-col overflow-hidden bg-(--g)', className)}>
+      <div className="relative isolate flex min-h-0 flex-[1_0_auto] flex-col overflow-hidden text-white">
+        <div className="absolute inset-0 -z-20" style={{ background: 'linear-gradient(var(--s0), var(--s1) 62%, var(--s2))' }} />
+        {W > 0 && <svg width={W} height={H} aria-hidden="true" className="absolute inset-0 -z-10"><defs><Weave id={`${id}w`} L={L} x={W / 2} y={H * .36} line="#fff" width={1.2} fill="#ffffff14" /></defs><rect width={W} height={H} fill={`url(#${id}w)`} opacity=".27" /></svg>}
+        {header}
+        <div className="grid flex-1 place-items-center px-[max(14px,4vw)] py-3 tall:py-6">
+          <div className="relative isolate flex max-w-[min(100%,62rem)] flex-col items-center text-center" style={{ padding: `${T * 1.75}px ${T * 2.1}px` }}><Frame T={T} ink={{ line: '#ffffffb0', gem: 'var(--cue)', ground: 'color-mix(in srgb, var(--s0) 88%, #000)' }} inside="color-mix(in srgb, var(--s0) 86%, transparent)" />{sky}</div>
+        </div>
+        <Border T={Math.round(T * .72)} ink={{ line: '#ffffffb0', gem: 'var(--cue)', ground: 'color-mix(in srgb, var(--s0) 88%, #000)' }} />
+      </div>
+      {floor}
+    </div>
+  )
+}
+
 /** A sky with a masjid low on the horizon, behind the top of a page or a window. */
 export function Skyline({ masjid, className, size, stars = 90 }: { masjid: Masjid; className?: string; size: string; stars?: number }) {
+  if (GEO) return <Field className={className} />
   return (
     <div aria-hidden="true" className={cn('skyline absolute inset-0 -z-10 overflow-hidden', className)}>
       <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMin slice" className="absolute inset-0 size-full"><Stars w={1000} h={330} n={stars} /></svg>
       <svg viewBox="-240 -222 480 222" className={cn('absolute bottom-0', size)}><MasjidShape masjid={masjid} /></svg>
+    </div>
+  )
+}
+
+/** DRAFT: the top of a page, with a pattern where the masjid was. */
+function Field({ className }: { className?: string }) {
+  const [ref, { w, h }] = useSize<HTMLDivElement>(), id = useId(), b = GEO === 'b', L = b ? 118 : 84, T = 22, low = h < 80
+  return (
+    <div ref={ref} aria-hidden="true" className={cn('skyline absolute inset-0 -z-10 overflow-hidden', className)} style={b ? { background: 'linear-gradient(100deg, var(--s0), var(--s1))' } : undefined}>
+      {w > 0 && <svg width={w} height={h} className="absolute inset-0">
+        <defs>
+          <Weave id={`${id}w`} L={L} x={w / 2} y={b ? h * .4 : h - L * .5} line={b ? '#fff' : 'var(--screen)'} width={b ? 1.1 : L / 26} fill={b ? '#ffffff12' : undefined} />
+          <linearGradient id={`${id}f`} x1="0" y1="0" x2="0" y2="1"><stop offset=".42" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#fff" /></linearGradient>
+          <linearGradient id={`${id}s`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity=".12" /><stop offset=".45" stopColor="#fff" stopOpacity=".5" /><stop offset="1" stopColor="#fff" /></linearGradient>
+          <mask id={`${id}m`}><rect width={w} height={h} fill={`url(#${id}${b ? 's' : 'f'})`} /></mask>
+        </defs>
+        {!b && <Stars w={w} h={h * .5} n={60} />}
+        <rect width={w} height={h} fill={`url(#${id}w)`} mask={`url(#${id}m)`} opacity={b ? .42 : 1} />
+      </svg>}
+      {b && !low && <div className="absolute inset-x-0 bottom-0"><Border T={T} ink={{ line: '#ffffffb0', gem: 'var(--cue)', ground: 'color-mix(in srgb, var(--s0) 88%, #000)' }} /></div>}
     </div>
   )
 }
@@ -140,6 +193,17 @@ export function Doorway({ seed, className }: { seed: number; className?: string 
 /** The position to take now, standing in its own small doorway. */
 export function Spot({ pose }: { pose: Pose }) {
   const id = useId()
+  if (GEO) {
+    const b = GEO === 'b', edge = b ? 'M1 1H109V189H1Z' : arch(55, 54, 78, 2, 190)
+    return (
+      <svg viewBox="0 0 110 190" aria-hidden="true">
+        <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><Sky at={[0, .45, .85, 1]} /></linearGradient><Weave id={`${id}w`} L={52} x={55} y={95} line="#fff" width={.8} /><clipPath id={`${id}c`}><path d={edge} /></clipPath></defs>
+        <g clipPath={`url(#${id}c)`}><rect width="110" height="190" fill={`url(#${id})`} /><rect width="110" height="190" fill={`url(#${id}w)`} opacity=".3" /></g>
+        <path d={edge} fill="none" style={{ stroke: 'var(--cue)' }} strokeWidth="1.6" />{b && <path d="M6 6H104V184H6Z" fill="none" stroke="#fff" strokeOpacity=".5" />}
+        <g transform="translate(7.7 84) scale(.86)"><Body pose={pose} edge="var(--s1)" /></g>
+      </svg>
+    )
+  }
   return (
     <svg viewBox="0 0 110 190" aria-hidden="true">
       <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><Sky at={[0, .45, .85, 1]} /></linearGradient></defs>
@@ -154,18 +218,18 @@ export const horizon = (h: number) => Math.min(h * .68, h - 3.5 * parseFloat(get
 const SUN: Record<string, [number, number]> = { zohor: [.5, .24], asar: [.72, .28], maghrib: [.5, .57] }
 /** A doorway to one solat, with the sun or the moon where it stands at that time. Draws the sky named by data-sky on its button. */
 export function SolatDoor({ id: solat }: { id: string }) {
-  const [ref, { w, h }] = useSize<HTMLDivElement>(), id = useId(), a = arch(w / 2, w / 2 - 2.5, Math.min(h * .44, w * .9), 3, h - 2), sun = SUN[solat], low = horizon(h), k = Math.min(w, h * .85)
+  const [ref, { w, h }] = useSize<HTMLDivElement>(), id = useId(), a = GEO === 'b' ? `M3 3H${w - 3}V${h - 3}H3Z` : arch(w / 2, w / 2 - 2.5, Math.min(h * .44, w * .9), 3, h - 2), sun = SUN[solat], low = horizon(h), k = Math.min(w, h * .85)
   return (
-    <div ref={ref} aria-hidden="true" className="absolute inset-0 -z-10 rounded-t-[45%] group-hover:brightness-115 group-focus-visible:ring-[3px] group-focus-visible:ring-ring">
+    <div ref={ref} data-g={GEO === 'b' ? 'b' : 'a'} aria-hidden="true" className="absolute inset-0 -z-10 data-[g=a]:rounded-t-[45%] group-hover:brightness-115 group-focus-visible:ring-[3px] group-focus-visible:ring-ring">
       {w > 0 && <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} className="block size-full">
         <defs><linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1"><Sky at={[0, .4, .72, .8]} /></linearGradient><clipPath id={`${id}c`}><path d={a} /></clipPath></defs>
         <g clipPath={`url(#${id}c)`}>
           <rect width={w} height={h} fill={`url(#${id}s)`} /><Stars w={w} h={h * .5} n={Math.round(w / 8)} seed={solat.length * 31 + 232} />
-          {solat === 'isyak' && <path d={`M${w * .53} ${h * .14}a${w * .085} ${w * .085} 0 1 0 ${w * .05} ${w * .115}a${w * .075} ${w * .075} 0 0 1 ${-w * .05} ${-w * .115}`} fill="#fff" />}
+          {GEO && <><defs><Weave id={`${id}w`} L={62} x={w / 2} y={low * .5} line="#fff" width={.9} /></defs><rect width={w} height={low} fill={`url(#${id}w)`} opacity=".28" /></>}{solat === 'isyak' && <path d={`M${w * .53} ${h * .14}a${w * .085} ${w * .085} 0 1 0 ${w * .05} ${w * .115}a${w * .075} ${w * .075} 0 0 1 ${-w * .05} ${-w * .115}`} fill="#fff" />}
           {sun && <g fill={solat === 'zohor' ? '#fff' : solat === 'asar' ? '#fff0c4' : '#ffe3a6'}><circle cx={w * sun[0]} cy={h * sun[1]} r={k * .15} opacity=".25" /><circle cx={w * sun[0]} cy={h * sun[1]} r={k * .085} /></g>}
           <rect y={low} width={w} height={h - low} fill="#0c1226" /><path d={`M${w * .3} ${low}H${w * .7}L${w} ${h}H0Z`} opacity=".12" style={{ fill: '#a9b8e0' }} />
         </g>
-        <path d={a} fill="none" style={{ stroke: 'var(--door, var(--line))', strokeWidth: 'var(--door-w, 2)' }} />
+        <path d={a} fill="none" style={{ stroke: 'var(--door, var(--line))', strokeWidth: 'var(--door-w, 2)' }} />{GEO === 'b' && w > 0 && <path d={`M9 9H${w - 9}V${h - 9}H9Z`} fill="none" stroke="#fff" strokeOpacity=".45" />}
       </svg>}
     </div>
   )

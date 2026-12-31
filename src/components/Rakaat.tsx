@@ -2,6 +2,7 @@ import { PlusIcon, RefreshCwIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@/components/ui/item'
+import { GEO, StarBadge } from '@/components/Geometry'
 import { useSize } from '@/components/Hall'
 import { rem, Tiles } from '@/components/Pages'
 import { pickLabel, seconds, surahOf, type Part, type Pick } from '@/lib/solat'
@@ -38,7 +39,7 @@ interface List { pace: number; lang: string; t: T }
 function Row({ picks, r, w, h, of, pace, lang, onPick, t }: List & { picks: Pick[]; r: number; w: number; h: number; of?: string; onPick: (j: number) => void }) {
   const u = rem(), cols = Math.floor((w / u - (w < 30 * u ? 7.2 : 13)) / 7.35), fits = cols * Math.floor((h / u - .3) / 2.95) >= picks.length // else one at a time, so that its name can be read
   const name = t('rakaatN', { n: r + 1 }), full = of ? `${of}, ${name}` : name
-  const title = <><Arch n={r + 1} on={!!picks.length} /><span className={cn('min-w-[5.4rem] shrink-0 text-lg font-semibold', w < 30 * u && (picks.length || of) && 'sr-only')}>{name}</span></>
+  const title = <>{GEO === 'b' ? <StarBadge on={!!picks.length}>{r + 1}</StarBadge> : <Arch n={r + 1} on={!!picks.length} />}<span className={cn('min-w-[5.4rem] shrink-0 text-lg font-semibold', w < 30 * u && (picks.length || of) && 'sr-only')}>{name}</span></>
   const row = 'min-w-0 flex-nowrap gap-2.5'
   return picks.length ? (
     <Item variant="outline" data-rakaat={r + 1} data-row role="group" aria-label={full} className={cn(row, 'items-stretch bg-card p-1 ps-2.5')}>

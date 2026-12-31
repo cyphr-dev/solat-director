@@ -132,6 +132,9 @@ h1[tabindex='-1'] { outline: none; }
 #main { grid-area: text; position: relative; min-width: 0; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; }
 #text { position: relative; overflow: hidden; min-width: 0; }
 .slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+[data-geo] #main:not(:has(.slide.hall:not(.out))) #text { margin-block: 26px; }
+.geo-edge { position: absolute; inset-inline: 0; opacity: .6; }
+:root { --screen: color-mix(in srgb, var(--fig) 82%, var(--s1)); --gem: var(--cue); }
 #probe { position: absolute; left: 0; top: 0; visibility: hidden; text-align: center; }
 @keyframes from-right { from { transform: translateX(100%); } } @keyframes from-left { from { transform: translateX(-100%); } }
 @keyframes to-left { to { transform: translateX(-100%); } } @keyframes to-right { to { transform: translateX(100%); } }

@@ -10,6 +10,7 @@ import '@fontsource-variable/noto-sans/wght.css'
 import '@fontsource-variable/noto-sans/wght-italic.css'
 import '@/index.css'
 
+if (new URLSearchParams(location.search).get('g')) document.documentElement.dataset.geo = ''
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
 // Offline use, when the app is on your own web address. Some hosts refuse this, and the app works without it.
 if (import.meta.env.PROD) navigator.serviceWorker?.register('./sw.js').catch(() => {})

@@ -5,6 +5,7 @@ import { Hall, useSize } from '@/components/Hall'
 import { PageButtons } from '@/components/Pages'
 import { NextSolat, TimesList, useTimes } from '@/components/SolatTimes'
 import hadith from '@/data/hadith.json'
+import { GEO } from '@/components/Geometry'
 import { OPEN } from '@/lib/back'
 import { cn } from '@/lib/utils'
 import type { SetSettings, Settings } from '@/lib/settings'
@@ -56,7 +57,7 @@ export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings
     <main ref={box} className={cn('flex h-dvh flex-col overflow-hidden', !fit.done && 'invisible')}>
       <Hall masjid={TODAY} behind className={cn('casts z-10 min-h-0 flex-1', fit.done && fit.n === FITS.length - 1 && 'overflow-y-auto')} room={fit.n > 0 && at > 0 || fit.n >= FITS.length - 2 ? 'min-h-4' : s.contrast ? 'min-h-[clamp(2.5rem,13dvh,9rem)]' : 'min-h-[clamp(2rem,7dvh,6rem)]'}
         header={<header className="flex items-center justify-between gap-2.5 px-[max(12px,4vw)] wide:gap-4 pt-2 tall:pt-5">
-          <div className="min-w-min flex-1 leading-tight"><h1 tabIndex={-1} dir="ltr" className="text-xl font-bold wide:text-2xl">Solat Director</h1><p className="text-sm max-tall:hidden">{TODAY.name}</p></div>
+          <div className="min-w-min flex-1 leading-tight"><h1 tabIndex={-1} dir="ltr" className="text-xl font-bold wide:text-2xl">Solat Director</h1><p className="text-sm max-tall:hidden">{GEO ? s.place?.name : TODAY.name}</p></div>
           <div className="flex min-w-0 items-center gap-2 wide:gap-3">
             <Button id="start" size="lg" className="min-h-[clamp(44px,2.75rem,56px)] min-w-0 shrink px-3 text-base wide:px-8 wide:text-lg" onClick={onStart}>{t('start')}</Button>
             <AppMenu s={s} set={set} t={t} />
