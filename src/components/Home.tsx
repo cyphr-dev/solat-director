@@ -25,18 +25,21 @@ export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings
   const tries = useRef(0)
   useLayoutEffect(() => {
     if (fit.key !== key) { setFit({ key, n: 0, done: false, part: 0 }); setPage(0); setThree(false); return }
-    if (!w || (fit.done && (at < words || three))) return
+    if (!w || (fit.done && at >= words && three)) return
     let id = 0
     const look = () => { // two frames later, once the arch has settled around the words
       const hall = box.current!.firstElementChild!
       const over = hall.scrollHeight > hall.clientHeight + 1 || !fit.done && size === .72 && Math.min(w, h) < 600 // too small to read on a phone
-      if (fit.done) { if (over) setThree(true) } // the solat now and the times each get a page
+      if (fit.done && at >= words) { if (over) setThree(true) } // the solat now and the times each get a page
       else if (over && fit.n < FITS.length - 1) setFit({ key, n: fit.n + 1, done: false, part: 0 })
+      else if (fit.done) return
       else if (fit.part < words - 1) setFit({ ...fit, part: fit.part + 1 }) // the meaning has to fit as well
       else setFit({ ...fit, done: true })
     }
     tries.current = requestAnimationFrame(() => { id = requestAnimationFrame(look) })
-    return () => { cancelAnimationFrame(tries.current); cancelAnimationFrame(id) }
+    const late = new ResizeObserver(look) // the arch can still grow a little after the words are in
+    if (fit.done) for (const x of [box.current!.firstElementChild!, ...box.current!.firstElementChild!.children]) late.observe(x)
+    return () => { late.disconnect(); cancelAnimationFrame(tries.current); cancelAnimationFrame(id) }
   }, [fit, key, w, h, size, box, at, words, three])
 
   const long = ar.length, of = (a: string, b: string, c: string) => ({ fontSize: `calc(${long < 45 ? a : long < 130 ? b : c} * ${size})` })
