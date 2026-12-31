@@ -5,8 +5,8 @@ import { readFile, writeFile } from 'node:fs/promises'
 
 const SITE = 'https://hadeethenc.com'
 /** HadeethEnc's number for each hadith, and where it stands in the book. Every language has its own round of those published in it; Malay has the fewest. */
-const PICKS = [[5382, 'Sahih Muslim 482'], [3591, 'Sahih Muslim 233'], [4198, 'Sahih al-Bukhari 574'], [65000, 'Sahih Muslim 16'], [3441, 'Sahih al-Bukhari 645'], [3567, 'Jami‘ at-Tirmidhi 3383'], [6263, 'Sahih Muslim 245'], [3588, 'Sunan an-Nasa’i 5'], [3031, 'Sahih al-Bukhari 723'], [4717, 'Sahih al-Bukhari 13'], [5479, 'Sunan Abi Dawud 521'], [3581, 'Sahih al-Bukhari 6488'], [5436, 'Sahih al-Bukhari 662'], [5913, 'Sahih al-Bukhari 5027'], [3553, 'Sahih al-Bukhari 2996'], [5509, 'Jami‘ at-Tirmidhi 3370']]
-/** The longest translation used, in characters. A longer one would push the solat times off the first page of a phone, and none may be shortened. */
+const PICKS = [[5382, 'Sahih Muslim 482'], [3591, 'Sahih Muslim 233'], [4198, 'Sahih al-Bukhari 574'], [65000, 'Sahih Muslim 16'], [3441, 'Sahih al-Bukhari 645'], [3567, 'Jami‘ at-Tirmidhi 3383'], [6263, 'Sahih Muslim 245'], [3588, 'Sunan an-Nasa’i 5'], [3031, 'Sahih al-Bukhari 723'], [4717, 'Sahih al-Bukhari 13'], [5479, 'Sunan Abi Dawud 521'], [3581, 'Sahih al-Bukhari 6488'], [5436, 'Sahih al-Bukhari 662'], [5913, 'Sahih al-Bukhari 5027'], [3553, 'Sahih al-Bukhari 2996'], [5509, 'Jami‘ at-Tirmidhi 3370'], [65104, 'Sunan Abi Dawud 874'], [3017, 'Sunan Abi Dawud 5124'], [5346, 'Sahih al-Bukhari 6021'], [65255, 'Jami‘ at-Tirmidhi 2317'], [5866, 'Sahih al-Bukhari 69'], [3716, 'Sahih al-Bukhari 2076'], [8402, 'Sahih Muslim 373'], [4191, 'Jami‘ at-Tirmidhi 2647'], [4939, 'Sahih Muslim 2592'], [3569, 'Sahih Muslim 756'], [3013, 'Sahih al-Bukhari 611']]
+/** The longest translation used, in characters. A longer one would be small print even on a wide screen, and none may be shortened. The home page picks from those that fit the screen. */
 const LONGEST = 330
 /** The app's language code, where HadeethEnc uses another. */
 const CODES = { 'zh-Hans': 'zh', 'fa-AF': 'prs', fil: 'tl', ckb: 'ku', tw: 'ak' }
