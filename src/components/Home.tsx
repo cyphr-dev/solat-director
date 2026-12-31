@@ -154,7 +154,7 @@ export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings
     {/* a screen reader gets the whole hadith at once, and isn't told of each turn */}
     <div className="sr-only"><p lang="ar" dir="rtl">{ar}</p><p lang={said} dir={isRtl(said) ? 'rtl' : 'ltr'}>{text}</p></div>
     {source}
-    <div className="mt-1.5 mb-1 flex items-center justify-center gap-2">
+    <div className="mt-1.5 mb-[clamp(4px,min(1.3vw,(100dvh-500px)*.045),16px)] flex items-center justify-center gap-2">
       {Tool({ d: -1 })}<span aria-hidden="true" className={cn(RING, 'flex min-w-0 items-center justify-center gap-[6px] px-3')}>{Array.from({ length: pages }, (_, i) => <i key={i} className={cn('h-[6px] rounded-full transition-all duration-300', i === want ? 'w-[16px] bg-white' : 'w-[6px] bg-white/50')} />)}</span>{Tool({ d: 1 })}
       {!still.matches && <Button id="hold" variant="ghost" size="icon" className={ROUND} aria-label={t(s.hold ? 'play' : 'pause')} title={t(s.hold ? 'play' : 'pause')} onBlur={() => { asked.current = false }} onClick={() => { asked.current = s.hold; set({ hold: !s.hold }) }}>{s.hold ? <PlayIcon aria-hidden="true" /> : <PauseIcon aria-hidden="true" />}</Button>}
     </div>
