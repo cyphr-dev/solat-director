@@ -19,28 +19,34 @@ export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings
   const { ar, src, text, said } = hadithOf(s.lang, day)
 
   const [page, setPage] = useState(0), [fonts, setFonts] = useState(false), key = [w, h, s.scale, s.lang, day, !!times.got, !!unfinished, fonts].join()
-  const [fit, setFit] = useState({ key, n: 0, done: false, part: 0 }), [size, split, halves] = FITS[fit.n], [three, setThree] = useState(false)
-  const words = halves ? 2 : 1, pages = !split || !times.got ? words : words + (three ? 2 : 1), at = fit.done ? Math.min(page, pages - 1) : fit.part
+  const [fit, setFit] = useState({ key, n: 0, done: false, part: 0, three: false }), [size, split, halves] = FITS[fit.n]
+  const words = halves ? 2 : 1, pages = !split || !times.got ? words : words + (fit.three ? 2 : 1), at = fit.done ? Math.min(page, pages - 1) : fit.part
   useEffect(() => { document.fonts.ready.then(() => setFonts(true)) }, [])
   const tries = useRef(0)
   useLayoutEffect(() => {
-    if (fit.key !== key) { setFit({ key, n: 0, done: false, part: 0 }); setPage(0); setThree(false); return }
-    if (!w || (fit.done && at >= words && three)) return
-    let id = 0
-    const look = () => { // two frames later, once the arch has settled around the words
+    if (fit.key !== key) { setFit({ key, n: 0, done: false, part: 0, three: false }); setPage(0); return }
+    if (!w || (fit.done && at >= words && fit.three)) return
+    const look = () => {
       const hall = box.current!.firstElementChild!
       const over = hall.scrollHeight > hall.clientHeight + 1 || !fit.done && size === .72 && Math.min(w, h) < 600 // too small to read on a phone
-      if (fit.done && at >= words) { if (over) setThree(true) } // the solat now and the times each get a page
-      else if (over && fit.n < FITS.length - 1) setFit({ key, n: fit.n + 1, done: false, part: 0 })
+      if (at >= words) { if (over || !fit.done) setFit({ ...fit, three: over, done: true }) } // the solat now and the times each get a page
+      else if (over && fit.n < FITS.length - 1) setFit({ key, n: fit.n + 1, done: false, part: 0, three: false })
       else if (fit.done) return
-      else if (fit.part < words - 1) setFit({ ...fit, part: fit.part + 1 }) // the meaning has to fit as well
+      else if (fit.part < pages - 1) setFit({ ...fit, part: fit.part + 1 }) // every page has to fit before any is shown, so that their number stays the same
       else setFit({ ...fit, done: true })
     }
-    tries.current = requestAnimationFrame(() => { id = requestAnimationFrame(look) })
-    const late = new ResizeObserver(look) // the arch can still grow a little after the words are in
+    let last = -1, same = 0
+    const settle = () => { // the arch settles around the words over a few frames
+      const { scrollHeight, clientHeight } = box.current!.firstElementChild!, now = scrollHeight - clientHeight
+      same = now === last ? same + 1 : 0; last = now
+      if (same < 3) tries.current = requestAnimationFrame(settle); else look()
+    }
+    const watch = () => { cancelAnimationFrame(tries.current); last = -1; tries.current = requestAnimationFrame(settle) }
+    watch()
+    const late = new ResizeObserver(watch) // in case it grows later, as when a font comes in
     if (fit.done) for (const x of [box.current!.firstElementChild!, ...box.current!.firstElementChild!.children]) late.observe(x)
-    return () => { late.disconnect(); cancelAnimationFrame(tries.current); cancelAnimationFrame(id) }
-  }, [fit, key, w, h, size, box, at, words, three])
+    return () => { late.disconnect(); cancelAnimationFrame(tries.current) }
+  }, [fit, key, w, h, size, box, at, words, pages])
 
   const long = ar.length, of = (a: string, b: string, c: string) => ({ fontSize: `calc(${long < 45 ? a : long < 130 ? b : c} * ${size})` })
   const verse = useMemo(() => <>
@@ -75,7 +81,7 @@ export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings
           </div>}
         </div>} />
       {/* the hall lies on top of this strip and casts its shadow on it */}
-      {times.got && (!split || at === pages - 1 && fit.done) && <div id="times" className="shrink-0 bg-(--strip) pt-2 pb-2 text-(--strip-ink) wide:pb-3 tall:wide:pt-7 tall:wide:pb-8"><TimesList s={s} t={t} lang={lang} times={times} /></div>}
+      {times.got && (!split || at === pages - 1) && <div id="times" className="shrink-0 bg-(--strip) pt-2 pb-2 text-(--strip-ink) wide:pb-3 tall:wide:pt-7 tall:wide:pb-8"><TimesList s={s} t={t} lang={lang} times={times} /></div>}
     </main>
   )
 }

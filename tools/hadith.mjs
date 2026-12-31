@@ -4,8 +4,10 @@
 import { readFile, writeFile } from 'node:fs/promises'
 
 const SITE = 'https://hadeethenc.com'
-/** HadeethEnc's number for each hadith, and where it stands in the book. Short ones, because they fill the home page. Every language has its own round of those published in it; Malay has the fewest. */
-const PICKS = [[5382, 'Sahih Muslim 482'], [4968, 'Sahih al-Bukhari 528'], [3591, 'Sahih Muslim 233'], [65000, 'Sahih Muslim 16'], [4198, 'Sahih al-Bukhari 574'], [65053, 'Sahih Muslim 802'], [3567, 'Jami‘ at-Tirmidhi 3383'], [3588, 'Sunan an-Nasa’i 5']]
+/** HadeethEnc's number for each hadith, and where it stands in the book. Every language has its own round of those published in it; Malay has the fewest. */
+const PICKS = [[5382, 'Sahih Muslim 482'], [3591, 'Sahih Muslim 233'], [4198, 'Sahih al-Bukhari 574'], [65000, 'Sahih Muslim 16'], [3441, 'Sahih al-Bukhari 645'], [3567, 'Jami‘ at-Tirmidhi 3383'], [6263, 'Sahih Muslim 245'], [3588, 'Sunan an-Nasa’i 5'], [3031, 'Sahih al-Bukhari 723'], [4717, 'Sahih al-Bukhari 13'], [5479, 'Sunan Abi Dawud 521'], [3581, 'Sahih al-Bukhari 6488'], [5436, 'Sahih al-Bukhari 662'], [5913, 'Sahih al-Bukhari 5027'], [3553, 'Sahih al-Bukhari 2996'], [5509, 'Jami‘ at-Tirmidhi 3370']]
+/** The longest translation used, in characters. A longer one would push the solat times off the first page of a phone, and none may be shortened. */
+const LONGEST = 330
 /** The app's language code, where HadeethEnc uses another. */
 const CODES = { 'zh-Hans': 'zh', 'fa-AF': 'prs', fil: 'tl', ckb: 'ku', tw: 'ak' }
 
@@ -25,7 +27,8 @@ for (const [id, src] of PICKS) {
     if (!en.translations.includes(code)) continue
     const x = await one(id, code)
     if (!x.hadeeth || String(x.id) !== String(id)) throw new Error(`${id} ${code}: no text`)
-    mean[lang] = tidy(x.hadeeth); used.add(lang)
+    const text = tidy(x.hadeeth); if (text.length > LONGEST) continue
+    mean[lang] = text; used.add(lang)
   }
   hadith.push({ id, src, ar: tidy(en.hadeeth_ar), mean })
   console.log(src, Object.keys(mean).length, 'languages')
