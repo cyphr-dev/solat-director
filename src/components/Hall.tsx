@@ -3,7 +3,7 @@ import { Body } from '@/components/Figure'
 import { cn } from '@/lib/utils'
 import type { Pose } from '@/lib/solat'
 import type { Masjid } from '@/lib/sky'
-import { Border, Frame, GEO, StarsOnArch, Weave } from '@/components/Geometry'
+import { Border, Frame, GEO, Grain, StarsOnArch, Weave } from '@/components/Geometry'
 
 /** A pointed arch around the line x = cx: half width w, sides that rise from `base` to `spring`, and the point at `apex`. */
 export function arch(cx: number, w: number, spring: number, apex: number, base: number) {
@@ -77,14 +77,14 @@ function Arches({ masjid, header, sky, floor, className, room, behind }: { masji
   const { hor, end } = m, cx = W / 2, spring = apex + rise
   const over = behind && !document.documentElement.hasAttribute('data-contrast') ? Math.max(0, Math.min((end - apex) * .5, H * .2)) : 0
   const said = Math.min(over ? .95 : .8, Math.max(.5, (end - apex) / (hor - apex || 1))) // the bright low sky starts below the words
-  const L = 74 + 50 * (1 - phone)
+  const L = 128 + 72 * (1 - phone)
   const k = Math.max(0, Math.min((hor - end - 6 + over) / 215, w * .9 / 220, .94 * Math.max(1, W / 1440)))
   return (
     <div ref={ref} className={cn('relative isolate flex flex-col overflow-hidden', className)}>
       {hor > 0 && <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true" className="absolute inset-0 -z-10">
         <defs>
-          <linearGradient id={`${id}s`} x1="0" y1={apex} x2="0" y2={hor} gradientUnits="userSpaceOnUse"><Sky at={[0, said, said + (1 - said) * .66, 1]} /></linearGradient>
-          <radialGradient id={`${id}g`} gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform={`translate(${cx} ${hor}) scale(${w * 1.05} ${Math.max(1, Math.min(w * .47, hor - end + 14))})`}><stop offset="0" style={{ stopColor: 'var(--s3)', stopOpacity: .95 }} /><stop offset=".35" style={{ stopColor: 'var(--s3)', stopOpacity: 'var(--glow)' }} /><stop offset="1" style={{ stopColor: 'var(--s3)', stopOpacity: 0 }} /></radialGradient>
+          <linearGradient id={`${id}s`} x1="0" y1={apex} x2="0" y2={hor} gradientUnits="userSpaceOnUse"><Sky at={GEO ? [0, said * .8, said + (1 - said) * .62, 1.12] : [0, said, said + (1 - said) * .66, 1]} /></linearGradient>
+          <radialGradient id={`${id}g`} gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform={`translate(${cx} ${hor}) scale(${w * 1.05} ${Math.max(1, Math.min(w * .47, (hor - end + 14) * (GEO ? 1.35 : 1)))})`}><stop offset="0" style={{ stopColor: 'var(--s3)', stopOpacity: GEO ? .6 : .95 }} /><stop offset=".35" style={{ stopColor: 'var(--s3)', stopOpacity: 'var(--glow)' }} /><stop offset="1" style={{ stopColor: 'var(--s3)', stopOpacity: 0 }} /></radialGradient>
           <linearGradient id={`${id}f`} x1="0" y1={hor} x2="0" y2={H} gradientUnits="userSpaceOnUse"><stop offset="0" style={{ stopColor: 'var(--f1)' }} /><stop offset=".42" style={{ stopColor: 'var(--g)' }} /></linearGradient>
           <linearGradient id={`${id}p`} x1="0" y1={hor} x2="0" y2={hor + (H - hor) * .62} gradientUnits="userSpaceOnUse"><stop offset="0" style={{ stopColor: 'var(--edge)', stopOpacity: 'var(--spill)' }} /><stop offset="1" style={{ stopColor: 'var(--edge)', stopOpacity: 0 }} /></linearGradient>
           <linearGradient id={`${id}e`} x1="0" y1={apex - 100} x2="0" y2={hor} gradientUnits="userSpaceOnUse"><stop offset="0" style={{ stopColor: 'var(--edge)', stopOpacity: .12 }} /><stop offset="1" style={{ stopColor: 'var(--edge)', stopOpacity: .95 }} /></linearGradient>
@@ -102,18 +102,18 @@ function Arches({ masjid, header, sky, floor, className, room, behind }: { masji
         {!GEO && <g clipPath={`url(#${id}c)`} mask={over ? `url(#${id}m)` : undefined}><g transform={`translate(${cx} ${hor + 1}) scale(${k})`}><MasjidShape masjid={masjid} /></g></g>}
         {GEO && <>
           <defs>
-            <Weave id={`${id}l`} L={L} x={cx} y={hor - L * .5} line="var(--screen)" width={L / 26} />
-            <Weave id={`${id}z`} L={L * 1.15} x={cx} y={apex} line="var(--edge)" width={1.1} />
-            <linearGradient id={`${id}lf`} x1="0" y1={apex} x2="0" y2={hor} gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#fff" stopOpacity=".05" /><stop offset={said * .8} stopColor="#fff" stopOpacity=".08" /><stop offset={Math.min(.97, said + .06)} stopColor="#fff" stopOpacity=".9" /><stop offset="1" stopColor="#fff" /></linearGradient>
+            <Weave id={`${id}l`} L={L} x={cx} y={hor} fill="#ffffff24" line="var(--screen)" width={1.5 + .7 * (1 - phone)} />
+            <Weave id={`${id}z`} L={L * 1.25} x={cx} y={apex} line="var(--edge)" width={1} />
+            <linearGradient id={`${id}lf`} x1="0" y1={apex} x2="0" y2={hor} gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset={said * .72} stopColor="#fff" stopOpacity="0" /><stop offset={Math.min(.97, said + .06)} stopColor="#fff" stopOpacity=".36" /><stop offset="1" stopColor="#fff" stopOpacity=".5" /></linearGradient>
             <mask id={`${id}lm`} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}><rect width={W} height={H} fill={`url(#${id}lf)`} /></mask>
           </defs>
-          <g clipPath={`url(#${id}c)`}><rect width={W} height={hor + 1} fill={`url(#${id}l)`} mask={`url(#${id}lm)`} /></g>
+          <g clipPath={`url(#${id}c)`}><rect width={W} height={hor + 1} fill={`url(#${id}l)`} mask={`url(#${id}lm)`} /><Grain id={`${id}n`} w={W} h={hor} /></g>
         </>}
         <path d={`M${cx - w} ${hor}H${cx + w}L${cx + w * 1.75} ${H}H${cx - w * 1.75}Z`} fill={`url(#${id}p)`} />
         {[2, 1, 0].map((i) => {
           const [wide, tall, up, upPhone] = WALLS[i], g = wide + (tall - wide) * phone, a = apex + up + (upPhone - up) * phone, s = spring + (2 - i) * 12 * (1 - phone) + 4, b = hor + [34 + 18 * (1 - phone), 14 + 8 * (1 - phone), 0][i], t = thick * (1 - .22 * i)
           const outer = arch(cx, w * g, i === 2 ? spring : s, a, b), band = outer + arch(cx, w * g - t, i === 2 ? spring : s, a + t * 1.25, b)
-          return <g key={i} fillRule="evenodd"><path d={`M-9 -400H${W + 9}V${b}H-9Z${outer}`} fill={`url(#${id}w${i})`} /><path d={band} style={{ fill: `var(--w${Math.min(i + 1, 2)})` }} /><path d={band} fill={`url(#${id}e)`} opacity={.35 + .3 * i} />{GEO && <path d={`M-9 -400H${W + 9}V${b}H-9Z${outer}`} fill={`url(#${id}z)`} opacity=".13" />}{GEO && i === 2 && <StarsOnArch cx={cx} w={w - t / 2} spring={spring} apex={a + t * .62} base={b - t * .3} size={Math.max(12, t * .95)} ink={{ line: 'var(--ink)', gem: 'var(--gem)' }} />}</g>
+          return <g key={i} fillRule="evenodd"><path d={`M-9 -400H${W + 9}V${b}H-9Z${outer}`} fill={`url(#${id}w${i})`} /><path d={band} style={{ fill: `var(--w${Math.min(i + 1, 2)})` }} /><path d={band} fill={`url(#${id}e)`} opacity={.35 + .3 * i} />{GEO && <path d={`M-9 -400H${W + 9}V${b}H-9Z${outer}`} fill={`url(#${id}z)`} opacity=".07" />}{GEO && i === 2 && <StarsOnArch cx={cx} w={w - t / 2} spring={spring} apex={a + t * .62} base={b - t * .3} size={Math.max(12, t * .95)} ink={{ line: 'var(--ink)', gem: 'var(--gem)' }} />}</g>
         })}
       </svg>}
       {header}
@@ -156,18 +156,18 @@ export function Skyline({ masjid, className, size, stars = 90 }: { masjid: Masji
 
 /** DRAFT: the top of a page, with a pattern where the masjid was. */
 function Field({ className }: { className?: string }) {
-  const [ref, { w, h }] = useSize<HTMLDivElement>(), id = useId(), b = GEO === 'b', L = b ? 118 : 84, T = 22, low = h < 80
+  const [ref, { w, h }] = useSize<HTMLDivElement>(), id = useId(), b = GEO === 'b', L = b ? 118 : 150, T = 22, low = h < 80
   return (
     <div ref={ref} aria-hidden="true" className={cn('skyline absolute inset-0 -z-10 overflow-hidden', className)} style={b ? { background: 'linear-gradient(100deg, var(--s0), var(--s1))' } : undefined}>
       {w > 0 && <svg width={w} height={h} className="absolute inset-0">
         <defs>
-          <Weave id={`${id}w`} L={L} x={w / 2} y={b ? h * .4 : h - L * .5} line={b ? '#fff' : 'var(--screen)'} width={b ? 1.1 : L / 26} fill={b ? '#ffffff12' : undefined} />
+          <Weave id={`${id}w`} L={L} x={w / 2} y={b ? h * .4 : h} line={b ? '#fff' : 'var(--screen)'} width={b ? 1.1 : 1.7} fill={b ? '#ffffff12' : '#ffffff24'} />
           <linearGradient id={`${id}f`} x1="0" y1="0" x2="0" y2="1"><stop offset=".42" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#fff" /></linearGradient>
           <linearGradient id={`${id}s`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity=".12" /><stop offset=".45" stopColor="#fff" stopOpacity=".5" /><stop offset="1" stopColor="#fff" /></linearGradient>
           <mask id={`${id}m`}><rect width={w} height={h} fill={`url(#${id}${b ? 's' : 'f'})`} /></mask>
         </defs>
         {!b && <Stars w={w} h={h * .5} n={60} />}
-        <rect width={w} height={h} fill={`url(#${id}w)`} mask={`url(#${id}m)`} opacity={b ? .42 : 1} />
+        <rect width={w} height={h} fill={`url(#${id}w)`} mask={`url(#${id}m)`} opacity={b ? .42 : .45} />{!b && <Grain id={`${id}n`} w={w} h={h} />}
       </svg>}
       {b && !low && <div className="absolute inset-x-0 bottom-0"><Border T={T} ink={{ line: '#ffffffb0', gem: 'var(--cue)', ground: 'color-mix(in srgb, var(--s0) 88%, #000)' }} /></div>}
     </div>
@@ -197,8 +197,8 @@ export function Spot({ pose }: { pose: Pose }) {
     const b = GEO === 'b', edge = b ? 'M1 1H109V189H1Z' : arch(55, 54, 78, 2, 190)
     return (
       <svg viewBox="0 0 110 190" aria-hidden="true">
-        <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><Sky at={[0, .45, .85, 1]} /></linearGradient><Weave id={`${id}w`} L={52} x={55} y={95} line="#fff" width={.8} /><clipPath id={`${id}c`}><path d={edge} /></clipPath></defs>
-        <g clipPath={`url(#${id}c)`}><rect width="110" height="190" fill={`url(#${id})`} /><rect width="110" height="190" fill={`url(#${id}w)`} opacity=".3" /></g>
+        <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><Sky at={[0, .45, .85, 1]} /></linearGradient><Weave id={`${id}w`} L={GEO === 'b' ? 52 : 96} x={55} y={60} line="#fff" width={.7} /><clipPath id={`${id}c`}><path d={edge} /></clipPath></defs>
+        <g clipPath={`url(#${id}c)`}><rect width="110" height="190" fill={`url(#${id})`} /><rect width="110" height="190" fill={`url(#${id}w)`} opacity={GEO === 'b' ? .3 : .16} /></g>
         <path d={edge} fill="none" style={{ stroke: 'var(--cue)' }} strokeWidth="1.6" />{b && <path d="M6 6H104V184H6Z" fill="none" stroke="#fff" strokeOpacity=".5" />}
         <g transform="translate(7.7 84) scale(.86)"><Body pose={pose} edge="var(--s1)" /></g>
       </svg>
@@ -225,7 +225,7 @@ export function SolatDoor({ id: solat }: { id: string }) {
         <defs><linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1"><Sky at={[0, .4, .72, .8]} /></linearGradient><clipPath id={`${id}c`}><path d={a} /></clipPath></defs>
         <g clipPath={`url(#${id}c)`}>
           <rect width={w} height={h} fill={`url(#${id}s)`} /><Stars w={w} h={h * .5} n={Math.round(w / 8)} seed={solat.length * 31 + 232} />
-          {GEO && <><defs><Weave id={`${id}w`} L={62} x={w / 2} y={low * .5} line="#fff" width={.9} /></defs><rect width={w} height={low} fill={`url(#${id}w)`} opacity=".28" /></>}{solat === 'isyak' && <path d={`M${w * .53} ${h * .14}a${w * .085} ${w * .085} 0 1 0 ${w * .05} ${w * .115}a${w * .075} ${w * .075} 0 0 1 ${-w * .05} ${-w * .115}`} fill="#fff" />}
+          {GEO && <><defs><Weave id={`${id}w`} L={GEO === 'b' ? 62 : 120} x={w / 2} y={low * .5} line="#fff" width={.9} /></defs><rect width={w} height={low} fill={`url(#${id}w)`} opacity={GEO === 'b' ? .28 : .13} /></>}{solat === 'isyak' && <path d={`M${w * .53} ${h * .14}a${w * .085} ${w * .085} 0 1 0 ${w * .05} ${w * .115}a${w * .075} ${w * .075} 0 0 1 ${-w * .05} ${-w * .115}`} fill="#fff" />}
           {sun && <g fill={solat === 'zohor' ? '#fff' : solat === 'asar' ? '#fff0c4' : '#ffe3a6'}><circle cx={w * sun[0]} cy={h * sun[1]} r={k * .15} opacity=".25" /><circle cx={w * sun[0]} cy={h * sun[1]} r={k * .085} /></g>}
           <rect y={low} width={w} height={h - low} fill="#0c1226" /><path d={`M${w * .3} ${low}H${w * .7}L${w} ${h}H0Z`} opacity=".12" style={{ fill: '#a9b8e0' }} />
         </g>

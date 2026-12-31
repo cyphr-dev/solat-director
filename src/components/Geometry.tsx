@@ -26,11 +26,11 @@ function shape(cx: number, cy: number, n: number, r: number, at: number, lean: n
 const DEG = Math.PI / 180
 
 /** Twelve-pointed stars, on a grid of twelve-, six- and four-sided shapes. One repeat is L wide and L√3 high. */
-export function twelve(L: number) {
+export function twelve(L: number, calm = GEO === 'a') {
   const a = L / 4.7320508, H = L * Math.sqrt(3), lean = 60 * DEG, big = a * 1.8660254, hex = a * .8660254
   const at = [[0, 0], [L, 0], [0, H], [L, H], [L / 2, H / 2]], h3 = L / Math.sqrt(3)
   let lines = '', stars = ''
-  for (const [x, y] of at) { lines += star(x, y, 12, big, 0, lean, 1) + star(x, y, 12, big, 0, lean, 4); stars += shape(x, y, 12, big, 0, lean) }
+  for (const [x, y] of at) { lines += star(x, y, 12, big, 0, lean, 1) + (calm ? '' : star(x, y, 12, big, 0, lean, 4)); stars += shape(x, y, 12, big, 0, lean) }
   for (const [x, y] of [[L / 2, h3 / 2], [0, H / 2 - h3 / 2], [L, H / 2 - h3 / 2], [0, H / 2 + h3 / 2], [L, H / 2 + h3 / 2], [L / 2, H - h3 / 2]]) lines += star(x, y, 6, hex, 30 * DEG, lean)
   for (const [x, y, t] of [[L / 2, 0, 0], [L / 2, H, 0], [0, H / 2, 0], [L, H / 2, 0], [L / 4, H / 4, 60], [L * .75, H * .75, 60], [L * .75, H / 4, 120], [L / 4, H * .75, 120]]) lines += star(x, y, 4, a / 2, t * DEG, lean)
   return { w: L, h: H, lines, stars }
@@ -43,7 +43,7 @@ export function Weave({ id, L, x = 0, y = 0, line, width = 1, fill }: { id: stri
 /** One repeat of a border: an eight-pointed star with its lines running on into the next. */
 function Knot({ T, line, gem, ground }: { T: number; line: string; gem: string; ground?: string }) {
   const lean = 67.5 * DEG, c = T / 2, w = Math.max(.8, T / 22)
-  return <>{ground && <rect width={T + .3} height={T} style={{ fill: ground }} />}<path d={shape(c, c, 8, T / 2, 0, 45 * DEG)} style={{ stroke: line, fill: 'none' }} strokeWidth={w} /><path d={star(c, c, 8, T / 2, 0, lean, 3)} fill="none" style={{ stroke: line }} strokeWidth={w * .8} /><path d={shape(c, c, 8, T * .2, 22.5 * DEG, 45 * DEG)} style={{ fill: gem }} /></>
+  return <>{ground && <rect width={T + .3} height={T} style={{ fill: ground }} />}<path d={shape(c, c, 8, T / 2, 0, 45 * DEG)} style={{ stroke: line, fill: 'none' }} strokeWidth={w} />{GEO === 'b' && <path d={star(c, c, 8, T / 2, 0, lean, 3)} fill="none" style={{ stroke: line }} strokeWidth={w * .8} />}<path d={shape(c, c, 8, T * .2, 22.5 * DEG, 45 * DEG)} style={{ fill: gem }} /></>
 }
 export interface Ink { line: string; gem: string; ground?: string }
 /** A straight border that fills its parent's width or height, always with whole stars. */
@@ -71,9 +71,11 @@ export function StarsOnArch({ cx, w, spring, apex, base, size, ink }: { cx: numb
   for (let y = base; y > spring; y -= 2) pts.push([-w, y])
   for (let t = 0; t <= 1.0001; t += .005) { const u = 1 - t, f = (i: number) => u ** 3 * P[0][i] + 3 * u * u * t * P[1][i] + 3 * u * t * t * P[2][i] + t ** 3 * P[3][i]; pts.push([f(0), f(1)]) }
   pts.reverse()
-  let len = 0; const at = pts.map((p, i) => (len += i ? Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0)), n = Math.round(len / (size * 1.25)), step = len / n
+  let len = 0; const at = pts.map((p, i) => (len += i ? Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0)), n = Math.round(len / (size * 2.6)), step = len / n
   const spots = Array.from({ length: n }, (_, i) => pts[at.findIndex((v) => v >= i * step - .01)])
-  return <>{spots.flatMap(([x, y], i) => (i ? [x, -x] : [0]).map((q) => <path key={`${i} ${q}`} d={shape(cx + q, y, 8, size * .4, 0, 45 * DEG)} style={{ fill: i % 2 ? 'none' : ink.gem, stroke: i % 2 ? ink.line : 'none' }} strokeWidth={1} />))}</>
+  return <>{spots.flatMap(([x, y], i) => (i ? [x, -x] : [0]).map((q) => <path key={`${i} ${q}`} d={shape(cx + q, y, 8, size * .4, 0, 45 * DEG)} style={{ fill: ink.gem }} />))}</>
 }
+/** A very fine grain, which keeps a soft gradient from showing bands. */
+export const Grain = ({ id, w, h }: { id: string; w: number; h: number }) => <><filter id={id} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch" /><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .9 0 0 0 -.38" /></filter><rect width={w} height={h} filter={`url(#${id})`} opacity=".16" /></>
 /** A number in an eight-pointed star, like the mark at the end of an ayah. */
 export const StarBadge = ({ on, children }: { on: boolean; children: ReactNode }) => <span aria-hidden="true" className={cn('relative grid size-10 shrink-0 place-content-center font-bold', on && 'text-primary-foreground')}><svg viewBox="0 0 40 40" className={cn('absolute inset-0 size-full', on ? 'fill-primary' : 'fill-foreground/12')}><path d={shape(20, 20, 8, 19, 22.5 * DEG, 45 * DEG)} /></svg><span className="relative">{children}</span></span>

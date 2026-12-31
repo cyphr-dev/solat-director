@@ -34,6 +34,13 @@
   --w0: #000; --w1: #000; --w2: #000; --edge: #6f7fae; --f1: #10142a; --g: #000; --card: #0b0e16; --fig: #05070f; --rim: #8f9cc8; --soft: #c3cfea; --line: #ffffff3d; --field: #6f7fae; --muted: #1a2032; --accent: #2b3450; --spill: .32;
   --pg: #000; --pg-line: #1a2040; --pg-card: #000; --pg-edge: #2c3658; --pg-item: #141a30;
 }
+/* DRAFT: one family of colours for each sky, deep at the top, with a soft light low behind the lattice */
+[data-geo='a'][data-sky='subuh'], [data-geo='a'] [data-sky='subuh'] { --s0: #14203c; --s1: #283b60; --s2: #58739a; --s3: #b7c8da; --glow: .3; }
+[data-geo='a'][data-sky='zohor'], [data-geo='a'] [data-sky='zohor'] { --s0: #0b3542; --s1: #135260; --s2: #3b8490; --s3: #a8d6d6; --glow: .3; }
+[data-geo='a'][data-sky='asar'], [data-geo='a'] [data-sky='asar'] { --s0: #22334e; --s1: #38506f; --s2: #75889f; --s3: #dfdcc4; --glow: .3; }
+[data-geo='a'][data-sky='maghrib'], [data-geo='a'] [data-sky='maghrib'] { --s0: #28172f; --s1: #492a4b; --s2: #895470; --s3: #dba9b2; --glow: .3; }
+[data-geo='a'][data-sky='isyak'], [data-geo='a'] [data-sky='isyak'] { --s0: #060a17; --s1: #0d1530; --s2: #1d2b56; --s3: #50639c; --glow: .3; }
+[data-flat][data-sky] { --s1: var(--s0); --s2: var(--s0); --s3: var(--s0); --glow: 0; --star: 0; } [data-flat] { --screen: color-mix(in srgb, var(--s0) 70%, #fff) !important; }
 /* the strip of solat times under the home page's hall */
 :root { --strip: #fff; --strip-ink: #0f172a; --strip-soft: #475569; --strip-line: #0f172a24; --cast: 0 6px 28px #0f172a80, 0 1px 5px #0f172a59; }
 :root[data-look='pure'] { --strip: #000; --strip-ink: #fff; --strip-soft: #c3cfea; --strip-line: #ffffff3d; --cast: 0 1px 0 #ffffff3d, 0 10px 34px #6f7fae4d; }
