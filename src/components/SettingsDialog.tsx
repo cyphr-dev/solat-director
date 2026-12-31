@@ -5,7 +5,7 @@ import { Slider } from '@/components/ui/slider'
 import { CameraTest } from '@/components/CameraTest'
 import { Flow } from '@/components/Pages'
 import { Check, Choice, Dropdown, H, Note, Panel } from '@/components/Panel'
-import type { SetSettings, Settings } from '@/lib/settings'
+import { looks, type SetSettings, type Settings } from '@/lib/settings'
 import type { T } from '@/lib/i18n'
 
 /** The settings that every solat shares. */
@@ -21,7 +21,7 @@ export function SettingsDialog({ s, set, t, onClose }: { s: Settings; set: SetSe
             <Check id="meaning" on={s.meaning} set={(meaning) => set({ meaning })}>{t('meaning')}</Check>
             <Check id="translit" on={s.translit} set={(translit) => set({ translit })}>{t('translit')}</Check>
             <H>{t('colours')}</H>
-            <Choice label={t('colours')} value={s.look} items={[['light', t('light')], ['dark', t('dark')], ['pure', t('pure')]]} onChange={(look) => set({ look })} />
+            <Choice label={t('colours')} value={s.look} items={looks(t)} onChange={(look) => set({ look })} />
             <Check id="contrast" on={s.contrast} set={(contrast) => set({ contrast })}>{t('contrast')}</Check>
             {/* one block, so that the note stays with what it explains */}
             <div data-group="screen" className="short:[&_h3]:mt-0 short:[&_h3]:mb-1 short:[&_p]:mt-1 short:[&_p]:leading-snug">

@@ -1,15 +1,18 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useState, useSyncExternalStore } from 'react'
+import type { T } from '@/lib/i18n'
 import type { Place } from '@/lib/times'
 import { LANGUAGES, MAX_RAKAAT, SHOWS, shortSeries, solatOf, whole, withRows, type After, type Pick, type Plan, type Series, type Show, type SolatId } from '@/lib/solat'
 
 /** A solat begun before. A saved solat is kept by its id, so the list always shows it as it is now. */
 export type Recent = { at: number; solat: SolatId; plan: Pick[][] } | { at: number; preset: string }
+export type Look = 'auto' | 'light' | 'dark' | 'pure'
 export interface Settings {
   solat: SolatId; plans: Partial<Record<SolatId, Pick[][]>>; show: Show
   /** the user's own saved solat, and which of them is open ('' for none) */
   presets: Plan[]; preset: string
   after: After[]; lang: string; meaning: boolean; translit: boolean
-  look: 'light' | 'dark' | 'pure'; scale: number; rot: 0 | 90 | 270
+  /** auto: light or dark, as the device is set */
+  look: Look; scale: number; rot: 0 | 90 | 270
   contrast: boolean; bigButtons: boolean; dwell: boolean
   recent: Recent[]
   place: Place | null; method: string; hanafi: boolean
@@ -25,7 +28,7 @@ const firstLang = () => {
   return 'en'
 }
 function read(): Settings {
-  const s: Settings = { solat: 'subuh', plans: {}, show: showAll(true), presets: [], preset: '', after: [], lang: firstLang(), meaning: true, translit: true, look: 'dark', scale: 1, rot: 0, contrast: false, bigButtons: false, dwell: false, recent: [], place: null, method: '', hanafi: false, camera: false, timed: true, pace: 45 }
+  const s: Settings = { solat: 'subuh', plans: {}, show: showAll(true), presets: [], preset: '', after: [], lang: firstLang(), meaning: true, translit: true, look: 'auto', scale: 1, rot: 0, contrast: false, bigButtons: false, dwell: false, recent: [], place: null, method: '', hanafi: false, camera: false, timed: true, pace: 45 }
   try { const o = JSON.parse(localStorage.getItem(KEY) ?? 'null'); if (o) return { ...s, ...o, show: { ...s.show, ...o.show } } } catch { /* private window: start fresh */ }
   return s
 }
@@ -68,6 +71,17 @@ export const remember = (s: Settings): Partial<Settings> => {
   return { recent: [now, ...s.recent.filter((x) => what(x) !== what(now))].slice(0, 12) }
 }
 export const SCALE = { min: .6, max: 2, step: .1 }
+
+const LOOKS: Look[] = ['auto', 'light', 'dark', 'pure']
+export const looks = (t: T) => LOOKS.map((x): [Look, string] => [x, lookName(x, t)])
+export const lookName = (x: Look, t: T) => t(x === 'auto' ? 'autoLook' : x)
+export const nextLook = (x: Look) => LOOKS[(LOOKS.indexOf(x) + 1) % LOOKS.length]
+const darkDevice = matchMedia('(prefers-color-scheme: dark)')
+/** The colours to show now. Auto changes with the device, also while the app is open. */
+export function useLook(look: Look) {
+  const dark = useSyncExternalStore((f) => { darkDevice.addEventListener('change', f); return () => darkDevice.removeEventListener('change', f) }, () => darkDevice.matches)
+  return look === 'auto' ? (dark ? 'dark' : 'light') : look
+}
 
 export function useSettings() {
   const [s, setS] = useState(read)

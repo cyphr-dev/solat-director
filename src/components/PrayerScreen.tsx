@@ -13,7 +13,7 @@ import { cameraText } from '@/components/CameraTest'
 import { CameraFollower } from '@/lib/camera'
 import { Follower } from '@/lib/follow'
 import { pageHtml, paginate, words, type Laid } from '@/lib/paginate'
-import type { SetSettings, Settings } from '@/lib/settings'
+import { lookName, nextLook, type SetSettings, type Settings } from '@/lib/settings'
 import type { Step } from '@/lib/solat'
 import type { T } from '@/lib/i18n'
 
@@ -234,7 +234,7 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
               <Check id="menuMeaning" on={s.meaning} set={(meaning) => set({ meaning })}>{t('meaning')}</Check>
               <Check id="menuTimer" on={s.timed} set={(timed) => set({ timed })}>{t('pageTimer')}</Check>
               <Check id="menuContrast" on={s.contrast} set={(contrast) => set({ contrast })}>{t('contrast')}</Check>
-              <Button variant="outline" onClick={() => set((o) => ({ look: ({ light: 'dark', dark: 'pure', pure: 'light' } as const)[o.look] }))}>{t('colours')}<span>{t(s.look)}</span></Button>
+              <Button variant="outline" onClick={() => set((o) => ({ look: nextLook(o.look) }))}>{t('colours')}<span>{lookName(s.look, t)}</span></Button>
               <Button variant="outline" onClick={() => set((o) => ({ rot: ({ 0: 90, 90: 270, 270: 0 } as const)[o.rot] }))}>{t('turnScreen')}</Button>
               <Button variant="outline" onClick={() => { full(); closeMenu() }}>{t('fullScreen')}</Button>
               <Button onClick={onEnd}>{t('endSolat')}</Button>

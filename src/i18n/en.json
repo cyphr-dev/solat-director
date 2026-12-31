@@ -30,6 +30,7 @@
  "meaning": "Meaning",
  "translit": "Transliteration",
  "colours": "Colours",
+ "autoLook": "Auto",
  "light": "Light",
  "dark": "Dark",
  "pure": "Pure dark",

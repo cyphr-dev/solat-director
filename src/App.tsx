@@ -6,7 +6,7 @@ import { PrayerScreen } from '@/components/PrayerScreen'
 import { useDpad } from '@/lib/dpad'
 import { useDwell } from '@/lib/dwell'
 import { isRtl, menuLang, translator } from '@/lib/i18n'
-import { planOf, remember, useSettings } from '@/lib/settings'
+import { planOf, remember, useLook, useSettings } from '@/lib/settings'
 import { useSky } from '@/lib/sky'
 import { buildSteps, planName, type Step } from '@/lib/solat'
 
@@ -30,13 +30,13 @@ export default function App() {
   const at = useRef({ i: 0, p: 0 }), begun = useRef('') // where the solat is, kept so that one ended by mistake can go on
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
-  const lang = menuLang(s.lang), t = useMemo(() => translator(lang), [lang]), sky = useSky(s, view === 'plan' || view === 'pray'), [part, setPart] = useState<ChoosePart>('usual')
+  const lang = menuLang(s.lang), t = useMemo(() => translator(lang), [lang]), look = useLook(s.look), sky = useSky(s, view === 'plan' || view === 'pray'), [part, setPart] = useState<ChoosePart>('usual')
 
   useLayoutEffect(() => {
     const h = document.documentElement
-    h.lang = lang; h.dir = isRtl(lang) ? 'rtl' : 'ltr'; h.dataset.look = s.look; h.dataset.sky = sky
+    h.lang = lang; h.dir = isRtl(lang) ? 'rtl' : 'ltr'; h.dataset.look = look; h.dataset.sky = sky
     h.toggleAttribute('data-contrast', s.contrast); h.toggleAttribute('data-dwell', s.dwell)
-  }, [lang, s.look, s.contrast, s.dwell, sky])
+  }, [lang, look, s.contrast, s.dwell, sky])
   const [, resized] = useState(0)
   useEffect(() => { const f = () => resized((n) => n + 1); addEventListener('resize', f); return () => removeEventListener('resize', f) }, [])
   sizeText(view === 'pray' ? 0 : s.scale) // before the page is drawn, because its parts are fitted to this size
