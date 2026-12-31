@@ -2,8 +2,7 @@ import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Body } from '@/components/Figure'
 import { cn } from '@/lib/utils'
 import type { Pose } from '@/lib/solat'
-import { Grain } from '@/components/Geometry'
-import { Corners, drop, Frame, opening, Run } from '@/components/Ornament'
+import { Corners, drop, Frame, Grain, opening, Run } from '@/components/Ornament'
 
 export function useSize<E extends HTMLElement>() {
   const ref = useRef<E>(null), [size, setSize] = useState({ w: 0, h: 0 })
@@ -66,7 +65,7 @@ export function Hall({ header, sky, floor, className, room }: { header?: ReactNo
         <g clipPath={`url(#${id}c)`}>
           <rect width={W} height={H} fill={`url(#${id}s)`} /><Stars w={W} h={apex + (low - apex) * .6} n={Math.round(W / 9)} /><rect width={W} height={H} fill={`url(#${id}g)`} /><Grain id={`${id}n`} w={W} h={hor} />
         </g>
-        <Corners x={side + T} y={y0 + T} w={W - 2 * (side + T)} h={hor - y0 - 2 * T} hole={hole} R={Math.max(9, Math.min(lobe * .27, 26))} line={Math.max(1.4, T * .08)} />
+        <Corners x={side + T} y={y0 + T} w={W - 2 * (side + T)} h={hor - y0 - 2 * T} hole={hole} line={Math.max(1.4, T * .08)} />
         <Frame x={side} y={y0} w={W - 2 * side} h={hor - y0} T={T} />
       </svg>}
       {header}
@@ -98,7 +97,7 @@ export function Spot({ pose }: { pose: Pose }) {
     <svg viewBox="0 0 110 190" aria-hidden="true">
       <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><Sky at={[0, .45, .85, 1]} /></linearGradient></defs>
       <path d={NICHE} fill={`url(#${id})`} />
-      <Corners x={4} y={4} w={102} h={182} hole={NICHE} R={7} line={.9} />
+      <Corners x={4} y={4} w={102} h={182} hole={NICHE} line={.9} />
       <path d="M1 1H109V189H1ZM4 4H106V186H4Z" fill="none" style={{ stroke: 'var(--orn)' }} strokeWidth=".9" />
       <g transform="translate(7.7 82) scale(.86)"><Body pose={pose} edge="var(--s1)" /></g>
     </svg>
@@ -121,7 +120,7 @@ export function SolatDoor({ id: solat }: { id: string }) {
           {sun && <g fill={solat === 'zohor' ? '#fff' : solat === 'asar' ? '#fff0c4' : '#ffe3a6'}><circle cx={w * sun[0]} cy={h * sun[1]} r={k * .15} opacity=".25" /><circle cx={w * sun[0]} cy={h * sun[1]} r={k * .085} /></g>}
           <rect y={low} width={w} height={h - low} fill="#0c1226" />
         </g>
-        <Corners x={4} y={4} w={w - 8} h={h - 8} hole={hole} R={Math.max(5, lobe * .27)} line={1} /><rect x={2} y={2} width={Math.max(0, w - 4)} height={h - 4} rx={3} fill="none" style={{ stroke: 'var(--door, var(--orn))', strokeWidth: 'var(--door-w, 1.5)' }} />
+        <Corners x={4} y={4} w={w - 8} h={h - 8} hole={hole} line={1} /><rect x={2} y={2} width={Math.max(0, w - 4)} height={h - 4} rx={3} fill="none" style={{ stroke: 'var(--door, var(--orn))', strokeWidth: 'var(--door-w, 1.5)' }} />
       </svg>}
     </div>
   )

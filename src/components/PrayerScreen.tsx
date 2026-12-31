@@ -6,7 +6,7 @@ import { Alert } from '@/components/ui/alert'
 import { Card } from '@/components/ui/card'
 import { Dialog, DialogClose, DialogOverlay, DialogTitle, dialogBox } from '@/components/ui/dialog'
 import { Check } from '@/components/Panel'
-import { Border } from '@/components/Geometry'
+import { Border } from '@/components/Ornament'
 import { Hall, Spot, useSize } from '@/components/Hall'
 import { ScaleButtons } from '@/components/ScaleButtons'
 import { cameraText } from '@/components/CameraTest'
@@ -50,11 +50,11 @@ function Fitted({ scale, children }: { scale: number; children: ReactNode }) {
     if (!w || fit.done) return
     let id = requestAnimationFrame(() => { id = requestAnimationFrame(() => { // once the arch has settled around the words
       const el = box.current!.firstElementChild!
-      setFit({ key, n: el.scrollHeight > el.clientHeight + 1 && fit.n < 8 ? fit.n + 1 : fit.n, done: el.scrollHeight <= el.clientHeight + 1 || fit.n >= 8 })
+      setFit({ key, n: el.scrollHeight > el.clientHeight + 1 && fit.n < 9 ? fit.n + 1 : fit.n, done: el.scrollHeight <= el.clientHeight + 1 || fit.n >= 9 })
     }) })
     return () => cancelAnimationFrame(id)
   }, [fit, key, w, box])
-  return <div ref={box} style={{ '--fit': 1 - fit.n * .07 } as React.CSSProperties}>{children}</div>
+  return <div ref={box} data-tight={fit.n > 8 || undefined} style={{ '--fit': 1 - Math.min(8, fit.n) * .07 } as React.CSSProperties}>{children}</div>
 }
 
 export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; at0: RefObject<{ i: number; p: number }>; s: Settings; set: SetSettings; t: T; onEnd: () => void }) {
