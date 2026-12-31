@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button'
 import { AppMenu } from '@/components/AppMenu'
 import { Hall, useSize } from '@/components/Hall'
 import { PageButtons } from '@/components/Pages'
-import { NextSolat, TimesList, useTimes } from '@/components/SolatTimes'
+import { NowSolat, TimesList, useTimes } from '@/components/SolatTimes'
 import hadith from '@/data/hadith.json'
 import { OPEN } from '@/lib/back'
 import { cn } from '@/lib/utils'
@@ -30,7 +30,7 @@ export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings
     const look = () => { // two frames later, once the arch has settled around the words
       const hall = box.current!.firstElementChild!
       const over = hall.scrollHeight > hall.clientHeight + 1
-      if (fit.done) { if (over) setThree(true) } // the next solat and the times each get a page
+      if (fit.done) { if (over) setThree(true) } // the solat now and the times each get a page
       else if (over && fit.n < FITS.length - 1) setFit({ key, n: fit.n + 1, done: false }); else setFit({ key, n: fit.n, done: true })
     }
     tries.current = requestAnimationFrame(() => { id = requestAnimationFrame(look) })
@@ -61,9 +61,9 @@ export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings
             <AppMenu s={s} set={set} t={t} />
           </div>
         </header>}
-        sky={at === 0 || !times.got ? verse : at === 1 ? <NextSolat s={s} t={t} lang={lang} times={times} tall stack={h > w} /> : <h2 className="on-sky text-lg font-bold">{t('solatTimes')}</h2>}
+        sky={at === 0 || !times.got ? verse : at === 1 ? <NowSolat s={s} t={t} lang={lang} times={times} tall stack={h > w} /> : <h2 className="on-sky text-lg font-bold">{t('solatTimes')}</h2>}
         floor={<div className="mx-auto grid w-full max-w-[calc(1240px+8vw)] flex-[1_0_auto] content-evenly justify-items-center gap-2 px-[max(12px,4vw)] pt-1 pb-2 text-center tall:gap-4 tall:pt-[min(1rem,1.6dvh)] tall:pb-[min(1.5rem,2dvh)] wide:tall:min-h-[17dvh]">
-          {!split && times.got && <NextSolat s={s} t={t} lang={lang} times={times} stack={h > w} />}
+          {!split && times.got && <NowSolat s={s} t={t} lang={lang} times={times} stack={h > w} />}
           {(split && times.got || unfinished) && <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             {split && times.got && <PageButtons page={at} count={pages} turn={turn} t={t} />}
             {unfinished && <Button id="resume" variant="secondary" size={split ? 'default' : 'lg'} onClick={onResume}>{t('resume', { s: `${unfinished.name}, ${t('rakaatN', { n: unfinished.r })}` })}</Button>}

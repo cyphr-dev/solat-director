@@ -6,7 +6,7 @@ type Dir = 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown'
 const DIRS: Record<Dir, [x: number, y: number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
 const STOPS = 'button:not(:disabled), a[href], input, [role=slider]'
 /** Where the arrows start on a page: its main button, or the solat that comes next. */
-const FIRST = '#start, [data-solat][aria-current], #begin'
+const FIRST = '#start, [data-solat][data-lit], #begin'
 
 const root = document.documentElement
 const on = () => root.hasAttribute('data-pad')

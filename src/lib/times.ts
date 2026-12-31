@@ -54,10 +54,20 @@ function dayTimes(place: Place, method: string, hanafi: boolean, now: Date, plus
   const t = new PrayerTimes(at, new Date(y, m - 1, d + plus), p)
   return [{ id: 'subuh', at: t.fajr }, { id: 'syuruk', at: t.sunrise }, { id: 'zohor', at: t.dhuhr }, { id: 'asar', at: t.asr }, { id: 'maghrib', at: t.maghrib }, { id: 'isyak', at: t.isha }]
 }
-/** Today's times where the place is, and the next solat, which may be tomorrow's Subuh. Null near the poles, when the sun gives none. */
+function turnAt(today: Time[], now: Date, day: (plus: number) => Time[]): Turn {
+  const next = today.find((x) => x.at > now)
+  if (!next) return { id: 'isyak', on: true, till: day(1)[0].at } // Isyak lasts until Subuh
+  if (next.id === 'zohor') return { id: 'zohor', on: false, till: next.at }
+  if (next.id !== 'subuh') return { id: next.id === 'syuruk' ? 'subuh' : (today[today.indexOf(next) - 1].id as Turn['id']), on: true, till: next.at }
+  const last = day(-1), i = last.findIndex((x) => x.at > now) // far north in summer, yesterday's Maghrib or Isyak can begin after midnight
+  return i > 0 ? { id: last[i - 1].id as Turn['id'], on: true, till: last[i].at } : { id: 'isyak', on: true, till: next.at }
+}
+
+/** The solat whose time it is (`on`) and when that time ends. Between Syuruk and Zohor there is none: then it is Zohor, and `till` is when it begins. */
+export interface Turn { id: Exclude<TimeId, 'syuruk'>; on: boolean; till: Date }
+/** Today's times where the place is, and whose turn it is. Null near the poles, when the sun gives none. */
 export function solatTimes(place: Place, method: string, hanafi: boolean, now: Date) {
   const today = dayTimes(place, method, hanafi, now, 0)
   if (today.some((x) => isNaN(+x.at))) return null
-  const next = today.find((x) => x.id !== 'syuruk' && x.at > now) ?? dayTimes(place, method, hanafi, now, 1)[0]
-  return { today, next }
+  return { today, turn: turnAt(today, now, (plus) => dayTimes(place, method, hanafi, now, plus)) }
 }
