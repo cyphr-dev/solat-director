@@ -158,6 +158,8 @@
  "undo": "Undo",
  "touchNote": "On a touch screen, tap the reading to go on and its left edge to go back.",
  "menu": "Menu",
+ "pause": "Pause",
+ "play": "Play",
  "mine": "My solat",
  "custom": "Create a custom solat",
  "savePreset": "Save as preset",

@@ -35,7 +35,7 @@ export function PageButtons({ page, count, turn, past, t }: { page: number; coun
 }
 
 /** Page Up, Page Down and a swipe turn the pages too. */
-function useTurning(box: RefObject<HTMLElement | null>, turn: (d: 1 | -1) => void) {
+export function useTurning(box: RefObject<HTMLElement | null>, turn: (d: 1 | -1) => void) {
   const now = useRef(turn); now.current = turn
   useEffect(() => {
     const el = box.current!

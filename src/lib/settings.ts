@@ -17,6 +17,8 @@ export interface Settings {
   recent: Recent[]
   place: Place | null; method: string; hanafi: boolean
   camera: boolean; timed: boolean; pace: number
+  /** the pages of the home page hadith wait to be turned by hand */
+  hold: boolean
 }
 const KEY = 'solat-director'
 export const showAll = (v: boolean) => Object.fromEntries(SHOWS.map((k) => [k, v || k === 'surah'])) as Show
@@ -28,7 +30,7 @@ const firstLang = () => {
   return 'en'
 }
 function read(): Settings {
-  const s: Settings = { solat: 'subuh', plans: {}, show: showAll(true), presets: [], preset: '', after: [], lang: firstLang(), meaning: true, translit: true, look: 'auto', scale: 1, rot: 0, contrast: false, bigButtons: false, dwell: false, recent: [], place: null, method: '', hanafi: false, camera: false, timed: true, pace: 45 }
+  const s: Settings = { solat: 'subuh', plans: {}, show: showAll(true), presets: [], preset: '', after: [], lang: firstLang(), meaning: true, translit: true, look: 'auto', scale: 1, rot: 0, contrast: false, bigButtons: false, dwell: false, recent: [], place: null, method: '', hanafi: false, camera: false, timed: true, pace: 45, hold: false }
   try { const o = JSON.parse(localStorage.getItem(KEY) ?? 'null'); if (o) return { ...s, ...o, show: { ...s.show, ...o.show } } } catch { /* private window: start fresh */ }
   return s
 }

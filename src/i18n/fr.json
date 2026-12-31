@@ -158,6 +158,8 @@
  "undo": "Annuler",
  "touchNote": "Sur un écran tactile, touchez le texte pour avancer et son bord gauche pour revenir.",
  "menu": "Menu",
+ "pause": "Pause",
+ "play": "Reprendre",
  "mine": "Mes prières",
  "custom": "Créer une prière personnalisée",
  "savePreset": "Enregistrer comme modèle",
