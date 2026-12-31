@@ -59,7 +59,7 @@ export function Choose({ s, set, t, start, onPart, onPlan, onBack }: { s: Settin
   const tiles = { t, past, last }
   return (
     <Screen title={t('choose')} parts={PARTS.map((k) => [k, t(k)])} part={part} onPart={open} onBack={onBack} s={s} set={set} t={t} undo={undo}>
-      {part === 'usual' && <Tiles key="usual" {...tiles} fill items={SOLAT} at={Math.max(0, SOLAT.findIndex((x) => x.id === turn?.id))} minW={6.4} minH={7.5} maxCols={4} render={(x, _, { h }) => <Door key={x.id} id={x.id} ar={x.ar} sky={x.sky} r={x.r} h={h} tag={x.id === turn?.id ? (turn.on ? 'nowTag' : 'nextTag') : undefined} onOpen={() => leave({ solat: x.id, preset: '' })} t={t} />} />}
+      {part === 'usual' && <Tiles key="usual" {...tiles} fill shape={[1.5, 1.9]} items={SOLAT} at={Math.max(0, SOLAT.findIndex((x) => x.id === turn?.id))} minW={6.4} minH={7.5} maxCols={4} render={(x, _, { h }) => <Door key={x.id} id={x.id} ar={x.ar} sky={x.sky} r={x.r} h={h} tag={x.id === turn?.id ? (turn.on ? 'nowTag' : 'nextTag') : undefined} onOpen={() => leave({ solat: x.id, preset: '' })} t={t} />} />}
       {part === 'others' && <Tiles key="others" {...tiles} fill items={OTHERS} minW={9.5} minH={4.75} maxCols={4} render={(x) => (
         <Item key={x.id} asChild variant="outline" className="size-full flex-col flex-nowrap items-start justify-center gap-0 overflow-hidden bg-card px-4 py-1.5 leading-snug shadow-xs"><button data-solat={x.id} onClick={() => leave({ solat: x.id, preset: '' })}>
           <span className="line-clamp-2 w-full text-start font-title text-base/tight font-bold wrap-anywhere hyphens-auto wide:text-lg/tight">{solatName(x.id, t)}</span><span className="text-sm text-muted-foreground">{x.r} {t('rakaat')}</span>

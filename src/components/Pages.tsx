@@ -59,9 +59,10 @@ function useTurning(box: RefObject<HTMLElement | null>, turn: (d: 1 | -1) => voi
 const Foot = ({ buttons, slot, ref }: { buttons: ReactNode; slot?: HTMLElement | null; ref?: RefObject<HTMLDivElement | null> }) => slot ? createPortal(buttons, slot) : <div ref={ref} data-foot className="flex shrink-0 flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-3">{buttons}</div>
 
 /** Things of one size, as many to a page as fit. */
-export function Tiles<X>({ items, minW, minH, maxCols = 9, fill, side, gap = .75, at = 0, reset, render, t, slot, past, last, className }: Shared & {
+export function Tiles<X>({ items, minW, minH, maxCols = 9, fill, shape, side, gap = .75, at = 0, reset, render, t, slot, past, last, className }: Shared & {
   items: X[]; /** the smallest size of one, in rem */ minW: number; minH: number; maxCols?: number
   /** each one grows to share the page */ fill?: boolean; gap?: number
+  /** the best height of one for its width, and the most: the page has as many columns as bring them closest to it, and the height left over goes between them */ shape?: [best: number, most: number]
   /** the page buttons stand at either side, where there is no height for a row of them */ side?: boolean
   /** the one to open at, and what sends the reader back to the first page when it changes */ at?: number; reset?: string
   render: (x: X, i: number, size: { w: number; h: number }) => ReactNode
@@ -71,17 +72,23 @@ export function Tiles<X>({ items, minW, minH, maxCols = 9, fill, side, gap = .75
   useEffect(() => { if (was.current !== reset) { was.current = reset; setFirst(0) } }, [reset])
   const u = rem(), g = gap * u, n = items.length, footer = useRef<HTMLDivElement>(null), [foot, setFoot] = useState(56)
   useLayoutEffect(() => { if (slot) setFoot(0); else if (footer.current) setFoot(footer.current.offsetHeight) })
-  const across = Math.max(1, Math.min(maxCols, Math.floor((w + g) / (minW * u + g))))
+  const most = Math.max(1, Math.min(maxCols, Math.floor((w + g) / (minW * u + g))))
   const down = (space: number) => Math.max(1, Math.floor((space + g) / (minH * u + g)))
-  const paged = !!past || n > across * down(h), beside = paged && side && h - foot < minH * u, room = paged && !beside ? h - foot : h, per = across * down(room)
-  const count = Math.max(1, Math.ceil(n / per)), page = Math.min(count - 1, Math.floor(Math.max(0, first) / per))
-  const rows = count > 1 ? down(room) : Math.ceil(n / across) || 1, cols = count > 1 ? across : Math.min(across, Math.ceil(n / rows)) || 1
-  const cell = { w: ((beside ? w - 96 : w) - g * (cols - 1)) / cols, h: fill ? (room - g * (rows - 1)) / rows : minH * u }
+  const lay = (across: number) => {
+    const paged = !!past || n > across * down(h), beside = paged && side && h - foot < minH * u, room = paged && !beside ? h - foot : h, per = across * down(room)
+    const count = Math.max(1, Math.ceil(n / per)), rows = count > 1 ? down(room) : Math.ceil(n / across) || 1, cols = count > 1 ? across : Math.min(across, Math.ceil(n / rows)) || 1
+    const cell = { w: ((beside ? w - 96 : w) - g * (cols - 1)) / cols, h: fill ? (room - g * (rows - 1)) / rows : minH * u }
+    return { paged, beside, per, count, cols, cell, off: shape ? Math.abs(Math.log(cell.h / cell.w / shape[0])) : 0 }
+  }
+  // the fewest pages first, then the best shape
+  const { paged, beside, per, count, cols, cell } = shape && h > 0 ? Array.from({ length: most }, (_, i) => lay(i + 1)).reduce((a, b) => (b.count < a.count || (b.count === a.count && b.off <= a.off) ? b : a)) : lay(most)
+  if (shape) cell.h = Math.max(minH * u, Math.min(cell.h, cell.w * shape[1]))
+  const page = Math.min(count - 1, Math.floor(Math.max(0, first) / per))
   const turn = useCallback((d: 1 | -1) => { const to = page + d; if (to >= 0 && to < count) setFirst(to * per); else past?.[d]?.go() }, [page, count, per, past])
   useTurning(ref, turn)
   return (
     <div ref={ref} className={cn('relative flex min-h-0 min-w-0 flex-1 flex-col', className)}>
-      <div className={cn('grid min-h-0 flex-1 content-start', beside && 'mx-12')} style={{ gap: g, gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridAutoRows: cell.h }}>
+      <div className={cn('grid min-h-0 flex-1', shape ? 'content-evenly' : 'content-start', beside && 'mx-12')} style={{ gap: g, gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridAutoRows: cell.h }}>
         {h > 0 && items.slice(page * per, (page + 1) * per).map((x, i) => render(x, page * per + i, cell))}
       </div>
       {beside && ([-1, 1] as const).map((d) => <Button key={d} variant="ghost" size="icon" className={cn('absolute top-1/2 -translate-y-1/2', d < 0 ? 'start-0' : 'end-0')} aria-label={`${t(d < 0 ? 'back' : 'next')}, ${t('page', { a: page + 1, b: count })}`} disabled={d < 0 ? !page : page === count - 1} onClick={() => turn(d)}>{d < 0 ? <ChevronLeftIcon aria-hidden="true" className="rtl:-scale-x-100" /> : <ChevronRightIcon aria-hidden="true" className="rtl:-scale-x-100" />}</Button>)}
