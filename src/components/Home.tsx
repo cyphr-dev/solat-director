@@ -13,6 +13,7 @@ import { menuLang, type T } from '@/lib/i18n'
 /** Ways to fit the display, tried in this order: the size of the hadith, and whether the solat times go on a page of their own. The last two also give the lattice less room. */
 const FITS: [size: number, split: boolean][] = [[1, false], [.85, false], [.72, false], [1, true], [.85, true], [.7, true], [.6, true], [.6, true], [.5, true]]
 
+const LAY = new URLSearchParams(location.search).get('h') // mockup only
 export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings; set: SetSettings; t: T; onStart: () => void; unfinished: { name: string; r: number } | null; onResume: () => void }) {
   const [box, { w, h }] = useSize<HTMLElement>(), times = useTimes(s, set), lang = menuLang(s.lang)
   const now = new Date(), day = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 864e5) // one hadith a day, changing at local midnight
@@ -61,9 +62,10 @@ export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings
             <AppMenu s={s} set={set} t={t} />
           </div>
         </header>}
-        sky={at === 0 || !times.got ? verse : at === 1 ? <NextSolat s={s} t={t} lang={lang} times={times} tall /> : <h2 className="on-sky text-lg font-bold">{t('solatTimes')}</h2>}
-        floor={<div className="mx-auto grid w-full max-w-[calc(1240px+8vw)] flex-[1_0_auto] content-evenly justify-items-center gap-2 px-[max(12px,4vw)] pt-1 pb-2 text-center tall:gap-4 tall:pt-4 tall:pb-6 wide:tall:min-h-[17dvh]">
-          {!split && times.got && <NextSolat s={s} t={t} lang={lang} times={times} />}
+        sky={at === 0 || !times.got ? (LAY === 'b' && !split && times.got ? <><NextSolat s={s} t={t} lang={lang} times={times} tall big /><i className="mt-[clamp(.4rem,1.8dvh,1.2rem)] mb-[clamp(.6rem,2.6dvh,1.75rem)] h-px w-24 bg-white/45" />{verse}</> : verse) : at === 1 ? <NextSolat s={s} t={t} lang={lang} times={times} tall /> : <h2 className="on-sky text-lg font-bold">{t('solatTimes')}</h2>}
+        foot={LAY === 'a' && !split && times.got && <div className="on-sky flex flex-col items-center px-3 pb-[clamp(.4rem,3.4dvh,2.25rem)] text-center text-white"><i className="mb-[clamp(.4rem,2.2dvh,1.4rem)] h-px w-2/3 max-w-xl bg-linear-to-r from-transparent via-white/60 to-transparent" /><NextSolat s={s} t={t} lang={lang} times={times} tall={w < 640} /></div>}
+        floor={<div className={`mx-auto grid w-full max-w-[calc(1240px+8vw)] content-evenly justify-items-center gap-2 px-[max(12px,4vw)] pt-1 pb-2 text-center tall:gap-4 tall:pt-4 tall:pb-6 ${LAY ? '' : 'flex-[1_0_auto] wide:tall:min-h-[17dvh]'}`}>
+          {!LAY && !split && times.got && <NextSolat s={s} t={t} lang={lang} times={times} />}
           {(split && times.got || unfinished) && <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             {split && times.got && <PageButtons page={at} count={pages} turn={turn} t={t} />}
             {unfinished && <Button id="resume" variant="secondary" size={split ? 'default' : 'lg'} onClick={onResume}>{t('resume', { s: `${unfinished.name}, ${t('rakaatN', { n: unfinished.r })}` })}</Button>}

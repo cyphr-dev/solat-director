@@ -24,9 +24,9 @@ export function Stars({ w, h, n, seed = 7 }: { w: number; h: number; n: number; 
 
 const Sky = ({ at = [0, .5, .84, 1] }: { at?: number[] }) => <>{at.map((o, i) => <stop key={i} offset={o} style={{ stopColor: `var(--s${i})` }} />)}</>
 
-/** The top of a page: a wall with a bordered panel, and a scalloped opening in it that shows the sky. `sky` is written in the opening and `floor` below the panel.
+/** The top of a page: a wall with a bordered panel, and a scalloped opening in it that shows the sky. `sky` is written in the opening, `foot` at the bottom of it and `floor` below the panel.
     The opening is drawn around the words, whatever their language, length and size. */
-export function Hall({ header, sky, floor, className, room }: { header?: ReactNode; sky: ReactNode; floor?: ReactNode; className?: string; room: string }) {
+export function Hall({ header, sky, foot, floor, className, room }: { header?: ReactNode; sky: ReactNode; foot?: ReactNode; floor?: ReactNode; className?: string; room: string }) {
   const [ref, { w: W, h: H }] = useSize<HTMLDivElement>(), verse = useRef<HTMLDivElement>(null), ground = useRef<HTMLDivElement>(null), id = useId()
   const [m, setM] = useState({ top: 0, pad: 0, end: 0, hor: 0 })
   const T = Math.round(Math.max(10, Math.min(W * .046, H * .052, 38))), side = header ? Math.max(12, W * .04) : Math.max(8, T * .4), gap = Math.max(3, T * .16)
@@ -56,8 +56,8 @@ export function Hall({ header, sky, floor, className, room }: { header?: ReactNo
     <div ref={ref} className={cn('relative isolate flex flex-col overflow-hidden', className)}>
       {hor > 0 && <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true" className="absolute inset-0 -z-10">
         <defs>
-          <linearGradient id={`${id}s`} x1="0" y1={apex} x2="0" y2={low} gradientUnits="userSpaceOnUse"><Sky at={[0, said * .8, said + (1 - said) * .62, 1.12]} /></linearGradient>
-          <radialGradient id={`${id}g`} gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform={`translate(${cx} ${low}) scale(${w * 1.05} ${Math.max(1, Math.min(w * .47, (low - end + 14) * 1.35))})`}><stop offset="0" style={{ stopColor: 'var(--s3)', stopOpacity: 'calc(var(--glow) * 2)' }} /><stop offset=".35" style={{ stopColor: 'var(--s3)', stopOpacity: 'var(--glow)' }} /><stop offset="1" style={{ stopColor: 'var(--s3)', stopOpacity: 0 }} /></radialGradient>
+          <linearGradient id={`${id}s`} x1="0" y1={apex} x2="0" y2={low} gradientUnits="userSpaceOnUse"><Sky at={[0, said * .8, said + (1 - said) * (foot ? 1.05 : .62), foot ? 2.7 : 1.12]} /></linearGradient>
+          <radialGradient id={`${id}g`} gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform={`translate(${cx} ${low}) scale(${w * 1.05} ${Math.max(1, Math.min(w * .47, (low - end + 14) * 1.35))})`}><stop offset="0" style={{ stopColor: 'var(--s3)', stopOpacity: `calc(var(--glow) * ${foot ? 1 : 2})` }} /><stop offset=".35" style={{ stopColor: 'var(--s3)', stopOpacity: `calc(var(--glow) * ${foot ? .25 : 1})` }} /><stop offset="1" style={{ stopColor: 'var(--s3)', stopOpacity: 0 }} /></radialGradient>
           <linearGradient id={`${id}w`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: 'var(--w0)' }} /><stop offset="1" style={{ stopColor: 'var(--g)' }} /></linearGradient>
           <clipPath id={`${id}c`}><path d={hole} /></clipPath>
         </defs>
@@ -70,7 +70,7 @@ export function Hall({ header, sky, floor, className, room }: { header?: ReactNo
       </svg>}
       {header}
       <div ref={verse} className="mx-auto flex flex-col items-center text-center text-white" style={{ paddingTop: m.pad, maxWidth: w * 1.74 || undefined }}>{sky}</div>
-      <div ref={ground} className={cn('w-px flex-1', room)} style={{ paddingTop: T + gap }} />
+      <div ref={ground} className="flex flex-1 flex-col" style={{ paddingBottom: T + gap }}><div className={cn('w-px flex-1', room)} />{foot && <div className="mx-auto w-full" style={{ maxWidth: w * 1.86 || undefined }}>{foot}</div>}</div>
       {floor}
     </div>
   )
