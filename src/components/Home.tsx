@@ -18,7 +18,9 @@ const TURNED = { ar: 'clamp(1.5rem, 3vw, 2.75rem)', mean: 'clamp(1.15rem, 1.75vw
 /** The sizes tried for those, each with the most pages it may take: the fewest pages first, then the largest words. */
 const INSIDE = [2, 3, 4, 5, 6].flatMap((n) => [1.25, 1.12, 1, .9].map((size) => [size, n])).concat([[.82, 6], [.9, 8], [.82, 8]]), APART = [[1, 4], [.9, 6], [.8, 20]]
 const AR = 'on-sky font-[Amiri] leading-[1.7] text-balance', MEAN = 'on-sky font-title leading-snug text-balance'
-const ON_SKY = 'text-white hover:bg-white/15 hover:text-white dark:hover:bg-white/15 [:root[data-contrast]_&]:border-white!'
+/** The controls in the frame: circles, and a pill of the same height around the dots. A finger may land a little outside a circle. */
+const RING = 'h-[clamp(36px,2.25rem,40px)] rounded-full border border-white/30 bg-white/10 text-white [:root[data-contrast]_&]:border-white!'
+const ROUND = `${RING} relative w-[clamp(36px,2.25rem,40px)] after:absolute after:-inset-1 after:rounded-full hover:bg-white/25 hover:text-white dark:hover:bg-white/25 [&_svg]:size-[18px]!`
 interface Piece { ar: boolean; text: string }
 /** Cuts a hadith into pages that fit the room, the Arabic first and then the meaning. */
 function cut({ ar, text }: { ar: string; text: string }, said: string, room: Room, box: HTMLElement, tries: number[][]) {
@@ -34,15 +36,16 @@ function cut({ ar, text }: { ar: string; text: string }, said: string, room: Roo
     if (a && b) return { size, pieces: [...a, ...b] }
   }
 }
-/** Where the hadith stands and who published it, on one line that shrinks a little to fit, but not below 12 px. Where that isn't enough, each gets a line. */
+const FOOTNOTE = .6875 // in rem
+/** Where the hadith stands and who published it, as small as a footnote. On one line, which shrinks to fit, but not below 11 px. Where that isn't enough, each gets a line. */
 function Source({ src, className }: { src: string; className: string }) {
   const line = useRef<HTMLParagraphElement>(null), [{ size, two }, setFit] = useState({ size: 1, two: false })
   useLayoutEffect(() => {
     const el = line.current!, room = el.parentElement!
     const read = () => {
-      const pen = document.createElement('canvas').getContext('2d')!, full = .875 * rem(), have = parseFloat(room.style.maxWidth) - 8
+      const pen = document.createElement('canvas').getContext('2d')!, full = FOOTNOTE * rem(), have = parseFloat(room.style.maxWidth) - 8
       pen.font = `${full}px ${getComputedStyle(el).fontFamily}`
-      const size = Math.min(1, have / pen.measureText(`${src} · HadeethEnc.com`).width), two = size < Math.max(.857, 12 / full)
+      const size = Math.min(1, have / pen.measureText(`${src} · HadeethEnc.com`).width), two = size < 11 / full - .001
       if (have > 0) setFit((o) => (o.two === two && Math.abs(o.size - (two ? 1 : size)) < .004 ? o : { size: two ? 1 : size, two }))
     }
     read()
@@ -50,7 +53,7 @@ function Source({ src, className }: { src: string; className: string }) {
     return () => ro.disconnect()
   })
   return (
-    <p ref={line} className={cn('on-sky whitespace-nowrap', className)} style={{ fontSize: `${.875 * size}rem` }}>
+    <p ref={line} className={cn('on-sky whitespace-nowrap text-white/85 [:root[data-contrast]_&]:text-white', className)} style={{ fontSize: `${FOOTNOTE * size}rem` }}>
       <bdi>{src}</bdi>{two ? <br /> : ' · '}<bdi>HadeethEnc.com</bdi>
     </p>
   )
@@ -145,15 +148,15 @@ export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings
       <Source src={src} className="mt-1.5" />
     </>
   }, [whole, piece, ar, src, text, said, size, arSize, textSize, faster])
-  const Tool = ({ d }: { d: 1 | -1 }) => { const I = d < 0 ? ChevronLeftIcon : ChevronRightIcon; return <Button data-turn={d < 0 ? 'back' : 'next'} variant="ghost" size="icon" className={ON_SKY} aria-label={t(d < 0 ? 'back' : 'next')} title={t(d < 0 ? 'back' : 'next')} onClick={() => turn(d)}><I aria-hidden="true" className="rtl:-scale-x-100" /></Button> }
+  const Tool = ({ d }: { d: 1 | -1 }) => { const I = d < 0 ? ChevronLeftIcon : ChevronRightIcon; return <Button data-turn={d < 0 ? 'back' : 'next'} variant="ghost" size="icon" className={ROUND} aria-label={t(d < 0 ? 'back' : 'next')} title={t(d < 0 ? 'back' : 'next')} onClick={() => turn(d)}><I aria-hidden="true" className="rtl:-scale-x-100" /></Button> }
   const source = <Source src={src} className="pt-1" />
   const foot = whole || at < first ? undefined : apart ? <>{source}<div className="h-2" /></> : <>
     {/* a screen reader gets the whole hadith at once, and isn't told of each turn */}
     <div className="sr-only"><p lang="ar" dir="rtl">{ar}</p><p lang={said} dir={isRtl(said) ? 'rtl' : 'ltr'}>{text}</p></div>
     {source}
-    <div className="-mt-1.5 -mb-1 [:root[data-contrast]_&]:my-1 grid grid-cols-[1fr_auto_1fr] items-center">
-      <div className="col-start-2 flex items-center">{Tool({ d: -1 })}<span aria-hidden="true" className="flex min-w-14 items-center justify-center gap-1.5">{Array.from({ length: pages }, (_, i) => <i key={i} className={cn('h-1.5 rounded-full transition-all duration-300', i === want ? 'w-4 bg-white' : 'w-1.5 bg-white/45')} />)}</span>{Tool({ d: 1 })}</div>
-      {!still.matches && <Button id="hold" variant="ghost" size="icon" className={ON_SKY} aria-label={t(s.hold ? 'play' : 'pause')} title={t(s.hold ? 'play' : 'pause')} onBlur={() => { asked.current = false }} onClick={() => { asked.current = s.hold; set({ hold: !s.hold }) }}>{s.hold ? <PlayIcon aria-hidden="true" /> : <PauseIcon aria-hidden="true" />}</Button>}
+    <div className="mt-1.5 mb-1 flex items-center justify-center gap-2">
+      {Tool({ d: -1 })}<span aria-hidden="true" className={cn(RING, 'flex min-w-0 items-center justify-center gap-[6px] px-3')}>{Array.from({ length: pages }, (_, i) => <i key={i} className={cn('h-[6px] rounded-full transition-all duration-300', i === want ? 'w-[16px] bg-white' : 'w-[6px] bg-white/50')} />)}</span>{Tool({ d: 1 })}
+      {!still.matches && <Button id="hold" variant="ghost" size="icon" className={ROUND} aria-label={t(s.hold ? 'play' : 'pause')} title={t(s.hold ? 'play' : 'pause')} onBlur={() => { asked.current = false }} onClick={() => { asked.current = s.hold; set({ hold: !s.hold }) }}>{s.hold ? <PlayIcon aria-hidden="true" /> : <PauseIcon aria-hidden="true" />}</Button>}
     </div>
   </>
   return (
