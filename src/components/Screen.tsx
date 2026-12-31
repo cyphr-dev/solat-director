@@ -6,7 +6,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { AppMenu } from '@/components/AppMenu'
 import { Skyline } from '@/components/Hall'
 import type { Past } from '@/components/Pages'
-import { TODAY } from '@/lib/sky'
 import type { SetSettings, Settings } from '@/lib/settings'
 import { cn } from '@/lib/utils'
 import type { Key, T } from '@/lib/i18n'
@@ -26,7 +25,7 @@ export function Screen<K extends string>({ title, note, parts, part, onPart, onB
   return (
     <main className="relative flex h-dvh flex-col overflow-hidden bg-(--w0)">
       <header data-row className="relative isolate shrink-0 overflow-hidden text-white">
-        <Skyline masjid={TODAY} size="hidden tall:block left-1/2 w-40 wide:w-60 -translate-x-1/2" />
+        <Skyline />
         <div className="on-sky mx-auto flex w-full max-w-[calc(1240px+8vw)] items-center gap-2 px-[max(10px,4vw)] py-1.5 tall:pt-4 tall:pb-15 wide:tall:pb-24">
           <Button id="back" variant="ghost" size="icon-lg" className="hover:bg-white/15 hover:text-white dark:hover:bg-white/15" aria-label={t('back')} title={t('back')} onClick={onBack}><ArrowLeftIcon className="size-6 rtl:rotate-180" /></Button>
           <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3">

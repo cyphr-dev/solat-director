@@ -6,12 +6,12 @@ import { Alert } from '@/components/ui/alert'
 import { Card } from '@/components/ui/card'
 import { Dialog, DialogClose, DialogOverlay, DialogTitle, dialogBox } from '@/components/ui/dialog'
 import { Check } from '@/components/Panel'
-import { Hall, Spot } from '@/components/Hall'
+import { Border } from '@/components/Geometry'
+import { Hall, Spot, useSize } from '@/components/Hall'
 import { ScaleButtons } from '@/components/ScaleButtons'
 import { cameraText } from '@/components/CameraTest'
 import { CameraFollower } from '@/lib/camera'
 import { Follower } from '@/lib/follow'
-import { masjidOf } from '@/lib/sky'
 import { pageHtml, paginate, words, type Laid } from '@/lib/paginate'
 import type { SetSettings, Settings } from '@/lib/settings'
 import type { Step } from '@/lib/solat'
@@ -39,6 +39,22 @@ function useSlides(order: number, html: string, hall?: ReactNode): Slide[] {
   useEffect(() => { if (!out) return; const id = setTimeout(() => setOut(null), 300); return () => clearTimeout(id) }, [out])
   const now: Slide = { key, html, hall, role: dir ? 'in' : '', dir: dir ?? 'fwd' }
   return out ? [out, now] : [now]
+}
+
+/** Makes the words of a hall smaller, a step at a time, until all of them fit. */
+function Fitted({ scale, children }: { scale: number; children: ReactNode }) {
+  const [fonts, setFonts] = useState(0), [box, { w, h }] = useSize<HTMLDivElement>(), key = `${w} ${h} ${scale} ${fonts}`, [fit, setFit] = useState({ key, n: 0, done: false })
+  useEffect(() => { const more = () => setFonts((n) => n + 1); document.fonts.addEventListener('loadingdone', more); return () => document.fonts.removeEventListener('loadingdone', more) }, [])
+  useLayoutEffect(() => {
+    if (fit.key !== key) { setFit({ key, n: 0, done: false }); return }
+    if (!w || fit.done) return
+    let id = requestAnimationFrame(() => { id = requestAnimationFrame(() => { // once the arch has settled around the words
+      const el = box.current!.firstElementChild!
+      setFit({ key, n: el.scrollHeight > el.clientHeight + 1 && fit.n < 8 ? fit.n + 1 : fit.n, done: el.scrollHeight <= el.clientHeight + 1 || fit.n >= 8 })
+    }) })
+    return () => cancelAnimationFrame(id)
+  }, [fit, key, w, box])
+  return <div ref={box} style={{ '--fit': 1 - fit.n * .07 } as React.CSSProperties}>{children}</div>
 }
 
 export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; at0: RefObject<{ i: number; p: number }>; s: Settings; set: SetSettings; t: T; onEnd: () => void }) {
@@ -93,13 +109,13 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
     if (!step.start && !step.done) return
     const [u] = step.start ? step.units! : []
     return (
-      <Hall masjid={masjidOf('haram')} room="min-h-[16cqh]" sky={step.done
+      <Fitted scale={s.scale}><Hall className="h-full" room="min-h-[7cqh]" sky={step.done
         ? <><h2 className="on-sky" lang="ar-Latn">{step.sub}</h2><p className="on-sky">{step.name}</p></>
         : <><h2 className="on-sky" dir="auto">{step.start}</h2><p className="on-sky">{inRow && <><b>{inRow}</b> · </>}{N} {t('rakaat')}</p><p lang="ar" className="on-sky">{u.ar}</p>
           {(s.translit || s.meaning) && <p className="extra on-sky">{s.translit && <i lang="ar-Latn">{u.tr}</i>}{s.translit && s.meaning && u.mean && ' · '}{s.meaning && <span lang={step.lang}>{u.mean}</span>}</p>}</>}
-        floor={<div className="floor">{step.start && <><p>{step.say}</p><p className="extra">{t('f_hands')}</p></>}</div>} />
+        floor={<div className="floor">{step.start && <><p>{step.say}</p><p className="extra">{t('f_hands')}</p></>}</div>} /></Fitted>
     )
-  }, [step, N, inRow, t, s.translit, s.meaning])
+  }, [step, N, inRow, t, s.translit, s.meaning, s.scale])
   const slides = useSlides(order, html, hall)
   useEffect(() => setMenu(false), [order]) // the menu never covers a new page
   const next = useCallback(() => { if (step.done) onEnd(); else if (p < count - 1) setAt({ i: at.i, p: p + 1 }); else go(at.i + 1) }, [step, p, count, at.i, go, onEnd])
@@ -202,6 +218,7 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
           <main id="main" ref={main}>
             <div id="text" ref={text}>{slides.map((x) => { const p = { className: `slide ${x.hall ? 'hall' : ''} ${x.role} ${x.dir}`, 'aria-hidden': x.role === 'out' }; return x.hall ? <div key={x.key} {...p}>{x.hall}</div> : <div key={x.key} {...p} dangerouslySetInnerHTML={{ __html: x.html }} /> })}</div>
             <div id="probe" ref={probe} aria-hidden="true" />
+            {!hall && <><Border T={14} className="edging top-0" /><Border T={14} className="edging bottom-0" /></>}
           </main>
           {/* inside the stage, so that it turns with the screen */}
           <Dialog open={menu} onOpenChange={(o) => { if (!o) closeMenu() }}>

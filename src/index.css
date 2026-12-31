@@ -8,30 +8,30 @@
 @custom-variant max-wide (&:where(:root:not([data-wide]) *));
 @custom-variant max-tall (&:where(:root:not([data-tall]) *));
 
-/* A hall that opens on the sky. The sky follows the solat times, the hall and the controls keep to cool slate, and gold marks what comes next.
-   s0 to s3: the sky from its top to the horizon. w0 to w2: the walls, near to far. f1: the floor at the horizon. fig: the masjid. */
-[data-sky='subuh'] { --s0: #0b1c4a; --s1: #27468f; --s2: #8a6fae; --s3: #ffc9a3; --glow: .45; --star: 1; }
-[data-sky='zohor'] { --s0: #0a4f98; --s1: #1662ae; --s2: #2f7cc4; --s3: #dff1ff; --glow: .25; --star: 0; }
-[data-sky='asar'] { --s0: #1d5a94; --s1: #2f6bbb; --s2: #a9b4ea; --s3: #ffd9a6; --glow: .45; --star: 0; }
-[data-sky='maghrib'] { --s0: #2a1b52; --s1: #7a2f6b; --s2: #d9553f; --s3: #ffb45c; --glow: .45; --star: 0; }
-[data-sky='isyak'] { --s0: #040a1f; --s1: #0b1a45; --s2: #1b3a78; --s3: #7fa6e0; --glow: .45; --star: 1; }
+/* A hall that opens on the sky. The sky follows the solat times, in one quiet colour for each solat, deep at the top with a soft light near the floor; the hall and the controls keep to cool slate, and gold marks what comes next.
+   s0 to s3: the sky from its top to the horizon. w0 to w2: the walls, near to far. f1: the floor at the horizon. screen and pane: the lines of the lattice, and the light in its stars. */
+[data-sky='subuh'] { --s0: #14203c; --s1: #24365a; --s2: #466089; --s3: #8199b8; --glow: .2; --star: 1; }
+[data-sky='zohor'] { --s0: #0b3542; --s1: #114b59; --s2: #2b6c78; --s3: #6fa9ad; --glow: .2; --star: 0; }
+[data-sky='asar'] { --s0: #22334e; --s1: #334a69; --s2: #5b6f8a; --s3: #a9afa9; --glow: .2; --star: 0; }
+[data-sky='maghrib'] { --s0: #28172f; --s1: #422645; --s2: #6f435f; --s3: #ab7a89; --glow: .2; --star: 0; }
+[data-sky='isyak'] { --s0: #060a17; --s1: #0c132b; --s2: #182449; --s3: #3a4978; --glow: .2; --star: 1; }
 :root {
-  --w0: #0f172a; --w1: #1a2438; --w2: #2a364e; --edge: #d3def5; --f1: #3a4a70; --g: #0b1120; --card: #1a2336; --fig: var(--w0); --spill: .32;
+  --w0: #0f172a; --w1: #1a2438; --w2: #2a364e; --edge: #d3def5; --f1: #3a4a70; --g: #0b1120; --card: #1a2336; --screen: color-mix(in srgb, #0f172a 82%, var(--s1)); --pane: #ffffff24; --spill: .32;
   --ink: #fff; --soft: #cbd5e1; --line: #ffffff26; --field: #64748b; --muted: #243049; --accent: #33425f; --cue: #fbbf24; --cue-ink: #0f172a; --cue-edge: var(--cue);
   /* reading screen */
   --pg: #080c1c; --pg-ink: #fff; --pg-say: #b4c0de; --pg-soft: #cfd9ee; --pg-no: #9dc0ff; --pg-tr: #cfe0ff; --pg-mean: #c3cbdf; --pg-line: #2a3560; --pg-fill: #8391bb; --pg-card: #131b36; --pg-edge: #2a3560; --pg-item: #27355f;
   color-scheme: dark;
 }
 :root[data-look='light'] {
-  --w0: #f1f5f9; --w1: #dfe6ef; --w2: #c5d0de; --edge: #fff; --f1: #c9d5e6; --g: #f8fafc; --card: #fff; --fig: #0f172a;
+  --w0: #f1f5f9; --w1: #dfe6ef; --w2: #c5d0de; --edge: #fff; --f1: #c9d5e6; --g: #f8fafc; --card: #fff;
   --cue-edge: #475569; /* gold alone is too pale on white */
   --ink: #0f172a; --soft: #475569; --line: #0f172a26; --field: #8492a6; --muted: #e8edf4; --accent: #dbe3ee;
   --pg: #fff; --pg-ink: #131a35; --pg-say: #4a5270; --pg-soft: #33414e; --pg-no: #1462ad; --pg-tr: #27468f; --pg-mean: #3d4560; --pg-line: #cbd5e1; --pg-fill: #64748b; --pg-card: #f1f5f9; --pg-edge: #cbd5e1; --pg-item: #fff;
   color-scheme: light;
 }
 :root[data-look='pure'] {
-  --s0: #000; --s1: #070c20; --s2: #1c2348; --s3: #a9748a; --glow: .45; --star: 1;
-  --w0: #000; --w1: #000; --w2: #000; --edge: #6f7fae; --f1: #10142a; --g: #000; --card: #0b0e16; --fig: #05070f; --rim: #8f9cc8; --soft: #c3cfea; --line: #ffffff3d; --field: #6f7fae; --muted: #1a2032; --accent: #2b3450; --spill: .32;
+  --s0: #000; --s1: #060a18; --s2: #141c3a; --s3: #38456f; --glow: .2; --star: 1;
+  --w0: #000; --w1: #000; --w2: #000; --edge: #6f7fae; --f1: #10142a; --g: #000; --card: #0b0e16; --screen: #8f9cc8; --soft: #c3cfea; --line: #ffffff3d; --field: #6f7fae; --muted: #1a2032; --accent: #2b3450; --spill: .32;
   --pg: #000; --pg-line: #1a2040; --pg-card: #000; --pg-edge: #2c3658; --pg-item: #141a30;
 }
 /* the strip of solat times under the home page's hall */
@@ -41,7 +41,7 @@
 :root[data-contrast][data-look='light'] { --strip: #fff; --strip-ink: #000; --strip-soft: #000; --strip-line: #000; --cast: 0 2px 0 #000; }
 .casts { box-shadow: var(--cast); }
 /* high contrast: works with each of the three looks */
-:root[data-contrast] { --s0: #000; --s1: #001a3d; --s2: #0a3a73; --s3: #7fb2f0; --glow: 0; --star: 0; --spill: 0; --w0: #000; --w1: #000; --w2: #000; --edge: #fff; --f1: #000; --g: #000; --card: #000; --fig: #000; --rim: #fff; --ink: #fff; --soft: #fff; --line: #fff; --field: #fff; --muted: #000; --accent: #fff; --accent-ink: #000; --cue: #ffd60a; --cue-ink: #000; --cue-edge: #fff; }
+:root[data-contrast] { --s0: #000; --s1: #001a3d; --s2: #0a3a73; --s3: #7fb2f0; --glow: 0; --star: 0; --spill: 0; --w0: #000; --w1: #000; --w2: #000; --edge: #fff; --f1: #000; --g: #000; --card: #000; --screen: #fff; --pane: transparent; --ink: #fff; --soft: #fff; --line: #fff; --field: #fff; --muted: #000; --accent: #fff; --accent-ink: #000; --cue: #ffd60a; --cue-ink: #000; --cue-edge: #fff; }
 :root[data-contrast][data-look='light'] { --w0: #fff; --w1: #fff; --w2: #fff; --edge: #000; --f1: #fff; --g: #fff; --card: #fff; --ink: #000; --soft: #000; --line: #000; --field: #000; --muted: #fff; --accent: #000; --accent-ink: #fff; --cue: #ffd60a; --cue-ink: #000; --cue-edge: #000; }
 :root[data-contrast]:not([data-look='light']) { --pg: #000; --pg-ink: #fff; --pg-say: #fff; --pg-soft: #fff; --pg-no: #ffe600; --pg-tr: #ffe600; --pg-mean: #fff; --pg-line: transparent; --pg-fill: #fff; --pg-card: #000; --pg-edge: #fff; --pg-item: #000; }
 :root[data-contrast][data-look='light'] { --pg: #fff; --pg-ink: #000; --pg-say: #000; --pg-soft: #000; --pg-no: #00429e; --pg-tr: #00429e; --pg-mean: #000; --pg-line: transparent; --pg-fill: #000; --pg-card: #fff; --pg-edge: #000; --pg-item: #fff; }
@@ -55,8 +55,7 @@
 :root[data-contrast] [data-slot='toggle-group-item'][data-state='on'] { text-decoration: underline; text-underline-offset: 4px; }
 :root[data-dwell] .dwelling { background-image: linear-gradient(#7f93a499, #7f93a499); background-repeat: no-repeat; background-size: var(--dwell, 0%) 100%; }
 .stars { opacity: var(--star); }
-.masjid { stroke: var(--rim, none); stroke-width: .8; }
-.skyline { background: linear-gradient(var(--s0), var(--s1) 78%, var(--s2) 92%, var(--s3)); }
+.skyline { background: linear-gradient(var(--s0), var(--s1) 78%, var(--s2) 94%, color-mix(in srgb, var(--s2), var(--s3) 60%)); }
 .on-sky { text-shadow: 0 1px 10px #0000004d; }
 
 @theme inline {
@@ -130,8 +129,10 @@ h1[tabindex='-1'] { outline: none; }
 }
 @container (min-aspect-ratio: 1/1) and (max-height: 430px) { #info { --gap: 6px; } #foot { padding-block: 4px; } #pos span { display: none; } #pos { padding-block: .3em; } }
 #main { grid-area: text; position: relative; min-width: 0; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; }
-#text { position: relative; overflow: hidden; min-width: 0; }
+#text { --band: 24px; position: relative; overflow: clip visible; min-width: 0; margin-block: var(--band); }
 .slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+/* a thin border above and below the reading. The page before takbir covers it. */
+.edging { position: absolute; inset-inline: 0; opacity: .6; } :root[data-contrast] .edging { opacity: 1; }
 #probe { position: absolute; left: 0; top: 0; visibility: hidden; text-align: center; }
 @keyframes from-right { from { transform: translateX(100%); } } @keyframes from-left { from { transform: translateX(-100%); } }
 @keyframes to-left { to { transform: translateX(-100%); } } @keyframes to-right { to { transform: translateX(100%); } }
@@ -163,12 +164,12 @@ h1[tabindex='-1'] { outline: none; }
 #tools :is(label, [data-slot='button']) { min-height: max(44px, 2.75em); font-size: 1em; }
 #tools [data-slot='button'] { justify-content: space-between; text-align: start; padding: .3em 1em; } #tools [data-slot='button'] span { font-weight: 400; color: var(--soft); }
 /* before takbir and after salam */
-.slide.hall { display: block; } .hall > div { height: 100%; border-radius: 14px; color: var(--ink); }
-.hall h2 { font: 600 calc(min(15cqw, 10cqh) * min(var(--k), 1.2))/1.15 var(--font-title); overflow-wrap: anywhere; }
-.hall p { font-size: calc(max(16px, min(2.6cqmax, 3.4cqmin)) * min(var(--k), 1.3)); line-height: 1.45; }
-.hall p[lang='ar'] { font: calc(min(11cqw, 8cqh) * min(var(--k), 1.2))/1.7 'Amiri', serif; margin-top: .25em; }
-.hall .floor { padding: 1.8cqh 12px 6cqh; text-align: center; }
-@container (max-height: 430px) { .hall .extra { display: none; } #tools { width: min(100%, 38em); grid-template-columns: 1fr 1fr; column-gap: 1em; padding: .8em 1em; } #tools h2 { grid-column: 1 / -1; } }
+.slide.hall { display: block; inset-block: calc(-1 * var(--band)); } .hall > div { height: 100%; overflow: hidden; border-radius: 14px; color: var(--ink); }
+.hall h2 { font: 600 calc(min(15cqw, 10cqh) * min(var(--k), 1.2) * var(--fit))/1.15 var(--font-title); overflow-wrap: anywhere; }
+.hall p { font-size: calc(max(16px, min(2.6cqmax, 3.4cqmin)) * max(min(var(--k), 1.3) * var(--fit), .9)); line-height: 1.45; }
+.hall p[lang='ar'] { font: calc(min(11cqw, 8cqh) * min(var(--k), 1.2) * var(--fit))/1.7 'Amiri', serif; margin-top: .25em; }
+.hall .floor { padding: 1.8cqh 12px calc(6cqh * (var(--fit) * 2 - 1) + 4px); text-align: center; }
+@container (max-height: 430px) { #text { --band: 0px; } .edging { display: none; } .hall .extra { display: none; } #tools { width: min(100%, 38em); grid-template-columns: 1fr 1fr; column-gap: 1em; padding: .8em 1em; } #tools h2 { grid-column: 1 / -1; } }
 /* every button answers a press at once */
 :is(button, [role='option']):active:not(:disabled) { filter: brightness(1.25); } :is([data-slot='button'], [data-slot='toggle-group-item'], [data-slot='item'], [data-slot='tabs-trigger']):active:not(:disabled) { scale: .97; }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition: none !important; } }

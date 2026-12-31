@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import masjids from '@/data/masjids.json'
 import { solatTimes } from '@/lib/times'
 import { planOf, type Settings } from '@/lib/settings'
 
@@ -7,12 +6,6 @@ import { planOf, type Settings } from '@/lib/settings'
 export type Sky = 'subuh' | 'zohor' | 'asar' | 'maghrib' | 'isyak'
 export const SKIES: readonly string[] = ['subuh', 'zohor', 'asar', 'maghrib', 'isyak']
 const DAWN = 90 * 60000
-
-export interface Masjid { id: string; name: string; layers: { c: string; d: string; o?: number; w?: number }[] }
-export const MASJIDS = masjids as Masjid[]
-export const masjidOf = (id: string) => MASJIDS.find((m) => m.id === id)!
-/** A different one each time the app is opened. */
-export const TODAY = MASJIDS[Math.floor(Math.random() * MASJIDS.length)]
 
 function skyNow(s: Settings, now: number): Sky {
   const at = s.place && solatTimes(s.place, s.method, s.hanafi, new Date(now))?.today
