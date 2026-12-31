@@ -34,6 +34,29 @@ function cut({ ar, text }: { ar: string; text: string }, said: string, room: Roo
     if (a && b) return { size, pieces: [...a, ...b] }
   }
 }
+/** Where the hadith stands and who published it, on one line that shrinks a little to fit, but not below 12 px. Where that isn't enough, each gets a line. */
+function Source({ src, className }: { src: string; className: string }) {
+  const line = useRef<HTMLParagraphElement>(null), [{ size, two }, setFit] = useState({ size: 1, two: false })
+  useLayoutEffect(() => {
+    const el = line.current!, room = el.parentElement!
+    const read = () => {
+      const pen = document.createElement('canvas').getContext('2d')!, full = .875 * rem(), have = parseFloat(room.style.maxWidth) - 8
+      pen.font = `${full}px ${getComputedStyle(el).fontFamily}`
+      const size = Math.min(1, have / pen.measureText(`${src} · HadeethEnc.com`).width), two = size < Math.max(.857, 12 / full)
+      if (have > 0) setFit((o) => (o.two === two && Math.abs(o.size - (two ? 1 : size)) < .004 ? o : { size: two ? 1 : size, two }))
+    }
+    read()
+    const ro = new ResizeObserver(read); ro.observe(room)
+    return () => ro.disconnect()
+  })
+  return (
+    <p ref={line} className={cn('on-sky whitespace-nowrap', className)} style={{ fontSize: `${.875 * size}rem` }}>
+      <bdi>{src}</bdi>{two ? <br /> : ' · '}<bdi>HadeethEnc.com</bdi>
+    </p>
+  )
+}
+/** For trying things out with `npm run dev`: ?hadith=muslim-802 in the address shows that one. Left out of the built app. */
+const chosen = import.meta.env.DEV ? new URLSearchParams(location.search).get('hadith')?.toLowerCase() : undefined
 /** whole: the hadith fits on one page with the solat times. inside: it turns its pages in the frame, and nothing else moves. apart: not even that fits, as with very large text on a small phone, so the solat times come first and the hadith on the pages after them.
     step: how far one page has been tried, first as small as is easy to read, then full size, then between, then small again. three: the solat now and the times each get a page. tight: how much less room to count on, once a page has come out too tall. */
 interface Fit { key: string; mode: 'whole' | 'inside' | 'apart'; size: number; least: number; step: number; three?: boolean; pieces?: Piece[]; tight: number; done: boolean }
@@ -44,7 +67,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)')
 export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings; set: SetSettings; t: T; onStart: () => void; unfinished: { name: string; r: number } | null; onResume: () => void }) {
   const [box, { w, h }] = useSize<HTMLElement>(), times = useTimes(s, set), lang = menuLang(s.lang)
   const now = new Date(), day = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 864e5) // one hadith a day, changing at local midnight
-  const { said, list } = useMemo(() => hadithIn(s.lang), [s.lang]), hadith = list[day % list.length], { ar, src, text } = hadith, [arSize, textSize, faster] = sizes(letters(ar))
+  const { said, list } = useMemo(() => hadithIn(s.lang), [s.lang]), hadith = (chosen && list.find((x) => `-${x.src.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`.endsWith(`-${chosen}`))) || list[day % list.length], { ar, src, text } = hadith, [arSize, textSize, faster] = sizes(letters(ar))
 
   // Shown once the fonts and the place are in, so that nothing changes after. Neither is waited for long.
   const [fonts, setFonts] = useState(false), [late, setLate] = useState(false), ready = late || fonts && !!times.got
@@ -119,11 +142,11 @@ export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings
     return <>
       <p lang="ar" dir="rtl" className={AR} style={{ fontSize: `calc(${arSize} * ${size ** faster})` }}>{ar}</p>
       <p ref={meaning} lang={said} dir={isRtl(said) ? 'rtl' : 'ltr'} className={cn(MEAN, 'mt-1.5')} style={{ fontSize: `calc(${textSize} * ${size})` }}>{text}</p>
-      <p className="on-sky mt-1.5 text-sm text-balance">{src} · <bdi>HadeethEnc.com</bdi></p>
+      <Source src={src} className="mt-1.5" />
     </>
   }, [whole, piece, ar, src, text, said, size, arSize, textSize, faster])
   const Tool = ({ d }: { d: 1 | -1 }) => { const I = d < 0 ? ChevronLeftIcon : ChevronRightIcon; return <Button data-turn={d < 0 ? 'back' : 'next'} variant="ghost" size="icon" className={ON_SKY} aria-label={t(d < 0 ? 'back' : 'next')} title={t(d < 0 ? 'back' : 'next')} onClick={() => turn(d)}><I aria-hidden="true" className="rtl:-scale-x-100" /></Button> }
-  const source = <p className="on-sky px-2 pt-1 text-sm text-balance">{src} · <bdi>HadeethEnc.com</bdi></p>
+  const source = <Source src={src} className="pt-1" />
   const foot = whole || at < first ? undefined : apart ? <>{source}<div className="h-2" /></> : <>
     {/* a screen reader gets the whole hadith at once, and isn't told of each turn */}
     <div className="sr-only"><p lang="ar" dir="rtl">{ar}</p><p lang={said} dir={isRtl(said) ? 'rtl' : 'ltr'}>{text}</p></div>

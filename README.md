@@ -19,6 +19,8 @@ npm run setup   # fetches the translations and the movement tracker, about 125 M
 npm run dev
 ```
 
+With `npm run dev`, `?hadith=muslim-802` at the end of the address shows that hadith on the home page, whatever the day.
+
 `npm run build` writes the finished site to `dist/`. Any static host can serve it over HTTPS, which browsers require for the camera and for installing the app. The `Dockerfile` builds the site and serves it on `$PORT`.
 
 ## Change it
