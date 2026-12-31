@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode, type RefObject } from 'react'
-import { ChevronLeftIcon, ChevronRightIcon, MenuIcon } from 'lucide-react'
+import { BookOpenTextIcon, CaseSensitiveIcon, ChevronLeftIcon, ChevronRightIcon, ContrastIcon, LogOutIcon, MaximizeIcon, MenuIcon, PaletteIcon, RotateCwSquareIcon, TimerIcon } from 'lucide-react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
 import { Button } from '@/components/ui/button'
 import { Alert } from '@/components/ui/alert'
 import { Card } from '@/components/ui/card'
 import { Dialog, DialogClose, DialogOverlay, DialogTitle, dialogBox } from '@/components/ui/dialog'
-import { Check } from '@/components/Panel'
+import { Check, Mark } from '@/components/Panel'
 import { Border } from '@/components/Ornament'
 import { Hall, Spot, useSize } from '@/components/Hall'
 import { ScaleButtons } from '@/components/ScaleButtons'
@@ -230,14 +230,14 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
             <DialogOverlay className="absolute z-2" />
             <div id="shade"><DialogPrimitive.Content id="tools" data-slot="dialog-content" aria-describedby={undefined} className={dialogBox} onCloseAutoFocus={() => { if (refocus.current) menuButton.current?.focus() }}>
               <DialogTitle>{t('menu')}</DialogTitle>
-              <Check id="menuTranslit" on={s.translit} set={(translit) => set({ translit })}>{t('translit')}</Check>
-              <Check id="menuMeaning" on={s.meaning} set={(meaning) => set({ meaning })}>{t('meaning')}</Check>
-              <Check id="menuTimer" on={s.timed} set={(timed) => set({ timed })}>{t('pageTimer')}</Check>
-              <Check id="menuContrast" on={s.contrast} set={(contrast) => set({ contrast })}>{t('contrast')}</Check>
-              <Button variant="outline" onClick={() => set((o) => ({ look: nextLook(o.look) }))}>{t('colours')}<span>{lookName(s.look, t)}</span></Button>
-              <Button variant="outline" onClick={() => set((o) => ({ rot: ({ 0: 90, 90: 270, 270: 0 } as const)[o.rot] }))}>{t('turnScreen')}</Button>
-              <Button variant="outline" onClick={() => { full(); closeMenu() }}>{t('fullScreen')}</Button>
-              <Button onClick={onEnd}>{t('endSolat')}</Button>
+              <Check id="menuTranslit" icon={CaseSensitiveIcon} on={s.translit} set={(translit) => set({ translit })}>{t('translit')}</Check>
+              <Check id="menuMeaning" icon={BookOpenTextIcon} on={s.meaning} set={(meaning) => set({ meaning })}>{t('meaning')}</Check>
+              <Check id="menuTimer" icon={TimerIcon} on={s.timed} set={(timed) => set({ timed })}>{t('pageTimer')}</Check>
+              <Check id="menuContrast" icon={ContrastIcon} on={s.contrast} set={(contrast) => set({ contrast })}>{t('contrast')}</Check>
+              <Button variant="outline" onClick={() => set((o) => ({ look: nextLook(o.look) }))}><Mark of={PaletteIcon} />{t('colours')}<span>{lookName(s.look, t)}</span></Button>
+              <Button variant="outline" onClick={() => set((o) => ({ rot: ({ 0: 90, 90: 270, 270: 0 } as const)[o.rot] }))}><Mark of={RotateCwSquareIcon} />{t('turnScreen')}</Button>
+              <Button variant="outline" onClick={() => { full(); closeMenu() }}><Mark of={MaximizeIcon} />{t('fullScreen')}</Button>
+              <Button className="border border-transparent" onClick={onEnd}><Mark of={LogOutIcon} className="rtl:-scale-x-100" />{t('endSolat')}</Button>
               <DialogClose label={t('close')} />
             </DialogPrimitive.Content></div>
           </Dialog>

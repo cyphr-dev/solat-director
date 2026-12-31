@@ -1,9 +1,11 @@
 import { useState, type ReactNode } from 'react'
+import type { LucideIcon } from 'lucide-react'
 import { Card, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
 import { useBackCloses } from '@/lib/back'
+import { cn } from '@/lib/utils'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 
 export function Choice<V extends string>({ label, value, items, onChange }: { label: string; value: V | ''; items: [V, string][]; onChange: (v: V) => void }) {
@@ -20,7 +22,9 @@ export function Dropdown<V extends string>({ id, label, value, items, onChange }
     </Select>
   )
 }
-export const Check = ({ id, on, set, children }: { id: string; on: boolean; set: (v: boolean) => void; children: ReactNode }) => <Label htmlFor={id} className="min-h-11 justify-between gap-4 font-normal"><span className="min-w-0">{children}</span><Switch id={id} checked={on} onCheckedChange={set} /></Label>
+/** The picture before the name of something in a menu. It grows with the text. */
+export const Mark = ({ of: I, className }: { of: LucideIcon; className?: string }) => <I aria-hidden="true" className={cn('size-[1.25em] shrink-0', className)} />
+export const Check = ({ id, on, set, icon, children }: { id: string; icon?: LucideIcon; on: boolean; set: (v: boolean) => void; children: ReactNode }) => <Label htmlFor={id} className="min-h-11 justify-between gap-4 font-normal">{icon && <Mark of={icon} />}<span className={cn('min-w-0', icon && 'flex-1')}>{children}</span><Switch id={id} checked={on} onCheckedChange={set} /></Label>
 /** A group of settings. It may go on in the next column or on the next page, but no single setting is split. */
 export const Panel = ({ title, children }: { title?: string; children: ReactNode }) => (
   <Card className="mb-4 block box-decoration-clone px-5 py-4 short:px-3 short:py-2 [&>*]:break-inside-avoid">
