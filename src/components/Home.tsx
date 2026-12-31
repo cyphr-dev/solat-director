@@ -106,7 +106,7 @@ export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings
           </div>}
         </div>} />
       {/* the hall lies on top of this strip and casts its shadow on it */}
-      {times.got && (!split || at === first - 1) && <div id="times" className={cn('shrink-0 bg-(--strip) pt-2 pb-2 text-(--strip-ink) wide:pb-3 tall:wide:pt-7 tall:wide:pb-8', low && 'py-1 [&_li]:py-1.5')}><TimesList s={s} t={t} lang={lang} times={times} /></div>}
+      {times.got && (!split || at === first - 1) && <div id="times" className={cn('shrink-0 bg-(--strip) pt-2 pb-2 text-(--strip-ink) wide:pb-3 tall:wide:pt-7 tall:wide:pb-8', low && 'py-1 [&_li]:pt-1 [&_li]:pb-2.5')}><TimesList s={s} t={t} lang={lang} times={times} /></div>}
     </main>
   )
 }
