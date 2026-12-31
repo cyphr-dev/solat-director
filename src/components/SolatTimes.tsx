@@ -31,26 +31,29 @@ export function useTimes(s: Settings, set: SetSettings) {
 type Times = ReturnType<typeof useTimes>
 const clockOf = (d: Date, lang: string, tz: string) => new Intl.DateTimeFormat(locale(lang), { hour: 'numeric', minute: '2-digit', timeZone: tz }).format(d)
 
-/** The time now, then the next solat and how long until then, on one line that shrinks to fit. In the arch (`tall`) the countdown goes below. */
-export function NextSolat({ s, t, lang, times: { got, now }, tall }: { s: Settings; t: T; lang: string; times: Times; tall?: boolean }) {
+/** The time now, then the next solat and how long until then, on one line that shrinks to fit. On an upright screen (`stack`) the time stands above the next solat. In the arch (`tall`) the countdown goes below. */
+export function NextSolat({ s, t, lang, times: { got, now }, tall, stack }: { s: Settings; t: T; lang: string; times: Times; tall?: boolean; stack?: boolean }) {
   const line = useRef<HTMLDivElement>(null)
   const clock = got && clockOf(now, lang, s.place!.tz), left = got && span(+got.next.at - +now, lang)
   useLayoutEffect(() => {
     const el = line.current, room = el?.parentElement
-    if (!el || !room || tall) return
+    if (!el || !room || (tall && !stack)) return
     const fit = () => { el.style.fontSize = ''; const full = parseFloat(getComputedStyle(el).fontSize), c = getComputedStyle(room), have = room.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight); el.style.fontSize = `${Math.max(.5, Math.min(1, have / el.scrollWidth)) * full}px` }
     fit()
     const ro = new ResizeObserver(fit); ro.observe(room)
     document.fonts.ready.then(fit)
     return () => ro.disconnect()
-  }, [clock, left, lang, s.scale, got?.next.id, tall])
+  }, [clock, left, lang, s.scale, got?.next.id, tall, stack])
   if (!got) return null
   const [before, after] = t('nextIn', { s: '\u0000', d: left! }).split('\u0000')
   const time = <time id="now" className="font-title font-normal lining-nums tabular-nums"><bdi>{clock}</bdi></time>, bar = <span aria-hidden="true" className="h-[.9em] w-px shrink-0 bg-current opacity-40" />
+  const small = stack ? 'text-[max(.8125rem,.42em)] tracking-normal' : 'text-[.42em] tracking-normal'
+  const next = <h2 id="nextSolat"><span className={small}>{before}</span><strong className="me-[.2em] font-title">{t(got.next.id)}</strong><span className={small}>{after}</span></h2>
+  if (stack) return <div ref={line} className={cn('flex w-max flex-col items-center gap-[.12em] text-[min(2.25rem,4.2dvh)] leading-none whitespace-nowrap wide:text-[min(4.5rem,5.4dvh)]', tall && 'on-sky')}><div className="text-[1.2em]">{time}</div><div className="text-[.8em]">{next}</div></div>
   if (tall) return <div className="on-sky"><div className="flex items-center justify-center gap-[.5em] text-[1.6rem] leading-snug whitespace-nowrap wide:text-4xl">{time}{bar}<strong className="font-title">{t(got.next.id)}</strong></div><h2 id="nextSolat" className="text-base wide:text-xl">{before}<span className="sr-only">{t(got.next.id)}</span>{after}</h2></div>
   return (
     <div ref={line} className="flex w-max items-center gap-[.5em] text-4xl leading-none whitespace-nowrap wide:text-5xl short:wide:text-4xl">{time}{bar}
-      <h2 id="nextSolat"><span className="text-[.42em] tracking-normal">{before}</span><strong className="me-[.2em] font-title">{t(got.next.id)}</strong><span className="text-[.42em] tracking-normal">{after}</span></h2>
+      {next}
     </div>
   )
 }

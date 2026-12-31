@@ -77,13 +77,13 @@ export function Hall({ header, sky, floor, className, room }: { header?: ReactNo
 }
 
 /** The top of a page or a window: the sky, with the border along its lower edge. */
-export function Skyline({ className }: { className?: string }) {
-  const [ref, { w, h }] = useSize<HTMLDivElement>(), id = useId(), T = Math.round(Math.min(26, h * .17))
+export function Skyline({ className, slim }: { className?: string; /** no taller than a page's name: the border is a fortieth of the width, 16 to 26 px, and the header leaves that room */ slim?: boolean }) {
+  const [ref, { w, h }] = useSize<HTMLDivElement>(), id = useId(), T = slim ? Math.round(Math.max(16, Math.min(26, w * .025))) : Math.round(Math.min(26, h * .17))
   return (
     <div ref={ref} aria-hidden="true" className={cn('skyline absolute inset-0 -z-10 overflow-hidden', className)}>
       {w > 0 && <svg width={w} height={h} className="block">
         <Stars w={w} h={h * .5} n={60} /><Grain id={`${id}n`} w={w} h={h} />
-        {h > 80 && <g transform={`translate(0 ${h - T})`}><rect width={w} height={T} style={{ fill: 'var(--border-bg)' }} /><g opacity=".8"><Run T={T} len={w} /></g><path d={`M0 .5H${w}M0 ${T - .5}H${w}`} style={{ stroke: 'var(--orn)' }} /></g>}
+        {h > 70 && <g className="max-tall:hidden" transform={`translate(0 ${h - T})`}><rect width={w} height={T} style={{ fill: 'var(--border-bg)' }} /><g opacity=".8"><Run T={T} len={w} /></g><path d={`M0 .5H${w}M0 ${T - .5}H${w}`} style={{ stroke: 'var(--orn)' }} /></g>}
       </svg>}
     </div>
   )
