@@ -108,8 +108,8 @@ export function Spot({ pose }: { pose: Pose }) {
 export const horizon = (h: number) => Math.min(h * .68, h - 3.5 * parseFloat(getComputedStyle(document.documentElement).fontSize))
 const SUN: Record<string, [number, number]> = { zohor: [.5, .24], asar: [.72, .28], maghrib: [.5, .57] }
 /** A doorway to one solat, with the sun or the moon where it stands at that time. Draws the sky named by data-sky on its button. */
-export function SolatDoor({ id: solat }: { id: string }) {
-  const [ref, { w, h }] = useSize<HTMLDivElement>(), id = useId(), lobe = Math.max(16, Math.min(w * .17, h * .15)), hole = opening(w / 2, Math.max(1, w / 2 - 7), 8 + lobe * .12, Math.min(h * .2, w * .22), h - 7, lobe), sun = SUN[solat], low = horizon(h), k = Math.min(w, h * .85)
+export function SolatDoor({ id: solat, clear = 0 }: { id: string; /** height at the foot that the sun stays above, for a tag there */ clear?: number }) {
+  const [ref, { w, h }] = useSize<HTMLDivElement>(), id = useId(), lobe = Math.max(16, Math.min(w * .17, h * .15)), hole = opening(w / 2, Math.max(1, w / 2 - 7), 8 + lobe * .12, Math.min(h * .2, w * .22), h - 7, lobe), sun = SUN[solat], low = horizon(h), k = Math.min(w, h * .85), sunY = sun && Math.min(h * sun[1], h - clear - k * .15)
   return (
     <div ref={ref} aria-hidden="true" className="absolute inset-0 -z-10 rounded-md group-hover:brightness-115 group-focus-visible:ring-[3px] group-focus-visible:ring-ring">
       {w > 0 && <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} className="block size-full">
@@ -117,7 +117,7 @@ export function SolatDoor({ id: solat }: { id: string }) {
         <g clipPath={`url(#${id}c)`}>
           <rect width={w} height={h} fill={`url(#${id}s)`} /><Stars w={w} h={h * .5} n={Math.round(w / 8)} seed={solat.length * 31 + 232} />
           {solat === 'isyak' && <path d={`M${w * .53} ${h * .14}a${w * .085} ${w * .085} 0 1 0 ${w * .05} ${w * .115}a${w * .075} ${w * .075} 0 0 1 ${-w * .05} ${-w * .115}`} fill="#fff" />}
-          {sun && <g fill={solat === 'zohor' ? '#fff' : solat === 'asar' ? '#fff0c4' : '#ffe3a6'}><circle cx={w * sun[0]} cy={h * sun[1]} r={k * .15} opacity=".25" /><circle cx={w * sun[0]} cy={h * sun[1]} r={k * .085} /></g>}
+          {sun && <g fill={solat === 'zohor' ? '#fff' : solat === 'asar' ? '#fff0c4' : '#ffe3a6'}><circle cx={w * sun[0]} cy={sunY} r={k * .15} opacity=".25" /><circle cx={w * sun[0]} cy={sunY} r={k * .085} /></g>}
           <rect y={low} width={w} height={h - low} fill="#0c1226" />
         </g>
         <Corners x={4} y={4} w={w - 8} h={h - 8} hole={hole} line={1} /><rect x={2} y={2} width={Math.max(0, w - 4)} height={h - 4} rx={3} fill="none" style={{ stroke: 'var(--door, var(--orn))', strokeWidth: 'var(--door-w, 1.5)' }} />

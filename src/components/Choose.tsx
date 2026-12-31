@@ -34,7 +34,7 @@ function Card({ plan, note, label, kind, onOpen, onRemove, t }: { plan: Plan; no
 function Door({ id, ar, sky, r, tag, h, onOpen, t }: { id: SolatId; ar?: string; sky?: SolatId; r: number; tag?: 'nowTag' | 'nextTag'; h: number; onOpen: () => void; t: T }) {
   return (
     <Button variant="ghost" data-solat={id} data-sky={sky ?? (ar && id)} data-lit={tag} aria-current={tag === 'nowTag' || undefined} onClick={onOpen} className={cn('group relative isolate h-full min-w-0 flex-col justify-start gap-0 border-0! px-1 pt-0 pb-3 font-normal text-white hover:bg-transparent hover:text-white focus-visible:ring-0 dark:hover:bg-transparent', tag && '[--door:var(--cue)] [--door-w:5]')}>
-      <SolatDoor id={sky ?? id} />
+      <SolatDoor id={sky ?? id} clear={tag ? 6 * rem() : 0} />
       {ar && h > (tag ? 11 : 9.5) * rem() && <span lang="ar" aria-hidden="true" className={cn('on-sky absolute font-[Amiri]', h > 14 * rem() ? 'text-4xl/[1.4]' : 'text-2xl/[1.4]')} style={id === 'maghrib' ? { top: '14%' } : { bottom: Math.max(h - horizon(h) + h * .03, tag ? 6.1 * rem() : 0) }}>{ar}</span>}
       <span className="mt-auto flex w-full flex-col items-center leading-tight">
         {tag && <Badge className="mb-1.5">{t(tag)}</Badge>}
