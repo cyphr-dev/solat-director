@@ -101,12 +101,11 @@ h1[tabindex='-1'] { outline: none; }
 /* shadcn/ui's components, in the colours of the reading and sized from the stage */
 #info, #nav { --card: var(--pg-card); --line: var(--pg-edge); --ink: var(--pg-ink); --soft: var(--pg-say); --g: var(--pg-item); }
 .card { min-width: 0; min-height: 0; overflow: hidden; flex-direction: row; align-items: center; gap: 0; padding: .55em .7em; }
-#count { position: relative; flex-direction: column; align-items: flex-start; justify-content: center; gap: .3em; color: var(--pg-say); }
+#count { flex-direction: column; align-items: flex-start; justify-content: center; gap: .3em; color: var(--pg-say); }
 /* always in sight: the menu, Back and Next */
 #menu, #pager button { width: max(44px, 2.1em); height: max(44px, 2.1em); font-size: inherit; }
-#menu { position: absolute; top: .4em; right: .4em; }
 :is(#menu, #pager button) svg { width: max(24px, 1.2em); height: max(24px, 1.2em); }
-#pager { flex: 0 1 auto; max-width: 20em; display: flex; align-items: center; justify-content: space-between; gap: .5em; white-space: nowrap; }
+#pager { flex: 0 1 auto; max-width: 20em; display: flex; align-items: center; justify-content: space-between; gap: .35em; white-space: nowrap; }
 #big { font-size: 2.9em; line-height: 1; font-weight: 700; color: var(--pg-ink); }
 #big small { font-size: .5em; font-weight: 400; color: var(--pg-say); }
 #set { font-weight: 600; color: var(--pg-ink); }
@@ -118,12 +117,12 @@ h1[tabindex='-1'] { outline: none; }
 #pos svg { width: 3.4em; height: 5.9em; flex: none; }
 #say { margin-top: .4em; font: max(14px, .75em)/1.35 'Noto Sans Variable', sans-serif; color: var(--pg-say); }
 #say:empty { display: none; } #say em { font-style: normal; font-weight: 700; color: var(--pg-ink); }
-#foot { grid-column: 1 / -1; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; padding-block: 4px; min-height: 46px; font-size: var(--fs); color: var(--pg-say); }
+#foot { grid-column: 1 / -1; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 4px .5em; min-height: 46px; font-size: var(--fs); color: var(--pg-say); }
 @container (max-width: 480px) and (max-aspect-ratio: 1/1) { #info { grid-template: calc(var(--t) * 9) auto / 130px minmax(0, 1fr); } #pos { padding-inline: .5em; } }
 @container (min-aspect-ratio: 1/1) {
-  #deck { grid-template: 'info text' minmax(0, 1fr) 'nav nav' auto / clamp(180px, 22cqw, 460px) minmax(0, 1fr); }
+  #deck { grid-template: 'info text' minmax(0, 1fr) 'nav nav' auto / clamp(208px, 22cqw, 460px) minmax(0, 1fr); }
   #info { display: flex; flex-direction: column; }
-  #count, #foot { flex: none; } #foot { justify-content: center; row-gap: .4em; padding-block: .6em; } :is(#pager, #foot .scale) { flex-basis: 100%; } #eye { height: 4em; }
+  #count, #foot { flex: none; } #foot { justify-content: center; row-gap: .4em; padding-block: .6em; } :is(#pager, #keys) { flex-basis: 100%; } #eye { height: 4em; }
   #pos { flex: 1 1 0; flex-direction: column; justify-content: center; text-align: center; }
   #pos svg { width: 100%; height: auto; flex: 0 1 17em; min-height: 0; } #pos > div { flex: none; width: 100%; }
 }
@@ -155,14 +154,17 @@ h1[tabindex='-1'] { outline: none; }
 #eye { order: 1; flex: 1 0 100%; height: 2.7em; margin-top: 4px; line-height: 1.3; overflow: hidden; }
 #eye::before { content: ''; display: inline-block; width: .7em; height: .7em; border-radius: 50%; background: var(--pg-fill); margin-inline-end: .45em; }
 #eye.on::before { background: #1fb866; }
-#foot .scale { max-width: 20em; } #foot .scale > * { font-size: var(--fs); } #foot .scale button { min-width: max(44px, calc(var(--t) * 2.1)); min-height: max(44px, calc(var(--t) * 2.1)); }
+#keys { flex: 1 1 calc(max(44px, var(--t) * 2.1) * 3 + 3em); max-width: 24em; display: flex; justify-content: space-between; gap: 6px; } #foot .scale { flex: 1 1 0; min-width: 0; max-width: 16em; } #foot .scale [data-slot='button-group-text'], #foot .scale > div { min-width: 0; padding-inline: 2px; }
+#foot .scale > * { font-size: var(--fs); } #foot .scale button { min-width: max(44px, calc(var(--t) * 2.1)); min-height: max(44px, calc(var(--t) * 2.1)); }
 #warn { display: block; position: absolute; inset: auto 0 0 0; z-index: 1; border-width: 0; border-radius: 0; background: var(--cue); color: var(--cue-ink); font-size: max(20px, min(4cqw, 7cqh)); line-height: 1.2; font-weight: 700; text-align: center; padding: 2.4cqh 2cqw; }
 /* large buttons: a third of the short side deep, across the bottom, where a pointer or gaze can't miss them */
 #nav { grid-area: nav; display: grid; grid-template-columns: 1fr 2fr .7fr; gap: 1.4cqw; padding-bottom: .6cqh; }
 #nav button { min-width: 0; min-height: max(72px, 17cqmin); font-size: max(18px, 4.4cqmin); overflow-wrap: anywhere; }
+@container (max-width: 480px) { #nav { grid-template-columns: 1fr 1.4fr 1fr; } #nav button { padding-inline: 4px; } }
 /* the menu is a dialog in the middle of the reading, sized from the stage like everything here */
 #shade { grid-area: text; z-index: 3; min-width: 0; min-height: 0; display: grid; place-items: center; pointer-events: none; }
-#tools { position: relative; display: grid; gap: .5em; box-sizing: border-box; width: min(100%, 24em); max-height: 100%; overflow: auto; padding: 1.25em; font-size: max(16px, calc(var(--t) * .9)); line-height: 1.25; }
+#tools { position: relative; display: grid; gap: .5em; box-sizing: border-box; width: min(100%, 24em); max-height: 100%; overflow: auto; padding: 1.25em; font-size: max(16px, min(var(--t) * .9, 2.8cqh)); line-height: 1.25; }
+@container (max-width: 480px) and (max-height: 620px) { #shade { grid-area: 1 / 1 / -1 / -1; } }
 #tools h2 { font-size: 1.125em; padding: .1em 3em .5em 0; } [dir='rtl'] #tools h2 { padding: .1em 0 .5em 3em; }
 #tools :is(label, [data-slot='button']) { min-height: max(44px, 2.75em); font-size: 1em; }
 #tools [data-slot='button'] { justify-content: space-between; text-align: start; padding: .3em 1em; } #tools [data-slot='button'] span { font-weight: 400; color: var(--soft); }

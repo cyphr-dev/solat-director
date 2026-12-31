@@ -103,7 +103,8 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
   const total = counts?.reduce((a, b) => a + b, 0), slide = counts && counts.slice(0, at.i).reduce((a, b) => a + b, 0) + p + 1
 
   /* moving */
-  const go = useCallback((i: number, page = 0) => { setWarn(''); setAt({ i: Math.max(0, Math.min(steps.length - 1, i)), p: page }) }, [steps])
+  // moving closes the menu, so that it never covers a new page. Switching a text off in the menu also changes the pages, and leaves it open.
+  const go = useCallback((i: number, page = 0) => { setMenu(false); setWarn(''); setAt({ i: Math.max(0, Math.min(steps.length - 1, i)), p: page }) }, [steps])
   const order = at.i * 10000 + p, html = step.units && !step.start ? (page ? pageHtml(page, ready!.size, step, opts) : '') : `<div class="title">${esc(step.name)}</div><p>${esc(step.sub)}</p>`
   const hall = useMemo(() => {
     if (!step.start && !step.done) return
@@ -117,9 +118,8 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
     )
   }, [step, N, inRow, t, s.translit, s.meaning, s.scale])
   const slides = useSlides(order, html, hall)
-  useEffect(() => setMenu(false), [order]) // the menu never covers a new page
-  const next = useCallback(() => { if (step.done) onEnd(); else if (p < count - 1) setAt({ i: at.i, p: p + 1 }); else go(at.i + 1) }, [step, p, count, at.i, go, onEnd])
-  const back = useCallback(() => { if (p > 0) setAt({ i: at.i, p: p - 1 }); else if (at.i > 0) go(at.i - 1, LAST) }, [p, at.i, go])
+  const next = useCallback(() => { setMenu(false); if (step.done) onEnd(); else if (p < count - 1) setAt({ i: at.i, p: p + 1 }); else go(at.i + 1) }, [step, p, count, at.i, go, onEnd])
+  const back = useCallback(() => { setMenu(false); if (p > 0) setAt({ i: at.i, p: p - 1 }); else if (at.i > 0) go(at.i - 1, LAST) }, [p, at.i, go])
   const showPointer = useCallback(() => { setPointer(true); clearTimeout(hide.current); hide.current = window.setTimeout(() => setPointer(false), 3000) }, [])
   useEffect(() => { showPointer(); return () => clearTimeout(hide.current) }, [showPointer])
 
@@ -197,7 +197,6 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
         <div id="deck">
           <aside id="info" aria-label={t('rakaat')}>
             <Card id="count" className="card" dir="ltr" role="group" aria-label={`${t('rakaatN', { n: step.r })} ${t('ofN', { n: N })}`}><span id="big">{step.r}<small>/{N}</small></span>
-              <Button id="menu" variant="outline" size="icon" ref={menuButton} aria-label={t('menu')} title={t('menu')} aria-haspopup="dialog" aria-expanded={menu} onClick={() => { refocus.current = false; setMenu(true) }}><MenuIcon aria-hidden="true" /></Button>
               <div><div>{t('rakaat')}</div>{inRow && <div id="set">{inRow}</div>}<div id="dots">{Array.from({ length: N }, (_, k) => <i key={k} className={step.done || k + 1 < step.r ? 'on' : k + 1 === step.r ? 'now' : ''} />)}</div></div></Card>
             <Card id="pos" className="card">
               <Spot pose={step.pose} />
@@ -212,7 +211,10 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
                 {!s.bigButtons && <Button variant="outline" size="icon" aria-label={t('next')} title={t('next')} onClick={next}><ChevronRightIcon aria-hidden="true" /></Button>}
               </div>
               {s.camera && <span id="eye" className={eye.on ? 'on' : ''}>{eye.text}</span>}
-              <ScaleButtons scale={s.scale} set={set} t={t} />
+              <div id="keys">
+                <ScaleButtons scale={s.scale} set={set} t={t} />
+                <Button id="menu" variant="outline" size="icon" ref={menuButton} aria-label={t('menu')} title={t('menu')} aria-haspopup="dialog" aria-expanded={menu} onClick={() => { refocus.current = false; setMenu(true) }}><MenuIcon aria-hidden="true" /></Button>
+              </div>
             </Card>
           </aside>
           <main id="main" ref={main}>
@@ -225,6 +227,8 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
             <DialogOverlay className="absolute z-2" />
             <div id="shade"><DialogPrimitive.Content id="tools" data-slot="dialog-content" aria-describedby={undefined} className={dialogBox} onCloseAutoFocus={() => { if (refocus.current) menuButton.current?.focus() }}>
               <DialogTitle>{t('menu')}</DialogTitle>
+              <Check id="menuTranslit" on={s.translit} set={(translit) => set({ translit })}>{t('translit')}</Check>
+              <Check id="menuMeaning" on={s.meaning} set={(meaning) => set({ meaning })}>{t('meaning')}</Check>
               <Check id="menuTimer" on={s.timed} set={(timed) => set({ timed })}>{t('pageTimer')}</Check>
               <Check id="menuContrast" on={s.contrast} set={(contrast) => set({ contrast })}>{t('contrast')}</Check>
               <Button variant="outline" onClick={() => set((o) => ({ look: ({ light: 'dark', dark: 'pure', pure: 'light' } as const)[o.look] }))}>{t('colours')}<span>{t(s.look)}</span></Button>
