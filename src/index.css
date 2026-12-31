@@ -143,8 +143,11 @@ h1[tabindex='-1'] { outline: none; }
 .ar .bas { display: block; font-size: .72em; color: var(--pg-soft); }
 .ar .no { font-size: .55em; color: var(--pg-no); white-space: nowrap; font-family: var(--font-quran); }
 .trl, .mean { font-family: 'Noto Sans Variable', 'Segoe UI', sans-serif; line-height: 1.42; }
-.trl { font-style: italic; color: var(--pg-tr); margin-top: .35em; }
-.mean { color: var(--pg-mean); margin-top: .45em; }
+.trl { font-style: italic; color: var(--pg-tr); }
+.mean { color: var(--pg-mean); }
+/* clear gaps between the Arabic, how to say it and what it means. The low strokes and marks of the Arabic reach into the first one. */
+.ar + div { margin-top: 1.25em; } .trl + .mean { margin-top: 1.1em; }
+@container (max-height: 430px) { .ar + div { margin-top: .8em; } .trl + .mean { margin-top: .7em; } }
 .trl sup, .mean sup { font-style: normal; font-size: .68em; color: var(--pg-no); margin-inline-end: .25em; }
 .title { font-size: min(9cqw, 16cqh); line-height: 1.15; font-weight: 700; }
 .title + p { font: max(16px, min(3cqmax, 5cqmin))/1.4 'Noto Sans Variable', sans-serif; color: var(--pg-mean); margin-top: 2cqh; }
