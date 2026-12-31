@@ -174,6 +174,7 @@ h1[tabindex='-1'] { outline: none; }
 .hall p { font-size: calc(max(16px, min(2.6cqmax, 3.4cqmin)) * max(min(var(--k), 1.3) * var(--fit), .9)); line-height: 1.45; }
 .hall p[lang='ar'] { font: calc(min(11cqw, 8cqh) * min(var(--k), 1.2) * var(--fit))/1.7 'Amiri', serif; margin-top: .25em; }
 .hall h2.long { font-size: calc(min(9.5cqw, 7.5cqh) * min(var(--k), 1.2) * var(--fit)); }
+.hall h2.one { font-size: calc(min(8.4cqw, 9.4cqh) * min(var(--k), 1.2) * var(--fit)); white-space: nowrap; }
 .hall p.niat { font-size: calc(max(19px, min(6cqw, 4.4cqh)) * min(var(--k), 1.2) * max(var(--fit), .7)); line-height: 1.65; text-wrap: balance; margin-top: calc(1.6cqh * var(--fit)); }
 .hall p.said { font-size: calc(max(15px, min(2.1cqmax, 2.7cqmin)) * max(min(var(--k), 1.3) * var(--fit), .9)); line-height: 1.35; text-wrap: balance; margin-top: calc(1.9cqh * (var(--fit) * 1.5 - .5)); }
 .hall p.takbir { font-size: calc(min(9cqw, 6.6cqh) * min(var(--k), 1.2) * var(--fit)); margin-top: calc(1.9cqh * (var(--fit) * 1.5 - .5)); }

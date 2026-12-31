@@ -111,7 +111,7 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
     const [u] = step.start ? step.units! : []
     return (
       <Fitted scale={s.scale}><Hall className="h-full" room="room min-h-[7cqh]" sky={step.done
-        ? <><h2 className="on-sky" lang="ar-Latn">{step.sub}</h2><p className="on-sky">{step.name}</p></>
+        ? <><h2 className="one on-sky" lang="ar-Latn">{step.sub}</h2><p className="on-sky">{step.name}</p></>
         : <><h2 className={step.start!.length > 12 ? 'long on-sky' : 'on-sky'} dir="auto">{step.start}</h2><p className="count on-sky">{inRow && <><b>{inRow}</b> · </>}{N} {t(step.takbir ? 'takbirs' : 'rakaat')}</p>
           {step.niat && <p lang="ar" dir="rtl" className="niat on-sky">{step.niat.ar}</p>}{step.niat && s.translit && <p lang="ar-Latn" dir="ltr" className="said on-sky"><i>{step.niat.tr}</i></p>}
           {(s.meaning || !step.niat) && <p dir="auto" className="said on-sky">{step.say}</p>}
