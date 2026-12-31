@@ -53,7 +53,7 @@ export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings
   }, [split])
   return (
     <main ref={box} className={cn('flex h-dvh flex-col overflow-hidden', !fit.done && 'invisible')}>
-      <Hall behind className={cn('casts z-10 min-h-0 flex-1', fit.done && fit.n === FITS.length - 1 && 'overflow-y-auto')} room={fit.n > 0 && at > 0 || fit.n >= FITS.length - 2 ? 'min-h-4' : s.contrast ? 'min-h-[clamp(2.5rem,13dvh,9rem)]' : 'min-h-[clamp(2rem,7dvh,6rem)]'}
+      <Hall className={cn('casts z-10 min-h-0 flex-1', fit.done && fit.n === FITS.length - 1 && 'overflow-y-auto')} room={fit.n > 0 && at > 0 || fit.n >= FITS.length - 2 ? 'min-h-4' : s.contrast ? 'min-h-[clamp(2.5rem,13dvh,9rem)]' : 'min-h-[clamp(2rem,7dvh,6rem)]'}
         header={<header className="flex items-center justify-between gap-2.5 px-[max(12px,4vw)] wide:gap-4 pt-2 tall:pt-5">
           <div className="min-w-min flex-1 leading-tight"><h1 tabIndex={-1} dir="ltr" className="text-xl font-bold rtl:text-right wide:text-2xl">Solat Director</h1><p className="text-sm max-tall:hidden">{s.place?.name}</p></div>
           <div className="flex min-w-0 items-center gap-2 wide:gap-3">

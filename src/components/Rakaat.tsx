@@ -2,6 +2,7 @@ import { PlusIcon, RefreshCwIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@/components/ui/item'
+import { opening } from '@/components/Ornament'
 import { useSize } from '@/components/Hall'
 import { rem, Tiles } from '@/components/Pages'
 import { pickLabel, seconds, surahOf, type Part, type Pick } from '@/lib/solat'
@@ -26,10 +27,11 @@ function Surah({ p, w, pace, lang, onPick, t }: { p: Pick; w: number; pace: numb
   )
 }
 
-/** The number of a rakaat in a small arch. */
+const MARK = opening(16, 16, 0, 13, 36, 11)
+/** The number of a rakaat in a small scalloped opening. */
 const Arch = ({ n, on }: { n: number; on: boolean }) => (
   <span aria-hidden="true" className={cn('relative grid h-9 w-8 shrink-0 place-content-center pt-1 font-bold', on && 'text-primary-foreground')}>
-    <svg viewBox="0 0 32 36" className={cn('absolute inset-0 size-full', on ? 'fill-primary' : 'fill-foreground/12')}><path d="M0 33V17C0 7 10 6 16 0c6 6 16 7 16 17v16a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3Z" /></svg><span className="relative">{n}</span>
+    <svg viewBox="0 0 32 36" className={cn('absolute inset-0 size-full', on ? 'fill-primary' : 'fill-foreground/12')}><path d={MARK} /></svg><span className="relative">{n}</span>
   </span>
 )
 
