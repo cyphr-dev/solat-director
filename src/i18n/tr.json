@@ -215,5 +215,22 @@
  "nSunnah": "Niyet: Yüce Allah için {n} rekât sünnet olan {s} namazını kılmaya.",
  "nWitir3": "Niyet: Yüce Allah için, kıbleye dönerek, vaktinde, {n} rekât sünnet olan {s} namazını kılmaya.",
  "nBefore": "Niyet: Yüce Allah için {s} namazından önceki {n} rekât sünneti kılmaya.",
- "nAfter": "Niyet: Yüce Allah için {s} namazından sonraki {n} rekât sünneti kılmaya."
+ "nAfter": "Niyet: Yüce Allah için {s} namazından sonraki {n} rekât sünneti kılmaya.",
+ "fitri": "Ramazan Bayramı",
+ "adha": "Kurban Bayramı",
+ "e_moon": "Ay tutulması",
+ "e_sun": "Güneş tutulması",
+ "j_man": "Cenaze (erkek)",
+ "j_woman": "Cenaze (kadın)",
+ "j_many": "Cenaze (birden çok)",
+ "takbirN": "{n}. tekbir",
+ "takbirs": "tekbir",
+ "p_selawat": "Salavat",
+ "p_mayat": "Cenaze için dua",
+ "order": "Bu namazın sırası",
+ "nMoon": "Niyet: Yüce Allah için, kıbleye dönerek, {n} rekât sünnet olan ay tutulması namazını kılmaya.",
+ "nSun": "Niyet: Yüce Allah için, kıbleye dönerek, {n} rekât sünnet olan güneş tutulması namazını kılmaya.",
+ "nMan": "Niyet: Yüce Allah için, farz-ı kifaye olarak, bu erkek cenaze için {n} tekbirle namaz kılmaya.",
+ "nWoman": "Niyet: Yüce Allah için, farz-ı kifaye olarak, bu kadın cenaze için {n} tekbirle namaz kılmaya.",
+ "nMany": "Niyet: Yüce Allah için, farz-ı kifaye olarak, bu cenazeler için {n} tekbirle namaz kılmaya."
 }

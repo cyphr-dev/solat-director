@@ -48,6 +48,7 @@ export function About({ t, onClose }: { t: T; onClose: () => void }) {
         <p>{t('aboutNote')}</p><p>{t('aboutAI')}</p>
         <ul lang="en" dir="ltr" className={LIST}>
           {PARTS.map(([name, k]) => <li key={k}><bdi>{t(name)}</bdi>: {READINGS[k].src}</li>)}
+          <li>Aidilfitri and Aidiladha, the tasbih between the takbir, and the readings of Jenazah after the third and fourth takbir: {READINGS.antara.src}. The number of tasbih, 6 and then 4, follows a guide credited to JAKIM; MUIS also has one after the seventh takbir. The solat for an eclipse has two rukuk in each rakaat, as described by MUIS and Indonesia’s Ministry of Religious Affairs; MUIS also allows it with one.</li>
           <li>Niat before takbir: not from hadith. The niat itself is in the heart, and these are wordings taught to help it. They are for praying alone, except Jumaat, which is behind an imam. Their spelling and vowel marks are made alike here.
             {' '}{Object.entries(NIAT).reduce<[string, string[]][]>((a, [k, x]) => { const name = k.startsWith('witir') ? `${t('witir')} ${k.slice(5)}` : solatName(k as SolatId, t), had = a.find(([src]) => src === x.src); if (had) had[1].push(name); else a.push([x.src, [name]]); return a }, []).map(([src, names]) => `${names.join(', ')}: ${src}.`).join(' ')}</li>
           <li>Home page hadith in English: M. Muhsin Khan (Sahih al-Bukhari), Abdul Hamid Siddiqui (Sahih Muslim).</li>

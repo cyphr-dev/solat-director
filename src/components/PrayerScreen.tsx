@@ -110,12 +110,14 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
     if (!step.start && !step.done) return
     const [u] = step.start ? step.units! : []
     return (
-      <Fitted scale={s.scale}><Hall className="h-full" room="min-h-[7cqh]" sky={step.done
+      <Fitted scale={s.scale}><Hall className="h-full" room="room min-h-[7cqh]" sky={step.done
         ? <><h2 className="on-sky" lang="ar-Latn">{step.sub}</h2><p className="on-sky">{step.name}</p></>
-        : <><h2 className="on-sky" dir="auto">{step.start}</h2><p className="count on-sky">{inRow && <><b>{inRow}</b> · </>}{N} {t('rakaat')}</p><p lang="ar" className="on-sky">{u.ar}</p>
+        : <><h2 className={step.start!.length > 12 ? 'long on-sky' : 'on-sky'} dir="auto">{step.start}</h2><p className="count on-sky">{inRow && <><b>{inRow}</b> · </>}{N} {t(step.takbir ? 'takbirs' : 'rakaat')}</p>
+          {step.niat && <p lang="ar" dir="rtl" className="niat on-sky">{step.niat.ar}</p>}{step.niat && s.translit && <p lang="ar-Latn" dir="ltr" className="said on-sky"><i>{step.niat.tr}</i></p>}
+          {(s.meaning || !step.niat) && <p dir="auto" className="said on-sky">{step.say}</p>}
+          <p lang="ar" className="takbir on-sky">{u.ar}</p>
           {(s.translit || s.meaning) && <p className="extra on-sky">{s.translit && <i lang="ar-Latn">{u.tr}</i>}{s.translit && s.meaning && u.mean && ' · '}{s.meaning && <span lang={step.lang}>{u.mean}</span>}</p>}</>}
-        floor={<div className="floor">{step.start && <>{step.niat && <p lang="ar" dir="rtl" className="niat">{step.niat.ar}</p>}{step.niat && s.translit && <p lang="ar-Latn" dir="ltr" className="said"><i>{step.niat.tr}</i></p>}
-          {(s.meaning || !step.niat) && <p dir="auto" className="said">{step.say}</p>}<p className="extra">{t('f_hands')}</p></>}</div>} /></Fitted>
+        floor={<div className="floor">{step.start && <p className="extra">{t('f_hands')}</p>}</div>} /></Fitted>
     )
   }, [step, N, inRow, t, s.translit, s.meaning, s.scale])
   const slides = useSlides(order, html, hall)
@@ -194,11 +196,11 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd }: { steps: Step[]; 
       onPointerDownCapture={() => { overMenu.current = menu }}
       onPointerMove={(e: PointerEvent) => { if (e.pointerType === 'mouse' && Math.abs(e.movementX) + Math.abs(e.movementY) > 1) showPointer() }}>
       <div id="stage" data-rot={s.rot} data-step={at.i} data-page={p} data-pages={count} className={pointer || s.bigButtons ? 'show' : ''} style={{ '--k': s.scale } as React.CSSProperties}>
-        <p className="sr-only" role="status">{`${inRow && inRow + '. '}${t('rakaatN', { n: step.r })} ${t('ofN', { n: N })}. ${step.name}, ${step.sub}.${slide ? ` ${t('page', { a: slide, b: total! })}.` : ''}`}</p>
+        <p className="sr-only" role="status">{`${inRow && inRow + '. '}${t(step.takbir ? 'takbirN' : 'rakaatN', { n: step.r })} ${t('ofN', { n: N })}. ${step.name}, ${step.sub}.${slide ? ` ${t('page', { a: slide, b: total! })}.` : ''}`}</p>
         <div id="deck">
           <aside id="info" aria-label={t('rakaat')}>
-            <Card id="count" className="card" dir="ltr" role="group" aria-label={`${t('rakaatN', { n: step.r })} ${t('ofN', { n: N })}`}><span id="big">{step.r}<small>/{N}</small></span>
-              <div><div>{t('rakaat')}</div>{inRow && <div id="set">{inRow}</div>}<div id="dots">{Array.from({ length: N }, (_, k) => <i key={k} className={step.done || k + 1 < step.r ? 'on' : k + 1 === step.r ? 'now' : ''} />)}</div></div></Card>
+            <Card id="count" className="card" dir="ltr" role="group" aria-label={`${t(step.takbir ? 'takbirN' : 'rakaatN', { n: step.r })} ${t('ofN', { n: N })}`}><span id="big">{step.r}<small>/{N}</small></span>
+              <div><div>{t(step.takbir ? 'takbirs' : 'rakaat')}</div>{inRow && <div id="set">{inRow}</div>}<div id="dots">{Array.from({ length: N }, (_, k) => <i key={k} className={step.done || k + 1 < step.r ? 'on' : k + 1 === step.r ? 'now' : ''} />)}</div></div></Card>
             <Card id="pos" className="card">
               <Spot pose={step.pose} />
               <div><h1 tabIndex={-1}>{step.name}</h1><span>{step.sub}</span>

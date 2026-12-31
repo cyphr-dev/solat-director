@@ -215,5 +215,22 @@
  "nSunnah": "Niat: I pray the sunnah of {s}, {n} rakaat, for Allah the Exalted.",
  "nWitir3": "Niat: I pray the sunnah of {s}, {n} rakaat, facing the qiblah, in its time, for Allah the Exalted.",
  "nBefore": "Niat: I pray the sunnah before {s}, {n} rakaat, for Allah the Exalted.",
- "nAfter": "Niat: I pray the sunnah after {s}, {n} rakaat, for Allah the Exalted."
+ "nAfter": "Niat: I pray the sunnah after {s}, {n} rakaat, for Allah the Exalted.",
+ "fitri": "Aidilfitri",
+ "adha": "Aidiladha",
+ "e_moon": "Lunar eclipse",
+ "e_sun": "Solar eclipse",
+ "j_man": "Jenazah (man)",
+ "j_woman": "Jenazah (woman)",
+ "j_many": "Jenazah (several)",
+ "takbirN": "Takbir {n}",
+ "takbirs": "takbir",
+ "p_selawat": "Selawat",
+ "p_mayat": "Doa for the deceased",
+ "order": "The order of this solat",
+ "nMoon": "Niat: I pray the sunnah for the eclipse of the moon, {n} rakaat, facing the qiblah, for Allah the Exalted.",
+ "nSun": "Niat: I pray the sunnah for the eclipse of the sun, {n} rakaat, facing the qiblah, for Allah the Exalted.",
+ "nMan": "Niat: I pray over this deceased man with {n} takbir, as a fardu kifayah, for Allah the Exalted.",
+ "nWoman": "Niat: I pray over this deceased woman with {n} takbir, as a fardu kifayah, for Allah the Exalted.",
+ "nMany": "Niat: I pray over these deceased with {n} takbir, as a fardu kifayah, for Allah the Exalted."
 }

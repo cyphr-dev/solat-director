@@ -215,5 +215,22 @@
  "nSunnah": "Niat: Sahaja aku solat sunat {s} {n} rakaat kerana Allah Taala.",
  "nWitir3": "Niat: Sahaja aku solat sunat {s} {n} rakaat menghadap kiblat, tunai, kerana Allah Taala.",
  "nBefore": "Niat: Sahaja aku solat sunat sebelum {s} {n} rakaat kerana Allah Taala.",
- "nAfter": "Niat: Sahaja aku solat sunat selepas {s} {n} rakaat kerana Allah Taala."
+ "nAfter": "Niat: Sahaja aku solat sunat selepas {s} {n} rakaat kerana Allah Taala.",
+ "fitri": "Aidilfitri",
+ "adha": "Aidiladha",
+ "e_moon": "Gerhana bulan",
+ "e_sun": "Gerhana matahari",
+ "j_man": "Jenazah (lelaki)",
+ "j_woman": "Jenazah (perempuan)",
+ "j_many": "Jenazah (ramai)",
+ "takbirN": "Takbir {n}",
+ "takbirs": "takbir",
+ "p_selawat": "Selawat",
+ "p_mayat": "Doa untuk jenazah",
+ "order": "Susunan solat ini",
+ "nMoon": "Niat: Sahaja aku solat sunat gerhana bulan {n} rakaat menghadap kiblat kerana Allah Taala.",
+ "nSun": "Niat: Sahaja aku solat sunat gerhana matahari {n} rakaat menghadap kiblat kerana Allah Taala.",
+ "nMan": "Niat: Sahaja aku solat atas mayat lelaki ini {n} takbir, fardu kifayah, kerana Allah Taala.",
+ "nWoman": "Niat: Sahaja aku solat atas mayat perempuan ini {n} takbir, fardu kifayah, kerana Allah Taala.",
+ "nMany": "Niat: Sahaja aku solat atas mayat-mayat ini {n} takbir, fardu kifayah, kerana Allah Taala."
 }

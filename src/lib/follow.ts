@@ -23,7 +23,11 @@ export class Follower {
       // A deep rukuk near the camera can look as low as sujud, but nobody goes from standing to sujud without it.
       if (want?.pose === 'ruku' && r.state === 'down') return { go: j }
       // Straight from rukuk to sujud: iktidal was too quick to see.
-      if (s.pose === 'ruku' && r.state === 'down') return { go: steps.findIndex((x, k) => k > i && x.cls === 'down') }
+      if (s.pose === 'ruku' && r.state === 'down') {
+        const k = steps.findIndex((x, k) => k > i && x.cls === 'down')
+        // not from the first of two rukuk, as in a solat for an eclipse
+        if (!steps.slice(i + 1, k).some((x) => x.pose === 'ruku')) return { go: k }
+      }
     }
     // Standing again though the sitting and second sujud went unseen: the camera lost the body near the floor, so catch up with it.
     if (s.sujud === 1 && r.state === 'up' && t - this.since > 1500) {

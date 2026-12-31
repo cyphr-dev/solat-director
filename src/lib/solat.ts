@@ -1,4 +1,5 @@
 import readings from '@/data/readings.json'
+import moreReadings from '@/data/readings-more.json'
 import surahList from '@/data/surahs.json'
 import languageList from '@/data/languages.json'
 import niatList from '@/data/niat.json'
@@ -8,14 +9,14 @@ export interface Surah { n: number; ar: string; name: string; count: number; wor
 export interface Pick { s: number; a: number; b: number }
 interface Reading { ar: string[]; tr: string[]; mean: Record<string, string[]>; src: string }
 
-export const READINGS = readings as Record<string, Reading>
+export const READINGS = { ...readings, ...moreReadings } as Record<string, Reading>
 export const SURAHS = surahList as Surah[]
 export const LANGUAGES = languageList as { code: string; name: string; by: string; url: string }[]
 const START = SURAHS.reduce<number[]>((at, s, i) => { at[s.n] = i ? at[s.n - 1] + SURAHS[i - 1].count : 0; return at }, [])
 export const surahOf = (n: number) => SURAHS[n - 1]
 
 type Daily = 'subuh' | 'zohor' | 'asar' | 'maghrib' | 'isyak'
-export type SolatId = Daily | 'jumaat' | 'sunat' | 'qasar' | 'witir' | 'terawih' | 'dhuha' | 'tahajjud' | 'hajat' | 'istikharah' | 'taubat' | 'masjid'
+export type SolatId = Daily | 'jumaat' | 'sunat' | 'qasar' | 'witir' | 'terawih' | 'dhuha' | 'tahajjud' | 'hajat' | 'istikharah' | 'taubat' | 'masjid' | 'fitri' | 'adha' | `e_${'moon' | 'sun'}` | `j_${'man' | 'woman' | 'many'}`
   | `q_${'zohor' | 'asar' | 'isyak'}` | `b_${Daily}` | `a_${'zohor' | 'maghrib' | 'isyak'}`
 /** `ar` is written in the doorway of the daily ones. `sky` is the time of day a solat belongs to. */
 interface Solat { id: SolatId; r: number; ar?: string; start: number[][]; sky?: Daily }
@@ -31,16 +32,23 @@ export const SOLAT: Solat[] = [
   { id: 'witir', r: 1, start: [[112, 113, 114]] },
 ]
 export const OTHERS: Solat[] = [
-  ...(['terawih', 'dhuha', 'tahajjud', 'hajat', 'istikharah', 'taubat', 'masjid'] as const).map((id) => two(id)),
+  two('terawih'), { id: 'fitri', r: 2, start: [[87], [88]] }, { id: 'adha', r: 2, start: [[87], [88]] },
+  ...(['dhuha', 'tahajjud', 'hajat', 'istikharah', 'taubat', 'masjid'] as const).map((id) => two(id)),
+  // stands twice in each rakaat, so it begins with a surah for each time
+  ...(['e_moon', 'e_sun'] as const).map((id): Solat => ({ id, r: 2, start: [[91, 93], [95, 97]] })),
+  // r counts the takbir: there is no rakaat, rukuk or sujud
+  ...(['j_man', 'j_woman', 'j_many'] as const).map((id): Solat => ({ id, r: 4, start: [] })),
   two('b_subuh', 'subuh'), two('b_zohor', 'zohor'), two('a_zohor', 'zohor'), two('b_asar', 'asar'), two('b_maghrib', 'maghrib'), two('a_maghrib', 'maghrib'), two('b_isyak', 'isyak'), two('a_isyak', 'isyak'),
   two('q_zohor', 'zohor'), two('q_asar', 'asar'), two('q_isyak', 'isyak'),
 ]
 /** 'qasar' names no solat. It is no longer offered, but is kept for those who planned it before. */
 const ALL = [...SOLAT, ...OTHERS, two('qasar')]
 export const solatOf = (id: SolatId) => ALL.find((x) => x.id === id)!
+export const isJenazah = (id: SolatId | null) => !!id?.startsWith('j_')
+export const solatSize = (id: SolatId | null, r: number, t: T) => `${r} ${t(isJenazah(id) ? 'takbirs' : 'rakaat')}`
 export const solatName = (id: SolatId, t: T): string => {
   const [k, of] = id.split('_') as [string, Daily | undefined]
-  return !of ? t(id as Key) : k === 'q' ? `${t('qasar')} ${t(of)}` : t(k === 'b' ? 'beforeS' : 'afterS', { s: t(of) })
+  return !of || !'qba'.includes(k) ? t(id as Key) : k === 'q' ? `${t('qasar')} ${t(of)}` : t(k === 'b' ? 'beforeS' : 'afterS', { s: t(of) })
 }
 /** The niat of a solat prayed alone (Jumaat: behind an imam), as published. A solat without a published wording has none. */
 export const NIAT = niatList as Record<string, { ar: string; tr: string; say: string; src: string }>
@@ -103,7 +111,7 @@ export function randomSeries(p: Plan) {
   return deal(p, list)
 }
 export const planPicks = (p: Plan) => partsOf(p).flatMap((x) => x.rows.flat())
-export const planNote = (p: Plan, t: T) => (p.series ? `${p.series.n} × ${p.series.r} ${t('rakaat')}${p.series.witir && ` + ${t('witir')} ${p.series.witir}`}` : `${p.r} ${t('rakaat')}`)
+export const planNote = (p: Plan, t: T) => (p.series ? `${p.series.n} × ${p.series.r} ${t('rakaat')}${p.series.witir && ` + ${t('witir')} ${p.series.witir}`}` : solatSize(p.solat, p.r, t))
 export const MAX_RAKAAT = 4
 export const planName = (p: Plan, t: T) => p.name || solatName(p.solat!, t)
 
@@ -140,6 +148,8 @@ export interface Step {
   doa?: boolean; say?: string; move?: boolean; times?: number
   /** the first page: the solat's name and its niat */
   start?: string; niat?: { ar: string; tr: string }; sujud?: 1 | 2; last?: boolean; salam?: 1 | -1; after?: boolean; done?: boolean
+  /** what `r` and `n` count, when it is not rakaat */
+  takbir?: boolean
   /** language the meaning is written in */
   lang: string
   /** rakaat in this solat, which solat it is, and how many there are in a row */
@@ -174,10 +184,26 @@ export async function buildSteps(o: { plan: Plan; lang: string; meaning: boolean
     const id = part.solat ?? (plan.series && part.r === 2 && part.name === t('terawih') ? 'terawih' : null)
     const niat = id ? NIAT[id === 'witir' ? `witir${N}` : id] : undefined, of = id?.split('_') as [string, Key?] | undefined
     const final = set === parts.length
-    add(1, 'takbir', t('p_takbir'), t('s_hands'), 'up', doa('takbir'), { doa: true, start: part.name || solatName(part.solat!, t), niat, say: t((niat?.say ?? 'niat') as Key, { s: niat && of ? t(of[1] ?? (of[0] as Key)) : part.solat ? solatName(part.solat, t) : part.name, n: N }) })
+    const jenazah = isJenazah(id), eid = id === 'fitri' || id === 'adha', eclipse = !!id?.startsWith('e_')
+    add(1, 'takbir', t('p_takbir'), t('s_hands'), 'up', doa('takbir'), { takbir: jenazah, doa: true, start: part.name || solatName(part.solat!, t), niat, say: t((niat?.say ?? 'niat') as Key, { s: niat && of && 'qba'.includes(of[0]) ? t(of[1]!) : part.solat ? solatName(part.solat, t) : part.name, n: N }) })
+    if (jenazah) { // all of it standing: a reading after each takbir, then the salam
+      const who = id!.slice(2), next = { takbir: true, doa: true, move: true }
+      add(1, 'stand', surahOf(1).name, t('s_standing'), 'up', [...(await ayat(whole(1))), ...doa('amin', true)], { takbir: true })
+      add(2, 'stand', t('p_selawat'), t('takbirN', { n: 2 }), 'up', doa('selawat'), next)
+      add(3, 'stand', t('p_mayat'), t('takbirN', { n: 3 }), 'up', doa(`mayat_${who}`), next)
+      add(4, 'stand', t('p_mayat'), t('takbirN', { n: 4 }), 'up', doa(`ajr_${who}`), { ...next, last: true })
+      add(4, 'stand', t('p_salam'), t('s_right'), 'up', doa('salam'), { takbir: true, doa: true, salam: 1 })
+      add(4, 'stand', t('p_salam'), t('s_left'), 'up', doa('salam'), { takbir: true, doa: true, salam: -1 })
+      if (final) add(4, 'stand', t('done'), 'Alhamdulillah', 'up', null, { takbir: true, done: true })
+      continue
+    }
     if (W.iftitah) add(1, 'stand', t('p_iftitah'), t('s_standing'), 'up', doa('iftitah'), { doa: true })
     for (let r = 1; r <= N; r++) {
-      const picks = W.surah ? part.rows[r - 1] : []
+      // Aidilfitri and Aidiladha: 7 more takbir in the first rakaat and 5 in the second, with a tasbih between one and the next
+      if (eid) for (let k = 1, all = r === 1 ? 7 : 5; k <= all; k++) add(r, 'takbir', t('takbirN', { n: `${k} / ${all}` }), t('s_hands'), 'up', k < all ? doa('antara') : null, { doa: true, move: true })
+      const every = W.surah ? part.rows[r - 1] : [], half = Math.ceil(every.length / 2)
+      for (const part of eclipse ? [1, 2] : [1]) { // an eclipse has two times standing and two rukuk in each rakaat
+      const picks = !eclipse ? every : part === 1 ? every.slice(0, half) : every.slice(half)
       if (W.fatihah || !picks.length) add(r, 'stand', surahOf(1).name, t('s_standing'), 'up', W.fatihah ? [...doa('taawwudh', true), ...(await ayat(whole(1))), ...doa('amin', true)] : null)
       for (const p of picks) {
         const v = await ayat(p)
@@ -186,6 +212,7 @@ export async function buildSteps(o: { plan: Plan; lang: string; meaning: boolean
       }
       add(r, 'ruku', t('p_ruku'), t('s_bowing'), 'mid', W.ruku ? doa('ruku') : null, { doa: true, move: true, times: 3 })
       add(r, 'rise', t('p_itidal'), t('s_rising'), 'up', W.ruku ? doa('itidal') : null, { doa: true })
+      }
       if ((plan.solat ?? 'subuh') === 'subuh' && final && r === N && W.qunut) add(r, 'takbir', t('p_qunut'), t('s_standing'), 'up', doa('qunut'), { doa: true })
       add(r, 'sujud', t('p_sujud'), t('s_first'), 'down', W.sujud ? doa('sujud') : null, { doa: true, move: true, times: 3, sujud: 1 })
       add(r, 'sit', t('p_duduk'), t('s_between'), 'mid', W.sujud ? doa('duduk') : null, { doa: true, move: true })

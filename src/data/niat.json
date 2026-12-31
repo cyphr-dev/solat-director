@@ -160,5 +160,47 @@
   "tr": "Uṣallī sunnatal-‘ishā’i rak‘atayni ba‘diyyatan lillāhi ta‘ālā.",
   "say": "nAfter",
   "src": "Panduan Sholat Wajib dan Sunnah Sepanjang Masa Rasulullah, Arif Rahman"
+ },
+ "fitri": {
+  "ar": "أُصَلِّي سُنَّةَ عِيدِ الْفِطْرِ رَكْعَتَيْنِ لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī sunnata ‘īdil-fiṭri rak‘atayni lillāhi ta‘ālā.",
+  "say": "nSunnah",
+  "src": "Majlis Ugama Islam Singapura (MUIS)"
+ },
+ "adha": {
+  "ar": "أُصَلِّي سُنَّةَ عِيدِ الْأَضْحَى رَكْعَتَيْنِ لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī sunnata ‘īdil-aḍḥā rak‘atayni lillāhi ta‘ālā.",
+  "say": "nSunnah",
+  "src": "Majlis Ugama Islam Singapura (MUIS)"
+ },
+ "e_moon": {
+  "ar": "أُصَلِّي السُّنَّةَ لِخُسُوفِ الْقَمَرِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ لِلَّهِ تَعَالَى",
+  "tr": "Uṣallis-sunnata likhusūfil-qamari rak‘atayni mustaqbilal-qiblati lillāhi ta‘ālā.",
+  "say": "nMoon",
+  "src": "detikHikmah"
+ },
+ "e_sun": {
+  "ar": "أُصَلِّي السُّنَّةَ لِكُسُوفِ الشَّمْسِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ لِلَّهِ تَعَالَى",
+  "tr": "Uṣallis-sunnata likusūfish-shamsi rak‘atayni mustaqbilal-qiblati lillāhi ta‘ālā.",
+  "say": "nSun",
+  "src": "detikHikmah"
+ },
+ "j_man": {
+  "ar": "أُصَلِّي عَلَى هَذَا الْمَيِّتِ أَرْبَعَ تَكْبِيرَاتٍ فَرْضَ كِفَايَةٍ لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī ‘alā hādhal-mayyiti arba‘a takbīrātin farḍa kifāyatin lillāhi ta‘ālā.",
+  "say": "nMan",
+  "src": "Majlis Ugama Islam Singapura (MUIS)"
+ },
+ "j_woman": {
+  "ar": "أُصَلِّي عَلَى هَذِهِ الْمَيِّتَةِ أَرْبَعَ تَكْبِيرَاتٍ فَرْضَ كِفَايَةٍ لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī ‘alā hādhihil-mayyitati arba‘a takbīrātin farḍa kifāyatin lillāhi ta‘ālā.",
+  "say": "nWoman",
+  "src": "Majlis Ugama Islam Singapura (MUIS)"
+ },
+ "j_many": {
+  "ar": "أُصَلِّي عَلَى هَؤُلَاءِ الْأَمْوَاتِ أَرْبَعَ تَكْبِيرَاتٍ فَرْضَ كِفَايَةٍ لِلَّهِ تَعَالَى",
+  "tr": "Uṣallī ‘alā hā’ulā’il-amwāti arba‘a takbīrātin farḍa kifāyatin lillāhi ta‘ālā.",
+  "say": "nMany",
+  "src": "Majlis Ugama Islam Singapura (MUIS)"
  }
 }

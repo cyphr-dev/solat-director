@@ -215,5 +215,22 @@
  "nSunnah": "Intención: rezo la sunna de {s}, {n} rakaas, por Alá el Altísimo.",
  "nWitir3": "Intención: rezo la sunna de {s}, {n} rakaas, hacia la alquibla, en su tiempo, por Alá el Altísimo.",
  "nBefore": "Intención: rezo la sunna antes de {s}, {n} rakaas, por Alá el Altísimo.",
- "nAfter": "Intención: rezo la sunna después de {s}, {n} rakaas, por Alá el Altísimo."
+ "nAfter": "Intención: rezo la sunna después de {s}, {n} rakaas, por Alá el Altísimo.",
+ "fitri": "Eid al-Fitr",
+ "adha": "Eid al-Adha",
+ "e_moon": "Eclipse lunar",
+ "e_sun": "Eclipse solar",
+ "j_man": "Yanaza (hombre)",
+ "j_woman": "Yanaza (mujer)",
+ "j_many": "Yanaza (varios)",
+ "takbirN": "Takbir {n}",
+ "takbirs": "takbires",
+ "p_selawat": "Salawat",
+ "p_mayat": "Súplica por el difunto",
+ "order": "El orden de esta oración",
+ "nMoon": "Intención: rezo la sunna por el eclipse de luna, {n} rakaas, hacia la alquibla, por Alá el Altísimo.",
+ "nSun": "Intención: rezo la sunna por el eclipse de sol, {n} rakaas, hacia la alquibla, por Alá el Altísimo.",
+ "nMan": "Intención: rezo por este difunto con {n} takbires, como obligación colectiva, por Alá el Altísimo.",
+ "nWoman": "Intención: rezo por esta difunta con {n} takbires, como obligación colectiva, por Alá el Altísimo.",
+ "nMany": "Intención: rezo por estos difuntos con {n} takbires, como obligación colectiva, por Alá el Altísimo."
 }

@@ -215,5 +215,22 @@
  "nSunnah": "Intention : je prie la sunna de {s}, {n} rakaa, pour Allah le Très-Haut.",
  "nWitir3": "Intention : je prie la sunna de {s}, {n} rakaa, face à la qibla, en son temps, pour Allah le Très-Haut.",
  "nBefore": "Intention : je prie la sunna avant {s}, {n} rakaa, pour Allah le Très-Haut.",
- "nAfter": "Intention : je prie la sunna après {s}, {n} rakaa, pour Allah le Très-Haut."
+ "nAfter": "Intention : je prie la sunna après {s}, {n} rakaa, pour Allah le Très-Haut.",
+ "fitri": "Aïd al-Fitr",
+ "adha": "Aïd al-Adha",
+ "e_moon": "Éclipse de lune",
+ "e_sun": "Éclipse de soleil",
+ "j_man": "Janaza (homme)",
+ "j_woman": "Janaza (femme)",
+ "j_many": "Janaza (plusieurs)",
+ "takbirN": "Takbir {n}",
+ "takbirs": "takbirs",
+ "p_selawat": "Salat sur le Prophète",
+ "p_mayat": "Invocation pour le défunt",
+ "order": "L’ordre de cette prière",
+ "nMoon": "Intention : je prie la sunna pour l’éclipse de lune, {n} rakaa, face à la qibla, pour Allah le Très-Haut.",
+ "nSun": "Intention : je prie la sunna pour l’éclipse de soleil, {n} rakaa, face à la qibla, pour Allah le Très-Haut.",
+ "nMan": "Intention : je prie sur ce défunt avec {n} takbirs, comme obligation collective, pour Allah le Très-Haut.",
+ "nWoman": "Intention : je prie sur cette défunte avec {n} takbirs, comme obligation collective, pour Allah le Très-Haut.",
+ "nMany": "Intention : je prie sur ces défunts avec {n} takbirs, comme obligation collective, pour Allah le Très-Haut."
 }

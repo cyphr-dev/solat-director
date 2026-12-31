@@ -215,5 +215,22 @@
  "nSunnah": "Absicht: Ich bete das Sunna-Gebet {s}, {n} Raka, für Allah den Erhabenen.",
  "nWitir3": "Absicht: Ich bete das Sunna-Gebet {s}, {n} Raka, zur Qibla gewandt, zu seiner Zeit, für Allah den Erhabenen.",
  "nBefore": "Absicht: Ich bete das Sunna-Gebet vor {s}, {n} Raka, für Allah den Erhabenen.",
- "nAfter": "Absicht: Ich bete das Sunna-Gebet nach {s}, {n} Raka, für Allah den Erhabenen."
+ "nAfter": "Absicht: Ich bete das Sunna-Gebet nach {s}, {n} Raka, für Allah den Erhabenen.",
+ "fitri": "Eid al-Fitr",
+ "adha": "Eid al-Adha",
+ "e_moon": "Mondfinsternis",
+ "e_sun": "Sonnenfinsternis",
+ "j_man": "Totengebet (Mann)",
+ "j_woman": "Totengebet (Frau)",
+ "j_many": "Totengebet (mehrere)",
+ "takbirN": "Takbir {n}",
+ "takbirs": "Takbir",
+ "p_selawat": "Salawat",
+ "p_mayat": "Bittgebet für den Verstorbenen",
+ "order": "Der Ablauf dieses Gebets",
+ "nMoon": "Absicht: Ich bete das Sunna-Gebet zur Mondfinsternis, {n} Raka, zur Qibla gewandt, für Allah den Erhabenen.",
+ "nSun": "Absicht: Ich bete das Sunna-Gebet zur Sonnenfinsternis, {n} Raka, zur Qibla gewandt, für Allah den Erhabenen.",
+ "nMan": "Absicht: Ich bete für diesen Verstorbenen mit {n} Takbir, als gemeinschaftliche Pflicht, für Allah den Erhabenen.",
+ "nWoman": "Absicht: Ich bete für diese Verstorbene mit {n} Takbir, als gemeinschaftliche Pflicht, für Allah den Erhabenen.",
+ "nMany": "Absicht: Ich bete für diese Verstorbenen mit {n} Takbir, als gemeinschaftliche Pflicht, für Allah den Erhabenen."
 }

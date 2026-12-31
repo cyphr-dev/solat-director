@@ -1,0 +1,310 @@
+{
+ "antara": {
+  "ar": [
+   "سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ"
+  ],
+  "tr": [
+   "Subḥānallāhi wal-ḥamdu lillāhi wa lā ilāha illallāhu wallāhu akbar."
+  ],
+  "mean": {
+   "en": [
+    "Glory be to Allah, praise be to Allah, there is no god but Allah, and Allah is the Greatest."
+   ],
+   "ms": [
+    "Maha Suci Allah, segala puji bagi Allah, tiada tuhan melainkan Allah, dan Allah Maha Besar."
+   ],
+   "id": [
+    "Mahasuci Allah, segala puji bagi Allah, tiada tuhan selain Allah, dan Allah Mahabesar."
+   ],
+   "fr": [
+    "Gloire à Allah, louange à Allah, il n’y a de dieu qu’Allah, et Allah est le Plus Grand."
+   ],
+   "es": [
+    "Gloria a Alá, alabado sea Alá, no hay más dios que Alá, y Alá es el Más Grande."
+   ],
+   "de": [
+    "Gepriesen sei Allah, Lob sei Allah, es gibt keinen Gott außer Allah, und Allah ist der Größte."
+   ],
+   "tr": [
+    "Allah noksanlıklardan uzaktır, hamd Allah’adır, Allah’tan başka ilah yoktur ve Allah en büyüktür."
+   ],
+   "ru": [
+    "Пречист Аллах, хвала Аллаху, нет божества, кроме Аллаха, и Аллах велик."
+   ],
+   "zh": [
+    "讚主清淨，萬讚歸主，萬物非主，唯有真主，真主至大。"
+   ],
+   "ur": [
+    "اللہ پاک ہے، تمام تعریف اللہ کے لیے ہے، اللہ کے سوا کوئی معبود نہیں، اور اللہ سب سے بڑا ہے۔"
+   ],
+   "bn": [
+    "আল্লাহ পবিত্র, সকল প্রশংসা আল্লাহর, আল্লাহ ছাড়া কোনো উপাস্য নেই, এবং আল্লাহ সবচেয়ে মহান।"
+   ]
+  },
+  "src": "Majlis Ugama Islam Singapura (MUIS)"
+ },
+ "mayat_man": {
+  "ar": [
+   "اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ"
+  ],
+  "tr": [
+   "Allāhummaghfir lahū warḥamhu wa ‘āfihi wa‘fu ‘anh."
+  ],
+  "mean": {
+   "en": [
+    "O Allah, forgive him, have mercy on him, keep him safe and pardon him."
+   ],
+   "ms": [
+    "Ya Allah, ampunilah dia, rahmatilah dia, sejahterakanlah dia dan maafkanlah dia."
+   ],
+   "id": [
+    "Ya Allah, ampunilah dia, rahmatilah dia, selamatkanlah dia, dan maafkanlah dia."
+   ],
+   "fr": [
+    "Ô Allah, pardonne-lui, fais-lui miséricorde, préserve-le et efface ses fautes."
+   ],
+   "es": [
+    "Oh Alá, perdónalo, ten misericordia de él, protégelo y absuélvelo."
+   ],
+   "de": [
+    "O Allah, vergib ihm, erbarme Dich seiner, bewahre ihn und sieh ihm seine Fehler nach."
+   ],
+   "tr": [
+    "Allah’ım, onu bağışla, ona merhamet et, ona afiyet ver ve onu affet."
+   ],
+   "ru": [
+    "О Аллах, прости его, помилуй его, избавь его и извини его."
+   ],
+   "zh": [
+    "真主啊，求你寬恕他，憐憫他，使他平安，原諒他。"
+   ],
+   "ur": [
+    "اے اللہ، اس کی مغفرت فرما، اس پر رحم فرما، اسے عافیت دے اور اس سے درگزر فرما۔"
+   ],
+   "bn": [
+    "হে আল্লাহ, তাকে ক্ষমা করুন, তার প্রতি দয়া করুন, তাকে নিরাপদ রাখুন এবং তাকে মাফ করুন।"
+   ]
+  },
+  "src": "Majlis Ugama Islam Singapura (MUIS)"
+ },
+ "mayat_woman": {
+  "ar": [
+   "اللَّهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا وَعَافِهَا وَاعْفُ عَنْهَا"
+  ],
+  "tr": [
+   "Allāhummaghfir lahā warḥamhā wa ‘āfihā wa‘fu ‘anhā."
+  ],
+  "mean": {
+   "en": [
+    "O Allah, forgive her, have mercy on her, keep her safe and pardon her."
+   ],
+   "ms": [
+    "Ya Allah, ampunilah dia, rahmatilah dia, sejahterakanlah dia dan maafkanlah dia."
+   ],
+   "id": [
+    "Ya Allah, ampunilah dia, rahmatilah dia, selamatkanlah dia, dan maafkanlah dia."
+   ],
+   "fr": [
+    "Ô Allah, pardonne-lui, fais-lui miséricorde, préserve-la et efface ses fautes."
+   ],
+   "es": [
+    "Oh Alá, perdónala, ten misericordia de ella, protégela y absuélvela."
+   ],
+   "de": [
+    "O Allah, vergib ihr, erbarme Dich ihrer, bewahre sie und sieh ihr ihre Fehler nach."
+   ],
+   "tr": [
+    "Allah’ım, onu bağışla, ona merhamet et, ona afiyet ver ve onu affet."
+   ],
+   "ru": [
+    "О Аллах, прости её, помилуй её, избавь её и извини её."
+   ],
+   "zh": [
+    "真主啊，求你寬恕她，憐憫她，使她平安，原諒她。"
+   ],
+   "ur": [
+    "اے اللہ، اس کی مغفرت فرما، اس پر رحم فرما، اسے عافیت دے اور اس سے درگزر فرما۔"
+   ],
+   "bn": [
+    "হে আল্লাহ, তাকে ক্ষমা করুন, তার প্রতি দয়া করুন, তাকে নিরাপদ রাখুন এবং তাকে মাফ করুন।"
+   ]
+  },
+  "src": "Majlis Ugama Islam Singapura (MUIS)"
+ },
+ "mayat_many": {
+  "ar": [
+   "اللَّهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ وَعَافِهِمْ وَاعْفُ عَنْهُمْ"
+  ],
+  "tr": [
+   "Allāhummaghfir lahum warḥamhum wa ‘āfihim wa‘fu ‘anhum."
+  ],
+  "mean": {
+   "en": [
+    "O Allah, forgive them, have mercy on them, keep them safe and pardon them."
+   ],
+   "ms": [
+    "Ya Allah, ampunilah mereka, rahmatilah mereka, sejahterakanlah mereka dan maafkanlah mereka."
+   ],
+   "id": [
+    "Ya Allah, ampunilah mereka, rahmatilah mereka, selamatkanlah mereka, dan maafkanlah mereka."
+   ],
+   "fr": [
+    "Ô Allah, pardonne-leur, fais-leur miséricorde, préserve-les et efface leurs fautes."
+   ],
+   "es": [
+    "Oh Alá, perdónalos, ten misericordia de ellos, protégelos y absuélvelos."
+   ],
+   "de": [
+    "O Allah, vergib ihnen, erbarme Dich ihrer, bewahre sie und sieh ihnen ihre Fehler nach."
+   ],
+   "tr": [
+    "Allah’ım, onları bağışla, onlara merhamet et, onlara afiyet ver ve onları affet."
+   ],
+   "ru": [
+    "О Аллах, прости их, помилуй их, избавь их и извини их."
+   ],
+   "zh": [
+    "真主啊，求你寬恕他們，憐憫他們，使他們平安，原諒他們。"
+   ],
+   "ur": [
+    "اے اللہ، ان کی مغفرت فرما، ان پر رحم فرما، انہیں عافیت دے اور ان سے درگزر فرما۔"
+   ],
+   "bn": [
+    "হে আল্লাহ, তাদের ক্ষমা করুন, তাদের প্রতি দয়া করুন, তাদের নিরাপদ রাখুন এবং তাদের মাফ করুন।"
+   ]
+  },
+  "src": "Majlis Ugama Islam Singapura (MUIS)"
+ },
+ "ajr_man": {
+  "ar": [
+   "اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهُ وَلَا تَفْتِنَّا بَعْدَهُ وَاغْفِرْ لَنَا وَلَهُ"
+  ],
+  "tr": [
+   "Allāhumma lā taḥrimnā ajrahū wa lā taftinnā ba‘dahū waghfir lanā wa lah."
+  ],
+  "mean": {
+   "en": [
+    "O Allah, do not keep his reward from us, do not put us to trial after him, and forgive us and him."
+   ],
+   "ms": [
+    "Ya Allah, janganlah Engkau halang kami daripada pahalanya, janganlah Engkau uji kami selepasnya, dan ampunilah kami dan dia."
+   ],
+   "id": [
+    "Ya Allah, janganlah Engkau halangi kami dari pahalanya, janganlah Engkau uji kami sepeninggalnya, dan ampunilah kami dan dia."
+   ],
+   "fr": [
+    "Ô Allah, ne nous prive pas de sa récompense, ne nous éprouve pas après lui, et pardonne-nous ainsi qu’à lui."
+   ],
+   "es": [
+    "Oh Alá, no nos prives de su recompensa, no nos pongas a prueba después de él, y perdónanos a nosotros y a él."
+   ],
+   "de": [
+    "O Allah, enthalte uns seinen Lohn nicht vor, prüfe uns nicht nach ihm, und vergib uns und ihm."
+   ],
+   "tr": [
+    "Allah’ım, bizi onun ecrinden mahrum etme, ondan sonra bizi fitneye düşürme, bizi ve onu bağışla."
+   ],
+   "ru": [
+    "О Аллах, не лишай нас награды за него, не подвергай нас искушению после него и прости нас и его."
+   ],
+   "zh": [
+    "真主啊，求你不要使我們失去因他而得的報酬，不要在他之後考驗我們，求你寬恕我們和他。"
+   ],
+   "ur": [
+    "اے اللہ، ہمیں اس کے اجر سے محروم نہ کر، اس کے بعد ہمیں آزمائش میں نہ ڈال، اور ہماری اور اس کی مغفرت فرما۔"
+   ],
+   "bn": [
+    "হে আল্লাহ, তার প্রতিদান থেকে আমাদের বঞ্চিত করবেন না, তার পরে আমাদের পরীক্ষায় ফেলবেন না, এবং আমাদের ও তাকে ক্ষমা করুন।"
+   ]
+  },
+  "src": "Majlis Ugama Islam Singapura (MUIS)"
+ },
+ "ajr_woman": {
+  "ar": [
+   "اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهَا وَلَا تَفْتِنَّا بَعْدَهَا وَاغْفِرْ لَنَا وَلَهَا"
+  ],
+  "tr": [
+   "Allāhumma lā taḥrimnā ajrahā wa lā taftinnā ba‘dahā waghfir lanā wa lahā."
+  ],
+  "mean": {
+   "en": [
+    "O Allah, do not keep her reward from us, do not put us to trial after her, and forgive us and her."
+   ],
+   "ms": [
+    "Ya Allah, janganlah Engkau halang kami daripada pahalanya, janganlah Engkau uji kami selepasnya, dan ampunilah kami dan dia."
+   ],
+   "id": [
+    "Ya Allah, janganlah Engkau halangi kami dari pahalanya, janganlah Engkau uji kami sepeninggalnya, dan ampunilah kami dan dia."
+   ],
+   "fr": [
+    "Ô Allah, ne nous prive pas de sa récompense, ne nous éprouve pas après elle, et pardonne-nous ainsi qu’à elle."
+   ],
+   "es": [
+    "Oh Alá, no nos prives de su recompensa, no nos pongas a prueba después de ella, y perdónanos a nosotros y a ella."
+   ],
+   "de": [
+    "O Allah, enthalte uns ihren Lohn nicht vor, prüfe uns nicht nach ihr, und vergib uns und ihr."
+   ],
+   "tr": [
+    "Allah’ım, bizi onun ecrinden mahrum etme, ondan sonra bizi fitneye düşürme, bizi ve onu bağışla."
+   ],
+   "ru": [
+    "О Аллах, не лишай нас награды за неё, не подвергай нас искушению после неё и прости нас и её."
+   ],
+   "zh": [
+    "真主啊，求你不要使我們失去因她而得的報酬，不要在她之後考驗我們，求你寬恕我們和她。"
+   ],
+   "ur": [
+    "اے اللہ، ہمیں اس کے اجر سے محروم نہ کر، اس کے بعد ہمیں آزمائش میں نہ ڈال، اور ہماری اور اس کی مغفرت فرما۔"
+   ],
+   "bn": [
+    "হে আল্লাহ, তার প্রতিদান থেকে আমাদের বঞ্চিত করবেন না, তার পরে আমাদের পরীক্ষায় ফেলবেন না, এবং আমাদের ও তাকে ক্ষমা করুন।"
+   ]
+  },
+  "src": "Majlis Ugama Islam Singapura (MUIS)"
+ },
+ "ajr_many": {
+  "ar": [
+   "اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهُمْ وَلَا تَفْتِنَّا بَعْدَهُمْ وَاغْفِرْ لَنَا وَلَهُمْ"
+  ],
+  "tr": [
+   "Allāhumma lā taḥrimnā ajrahum wa lā taftinnā ba‘dahum waghfir lanā wa lahum."
+  ],
+  "mean": {
+   "en": [
+    "O Allah, do not keep their reward from us, do not put us to trial after them, and forgive us and them."
+   ],
+   "ms": [
+    "Ya Allah, janganlah Engkau halang kami daripada pahala mereka, janganlah Engkau uji kami selepas mereka, dan ampunilah kami dan mereka."
+   ],
+   "id": [
+    "Ya Allah, janganlah Engkau halangi kami dari pahala mereka, janganlah Engkau uji kami sepeninggal mereka, dan ampunilah kami dan mereka."
+   ],
+   "fr": [
+    "Ô Allah, ne nous prive pas de leur récompense, ne nous éprouve pas après eux, et pardonne-nous ainsi qu’à eux."
+   ],
+   "es": [
+    "Oh Alá, no nos prives de su recompensa, no nos pongas a prueba después de ellos, y perdónanos a nosotros y a ellos."
+   ],
+   "de": [
+    "O Allah, enthalte uns ihren Lohn nicht vor, prüfe uns nicht nach ihnen, und vergib uns und ihnen."
+   ],
+   "tr": [
+    "Allah’ım, bizi onların ecrinden mahrum etme, onlardan sonra bizi fitneye düşürme, bizi ve onları bağışla."
+   ],
+   "ru": [
+    "О Аллах, не лишай нас награды за них, не подвергай нас искушению после них и прости нас и их."
+   ],
+   "zh": [
+    "真主啊，求你不要使我們失去因他們而得的報酬，不要在他們之後考驗我們，求你寬恕我們和他們。"
+   ],
+   "ur": [
+    "اے اللہ، ہمیں ان کے اجر سے محروم نہ کر، ان کے بعد ہمیں آزمائش میں نہ ڈال، اور ہماری اور ان کی مغفرت فرما۔"
+   ],
+   "bn": [
+    "হে আল্লাহ, তাদের প্রতিদান থেকে আমাদের বঞ্চিত করবেন না, তাদের পরে আমাদের পরীক্ষায় ফেলবেন না, এবং আমাদের ও তাদের ক্ষমা করুন।"
+   ]
+  },
+  "src": "Majlis Ugama Islam Singapura (MUIS)"
+ }
+}
