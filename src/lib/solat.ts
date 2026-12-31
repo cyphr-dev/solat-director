@@ -200,7 +200,9 @@ export async function buildSteps(o: { plan: Plan; lang: string; meaning: boolean
     if (W.iftitah) add(1, 'stand', t('p_iftitah'), t('s_standing'), 'up', doa('iftitah'), { doa: true })
     for (let r = 1; r <= N; r++) {
       // Aidilfitri and Aidiladha: 7 more takbir in the first rakaat and 5 in the second, with a tasbih between one and the next
-      if (eid) for (let k = 1, all = r === 1 ? 7 : 5; k <= all; k++) add(r, 'takbir', t('takbirN', { n: `${k} / ${all}` }), t('s_hands'), 'up', k < all ? doa('antara') : null, { doa: true, move: true })
+      // the takbir for standing up comes first and is not one of the five
+      if (eid && r === 2) add(r, 'stand', t('s_rising'), t('rakaatN', { n: r }), 'up', doa('takbir'), { doa: true, move: true })
+      if (eid) for (let k = 1, all = r === 1 ? 7 : 5; k <= all; k++) add(r, 'takbir', t('takbirN', { n: `${k} / ${all}` }), t('s_hands'), 'up', doa(k < all ? 'antara' : 'takbir'), { doa: true, move: true })
       const every = W.surah ? part.rows[r - 1] : [], half = Math.ceil(every.length / 2)
       for (const part of eclipse ? [1, 2] : [1]) { // an eclipse has two times standing and two rukuk in each rakaat
       const picks = !eclipse ? every : part === 1 ? every.slice(0, half) : every.slice(half)
