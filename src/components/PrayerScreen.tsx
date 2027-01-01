@@ -11,6 +11,7 @@ import { Hall, Spot, useSize } from '@/components/Hall'
 import { ScaleButtons } from '@/components/ScaleButtons'
 import { SettingsDialog } from '@/components/SettingsDialog'
 import { afterClose } from '@/lib/back'
+import { useSwipe } from '@/lib/swipe'
 import { cameraText } from '@/components/CameraTest'
 import { CameraFollower } from '@/lib/camera'
 import { Follower } from '@/lib/follow'
@@ -157,6 +158,9 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd, onAdjust }: { steps
     addEventListener('keydown', key)
     return () => removeEventListener('keydown', key)
   }, [next, back, onEnd, adjust])
+
+  // With large buttons on, only the buttons turn pages.
+  useSwipe(stage?.parentElement ?? null, !over && !s.bigButtons, (d) => { if (d > 0) next(); else back() })
 
   const click = (e: MouseEvent) => {
     const on = e.target as Element, touch = (e.nativeEvent as globalThis.PointerEvent).pointerType === 'touch'
