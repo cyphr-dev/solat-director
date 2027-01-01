@@ -2,6 +2,7 @@ import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type Rea
 import { Body } from '@/components/Figure'
 import { cn } from '@/lib/utils'
 import type { Pose } from '@/lib/solat'
+import type { Photo } from '@/lib/photos'
 import { Corners, drop, Frame, Grain, opening, Run } from '@/components/Ornament'
 
 /** The room for words in the opening, from its point down, with its measures. */
@@ -44,11 +45,12 @@ export function Stars({ w, h, n, seed = 7 }: { w: number; h: number; n: number; 
 const Sky = ({ at = [0, .5, .84, 1] }: { at?: number[] }) => <>{at.map((o, i) => <stop key={i} offset={o} style={{ stopColor: `var(--s${i})` }} />)}</>
 
 /** The top of a page: a wall with a bordered panel, and a scalloped opening in it that shows the sky. `sky` is written in the opening, in the middle of the room there is below the scallops, and `floor` below the panel.
-    The opening is drawn around the words, whatever their language, length and size. With `foot`, which stands at the bottom of the opening, the words get the room that is left instead, so nothing else moves when they change. `onRoom` tells how much that is. */
-export function Hall({ header, sky, floor, className, room, foot, onRoom, words }: { header?: ReactNode; sky: ReactNode; floor?: ReactNode; className?: string; room: string; foot?: ReactNode; onRoom?: (r: Room) => void; words?: ComponentProps<'div'> }) {
+    The opening is drawn around the words, whatever their language, length and size. With `foot`, which stands at the bottom of the opening, the words get the room that is left instead, so nothing else moves when they change. `onRoom` tells how much that is.
+    With `photo` the opening isn't drawn, but the words keep its room, so they stand the same with and without it. */
+export function Hall({ photo, header, sky, floor, className, room, foot, onRoom, words }: { /** a masjid behind everything, in place of the wall, the border and the opening */ photo?: Photo; header?: ReactNode; sky: ReactNode; floor?: ReactNode; className?: string; room: string; foot?: ReactNode; onRoom?: (r: Room) => void; words?: ComponentProps<'div'> }) {
   const [ref, { w: W, h: H }] = useSize<HTMLDivElement>(), verse = useRef<HTMLDivElement>(null), ground = useRef<HTMLDivElement>(null), base = useRef<HTMLDivElement>(null), id = useId()
   const [m, setM] = useState({ top: 0, pad: 0, end: 0, hor: 0, foot: 0 })
-  const T = Math.round(Math.max(10, Math.min(W * .046, H * .052, 38))), side = header ? Math.max(12, W * .04) : Math.max(8, T * .4), gap = Math.max(3, T * .16)
+  const T = photo ? 0 : Math.round(Math.max(10, Math.min(W * .046, H * .052, 38))), side = header ? Math.max(12, W * .04) : Math.max(8, T * .4), gap = Math.max(3, T * .16)
   const x = side + T + gap, w = Math.max(1, W / 2 - x - 2), phone = Math.min(1, Math.max(0, (1440 - W) / 1050)), lobe = Math.max(26, Math.min(w * (.2 + .12 * phone), H * .17, 118))
   const y0 = m.top + (header ? Math.max(8, T * .5) : side), top = y0 + T + gap, apex = top + T * .35, rise = Math.min(w * (.3 + .34 * phone), H * .26)
   useLayoutEffect(() => {
@@ -66,8 +68,9 @@ export function Hall({ header, sky, floor, className, room, foot, onRoom, words 
   useLayoutEffect(() => { if (m.foot) onRoom?.({ w, rise, lobe, tall: m.foot - apex }) })
   const { hor } = m, cx = W / 2, low = hor - T - gap, end = foot ? apex + (low - apex) * .7 : m.end, hole = opening(cx, w, apex, rise, low, lobe), said = Math.min(.9, Math.max(.5, (end - apex) / (low - apex || 1)))
   return (
-    <div ref={ref} className={cn('relative isolate flex flex-col overflow-hidden', className)}>
-      {hor > 0 && <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true" className="absolute inset-0 -z-10">
+    <div ref={ref} className={cn('relative isolate flex flex-col overflow-hidden', photo && 'photo', className)}>
+      {photo && <div aria-hidden="true" className="photo-back"><img src={`${import.meta.env.BASE_URL}photos/${photo.file}`} alt="" decoding="async" style={{ objectPosition: photo.at ?? '50% 60%' }} /></div>}
+      {!photo && hor > 0 && <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true" className="absolute inset-0 -z-10">
         <defs>
           <linearGradient id={`${id}s`} x1="0" y1={apex} x2="0" y2={low} gradientUnits="userSpaceOnUse"><Sky at={[0, said * .8, said + (1 - said) * .62, 1.12]} /></linearGradient>
           <radialGradient id={`${id}g`} gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform={`translate(${cx} ${low}) scale(${w * 1.05} ${Math.max(1, Math.min(w * .47, (low - end + 14) * 1.35))})`}><stop offset="0" style={{ stopColor: 'var(--s3)', stopOpacity: 'calc(var(--glow) * 2)' }} /><stop offset=".35" style={{ stopColor: 'var(--s3)', stopOpacity: 'var(--glow)' }} /><stop offset="1" style={{ stopColor: 'var(--s3)', stopOpacity: 0 }} /></radialGradient>

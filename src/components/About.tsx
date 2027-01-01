@@ -4,6 +4,7 @@ import { Skyline } from '@/components/Hall'
 import { Flow } from '@/components/Pages'
 import about from '@/data/about.json'
 import { HADITH_VERSIONS } from '@/lib/hadith'
+import { PHOTOS } from '@/lib/photos'
 import { CHECKED, LANGUAGES, NIAT, READINGS, solatName, type SolatId } from '@/lib/solat'
 import type { T } from '@/lib/i18n'
 
@@ -59,6 +60,11 @@ export function About({ t, onClose }: { t: T; onClose: () => void }) {
         <p lang="en" dir="ltr">Used as published, except that verse numbers and footnote marks are left out.</p>
         <ul lang="en" dir="ltr" className={LIST}>
           {LANGUAGES.map((l) => <li key={l.code}>{l.name}: {l.url ? <A href={l.url}>{l.by}</A> : l.by}</li>)}
+        </ul>
+        <H>{t('cPhotos')}</H>
+        <p lang="en" dir="ltr">From Wikimedia Commons, made smaller and tinted in the app. Each photo stays under its own licence.</p>
+        <ul lang="en" dir="ltr" className={LIST}>
+          {PHOTOS.map((p) => <li key={p.file}><A href={p.url}>{p.place}</A>: {p.by} (<A href={p.terms}>{p.licence}</A>)</li>)}
         </ul>
         <H>{t('cTools')}</H>
         <ul lang="en" dir="ltr" className={LIST}>

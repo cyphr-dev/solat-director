@@ -7,6 +7,7 @@ import { PageButtons, rem, useTurning } from '@/components/Pages'
 import { NowSolat, TimesList, useTimes } from '@/components/SolatTimes'
 import { hadithIn, letters, part, readFor } from '@/lib/hadith'
 import { OPEN } from '@/lib/back'
+import { photoFor } from '@/lib/photos'
 import { cn } from '@/lib/utils'
 import type { SetSettings, Settings } from '@/lib/settings'
 import { isRtl, menuLang, type T } from '@/lib/i18n'
@@ -67,7 +68,7 @@ interface Fit { key: string; mode: 'whole' | 'inside' | 'apart'; size: number; l
 const found = new Map<string, Fit>()
 const still = matchMedia('(prefers-reduced-motion: reduce)')
 
-export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings; set: SetSettings; t: T; onStart: () => void; unfinished: { name: string; r: number } | null; onResume: () => void }) {
+export function Home({ s, set, t, sky, onStart, unfinished, onResume }: { s: Settings; set: SetSettings; t: T; sky: string; onStart: () => void; unfinished: { name: string; r: number } | null; onResume: () => void }) {
   const [box, { w, h }] = useSize<HTMLElement>(), times = useTimes(s, set), lang = menuLang(s.lang)
   const now = new Date(), day = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 864e5) // one hadith a day, changing at local midnight
   const { said, list } = useMemo(() => hadithIn(s.lang), [s.lang]), hadith = (chosen && list.find((x) => `-${x.src.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`.endsWith(`-${chosen}`))) || list[day % list.length], { ar, src, text } = hadith, [arSize, textSize, faster] = sizes(letters(ar))
@@ -161,7 +162,7 @@ export function Home({ s, set, t, onStart, unfinished, onResume }: { s: Settings
   </>
   return (
     <main ref={box} className={cn('flex h-dvh flex-col overflow-hidden', !(done && fit.key === key) && 'invisible')}>
-      <Hall className={cn('casts z-10 min-h-0 flex-1', apart && fit.tight > 60 && 'overflow-y-auto')} foot={foot} onRoom={(r) => { room.current = r }} words={inside ? { 'aria-hidden': true, onClick: () => { if (getSelection()?.isCollapsed ?? true) turn(1) }, className: cn('cursor-pointer transition-opacity duration-300', (want !== page || seen !== page) && 'opacity-0') } : undefined}
+      <Hall photo={photoFor(sky, day)} className={cn('casts z-10 min-h-0 flex-1', apart && fit.tight > 60 && 'overflow-y-auto')} foot={foot} onRoom={(r) => { room.current = r }} words={inside ? { 'aria-hidden': true, onClick: () => { if (getSelection()?.isCollapsed ?? true) turn(1) }, className: cn('cursor-pointer transition-opacity duration-300', (want !== page || seen !== page) && 'opacity-0') } : undefined}
         room={low || apart ? 'min-h-4' : 'min-h-[clamp(.5rem,5dvh,5rem)]'}
         header={<header className="flex items-center justify-between gap-2.5 px-[max(12px,4vw)] wide:gap-4 pt-2 tall:pt-5">
           <div className="min-w-min flex-1 leading-tight"><h1 tabIndex={-1} dir="ltr" className="text-xl font-bold rtl:text-right wide:text-2xl">Solat Director</h1><p className={cn('text-sm max-tall:hidden', low && 'hidden')}>{s.place?.name}</p></div>

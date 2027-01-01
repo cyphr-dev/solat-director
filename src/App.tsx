@@ -81,5 +81,5 @@ export default function App() {
   if (view === 'plan') return <Planner s={s} set={set} t={t} onBegin={begin} onBack={back} busy={busy} failed={failed} />
   if (view === 'choose') return <Choose s={s} set={set} t={t} start={part} onPart={setPart} onPlan={() => show('plan')} onBack={back} />
   const stop = steps?.[at.current.i], unfinished = stop && at.current.i > 0 && !stop.done && !(stop.after && stop.set === stop.sets)
-  return <Home s={s} set={set} t={t} onStart={() => { setPart('usual'); show('choose') }} unfinished={unfinished ? { name: begun.current + (stop.sets > 1 ? `, ${t('solatN', { n: stop.set })}` : ''), r: stop.r } : null} onResume={() => { document.documentElement.requestFullscreen?.().catch(() => {}); show('pray') }} />
+  return <Home s={s} set={set} t={t} sky={sky} onStart={() => { setPart('usual'); show('choose') }} unfinished={unfinished ? { name: begun.current + (stop.sets > 1 ? `, ${t('solatN', { n: stop.set })}` : ''), r: stop.r } : null} onResume={() => { document.documentElement.requestFullscreen?.().catch(() => {}); show('pray') }} />
 }
