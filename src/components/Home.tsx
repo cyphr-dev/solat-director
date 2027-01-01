@@ -19,7 +19,7 @@ const TURNED = { ar: 'clamp(1.5rem, 3vw, 2.75rem)', mean: 'clamp(1.15rem, 1.75vw
 const INSIDE = [2, 3, 4, 5, 6].flatMap((n) => [1.25, 1.12, 1, .9].map((size) => [size, n])).concat([[.82, 6], [.9, 8], [.82, 8]]), APART = [[1, 4], [.9, 6], [.8, 20]]
 const AR = 'on-sky font-[Amiri] leading-[1.7] text-balance', MEAN = 'on-sky font-title leading-snug text-balance'
 /** The controls in the frame: circles, and a pill of the same height around the dots. A finger may land a little outside a circle. */
-const RING = 'h-[clamp(36px,2.25rem,40px)] rounded-full border border-white/30 bg-white/10 text-white [:root[data-contrast]_&]:border-white!'
+const RING = 'on-dark h-[clamp(36px,2.25rem,40px)] rounded-full border border-white/30 bg-white/10 text-white [:root[data-contrast]_&]:border-white!'
 const ROUND = `${RING} relative w-[clamp(36px,2.25rem,40px)] after:absolute after:-inset-1 after:rounded-full hover:bg-white/25 hover:text-white dark:hover:bg-white/25 [&_svg]:size-[18px]!`
 interface Piece { ar: boolean; text: string }
 /** Cuts a hadith into pages that fit the room, the Arabic first and then the meaning. */

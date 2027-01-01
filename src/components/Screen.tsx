@@ -24,7 +24,7 @@ export function Screen<K extends string>({ title, note, parts, part, onPart, onB
 }) {
   return (
     <main className="relative flex h-dvh flex-col overflow-hidden bg-(--w0)">
-      <header data-row className="relative isolate shrink-0 overflow-hidden text-white">
+      <header data-row className="on-dark relative isolate shrink-0 overflow-hidden text-white">
         <Skyline slim />
         <div className="on-sky mx-auto flex w-full max-w-[calc(1240px+8vw)] items-center gap-2 px-[max(10px,4vw)] py-1.5 tall:pt-3 tall:pb-[calc(.75rem+clamp(16px,2.5vw,26px))]">
           <Button id="back" variant="ghost" size="icon-lg" className="hover:bg-white/15 hover:text-white dark:hover:bg-white/15" aria-label={t('back')} title={t('back')} onClick={onBack}><ArrowLeftIcon className="size-6 rtl:rotate-180" /></Button>
