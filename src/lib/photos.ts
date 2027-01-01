@@ -7,7 +7,7 @@ const wiki = (name: string) => `https://commons.wikimedia.org/wiki/File:${encode
 
 /** To add one: put a landscape WebP or JPEG, about 2000 px wide, in public/photos, and its line here. */
 export const PHOTOS: Photo[] = [
-  { file: 'nabawi.jpg', place: 'Al-Masjid an-Nabawi, Madinah', by: 'Konevi', ...CC0, url: wiki("Al-Masjid An-Nabawi (Bird's Eye View).jpg"), at: '60% 70%', skies: ['subuh'] },
+  { file: 'nabawi.webp', place: 'Al-Masjid an-Nabawi, Madinah', by: 'Konevi', ...CC0, url: wiki("Al-Masjid An-Nabawi (Bird's Eye View).jpg"), at: '84% 70%', skies: ['subuh'] },
   { file: 'rock.webp', place: 'Dome of the Rock, Jerusalem', by: 'Andrew Shiva / Wikipedia', ...BY_SA('4.0'), url: wiki('Jerusalem-2013(2)-Temple Mount-Dome of the Rock (SE exposure).jpg'), at: '50% 12%', skies: ['zohor'] },
   { file: 'putra.webp', place: 'Masjid Putra, Putrajaya', by: 'Gaodanielbo', ...CC0, url: wiki('MasjidPutra.jpg'), at: '56% 60%', skies: ['asar'] },
   { file: 'faisal.webp', place: 'Faisal Mosque, Islamabad', by: 'Ali Mujtaba', ...BY_SA('4.0'), url: wiki('Ali Mujtaba WLM2015 FAISAL MOSQUE m 10.jpg'), at: '51% 50%', skies: ['asar'] },
