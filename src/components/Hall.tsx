@@ -45,10 +45,10 @@ const Sky = ({ at = [0, .5, .84, 1] }: { at?: number[] }) => <>{at.map((o, i) =>
 
 /** The top of a page: a wall with a bordered panel, and a scalloped opening in it that shows the sky. `sky` is written in the opening, in the middle of the room there is below the scallops, and `floor` below the panel.
     The opening is drawn around the words, whatever their language, length and size. With `foot`, which stands at the bottom of the opening, the words get the room that is left instead, so nothing else moves when they change. `onRoom` tells how much that is. */
-export function Hall({ header, sky, floor, className, room, foot, onRoom, words }: { header?: ReactNode; sky: ReactNode; floor?: ReactNode; className?: string; room: string; foot?: ReactNode; onRoom?: (r: Room) => void; words?: ComponentProps<'div'> }) {
+export function Hall({ photo, header, sky, floor, className, room, foot, onRoom, words }: { /** draft: a real masjid behind everything. a has no border, b a thin light one */ photo?: 'a' | 'b'; header?: ReactNode; sky: ReactNode; floor?: ReactNode; className?: string; room: string; foot?: ReactNode; onRoom?: (r: Room) => void; words?: ComponentProps<'div'> }) {
   const [ref, { w: W, h: H }] = useSize<HTMLDivElement>(), verse = useRef<HTMLDivElement>(null), ground = useRef<HTMLDivElement>(null), base = useRef<HTMLDivElement>(null), id = useId()
   const [m, setM] = useState({ top: 0, pad: 0, end: 0, hor: 0, foot: 0 })
-  const T = Math.round(Math.max(10, Math.min(W * .046, H * .052, 38))), side = header ? Math.max(12, W * .04) : Math.max(8, T * .4), gap = Math.max(3, T * .16)
+  const T = photo ? 0 : Math.round(Math.max(10, Math.min(W * .046, H * .052, 38))), side = photo === 'b' && W > 900 ? W * .13 : header ? Math.max(12, W * .04) : Math.max(8, T * .4), gap = Math.max(3, T * .16)
   const x = side + T + gap, w = Math.max(1, W / 2 - x - 2), phone = Math.min(1, Math.max(0, (1440 - W) / 1050)), lobe = Math.max(26, Math.min(w * (.2 + .12 * phone), H * .17, 118))
   const y0 = m.top + (header ? Math.max(8, T * .5) : side), top = y0 + T + gap, apex = top + T * .35, rise = Math.min(w * (.3 + .34 * phone), H * .26)
   useLayoutEffect(() => {
@@ -66,7 +66,8 @@ export function Hall({ header, sky, floor, className, room, foot, onRoom, words 
   useLayoutEffect(() => { if (m.foot) onRoom?.({ w, rise, lobe, tall: m.foot - apex }) })
   const { hor } = m, cx = W / 2, low = hor - T - gap, end = foot ? apex + (low - apex) * .7 : m.end, hole = opening(cx, w, apex, rise, low, lobe), said = Math.min(.9, Math.max(.5, (end - apex) / (low - apex || 1)))
   return (
-    <div ref={ref} className={cn('relative isolate flex flex-col overflow-hidden', className)}>
+    <div ref={ref} className={cn('relative isolate flex flex-col overflow-hidden', photo && 'photo on-dark', className)} data-photo={photo}>
+      {photo && <div aria-hidden="true" className="photo-back" />}
       {hor > 0 && <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true" className="absolute inset-0 -z-10">
         <defs>
           <linearGradient id={`${id}s`} x1="0" y1={apex} x2="0" y2={low} gradientUnits="userSpaceOnUse"><Sky at={[0, said * .8, said + (1 - said) * .62, 1.12]} /></linearGradient>
@@ -74,12 +75,15 @@ export function Hall({ header, sky, floor, className, room, foot, onRoom, words 
           <linearGradient id={`${id}w`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: 'var(--w0)' }} /><stop offset="1" style={{ stopColor: 'var(--g)' }} /></linearGradient>
           <clipPath id={`${id}c`}><path d={hole} /></clipPath>
         </defs>
+        {!photo && <>
         <rect width={W} height={H} fill={`url(#${id}w)`} />
         <g clipPath={`url(#${id}c)`}>
           <rect width={W} height={H} fill={`url(#${id}s)`} /><Stars w={W} h={apex + (low - apex) * .6} n={Math.round(W / 9)} /><rect width={W} height={H} fill={`url(#${id}g)`} /><Grain id={`${id}n`} w={W} h={hor} />
         </g>
         <Corners x={side + T} y={y0 + T} w={W - 2 * (side + T)} h={hor - y0 - 2 * T} hole={hole} line={Math.max(1.4, T * .08)} />
         <Frame x={side} y={y0} w={W - 2 * side} h={hor - y0} T={T} />
+        </>}
+        {photo === 'b' && <g className="photo-frame"><path d={hole} className="veil" /><path d={hole} fill="none" stroke="#fff" strokeOpacity=".75" strokeWidth="1.5" /><path d={opening(cx, w + 7, apex - 9, rise + 2, low + 7, lobe)} fill="none" stroke="#fff" strokeOpacity=".3" strokeWidth="1" /></g>}
       </svg>}
       {header}
       <div {...words} ref={verse} className={cn('mx-auto flex flex-col items-center text-center text-white', foot ? 'w-full flex-[1_0_0%] justify-center' : 'flex-[.5_0_auto] justify-end', words?.className)} style={{ paddingTop: m.pad, maxWidth: w * 1.74 || undefined }}>{sky}</div>

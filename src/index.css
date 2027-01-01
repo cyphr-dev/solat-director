@@ -190,3 +190,13 @@ h1[tabindex='-1'] { outline: none; }
 /* every button answers a press at once */
 :is(button, [role='option']):active:not(:disabled) { filter: brightness(1.25); } :is([data-slot='button'], [data-slot='toggle-group-item'], [data-slot='item'], [data-slot='tabs-trigger']):active:not(:disabled) { scale: .97; }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition: none !important; } }
+
+/* draft: real masjid photos on the home page */
+.photo { color: #fff; --veil: .6; }
+.photo-back { position: absolute; inset: 0; z-index: -20; background: var(--img) var(--img-at, 50% 60%) / cover; }
+.photo-back::after { content: ''; position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--s0), transparent 22%), color-mix(in srgb, var(--s0), transparent 31%) 24%, color-mix(in srgb, var(--s0), transparent 31%) 62%, color-mix(in srgb, var(--s0), transparent 12%)); }
+[data-photo='b'] .photo-back::after { background: linear-gradient(color-mix(in srgb, var(--s0), transparent 15%), color-mix(in srgb, var(--s0), transparent 80%) 24%, color-mix(in srgb, var(--s0), transparent 80%) 66%, color-mix(in srgb, var(--s0), transparent 10%) 90%); }
+.photo .veil { fill: color-mix(in srgb, var(--s0), transparent 29%); }
+[data-sky='subuh'] { --img: url(/photos/nab3.jpg); --img-at: 60% 70%; } [data-sky='zohor'] { --img: url(/photos/blue3.jpg); } [data-sky='asar'] { --img: url(/photos/blue1.jpg); } [data-sky='maghrib'], [data-sky='isyak'] { --img: url(/photos/blue2.jpg); }
+.photo .on-sky, .photo h1, .photo h2, .photo time { text-shadow: 0 1px 3px #000a, 0 0 14px #0008; }
+:root[data-contrast] .photo-back { background: #000; } :root[data-contrast] .photo-back::after { display: none; }
