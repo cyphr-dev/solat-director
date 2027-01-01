@@ -4,6 +4,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useSize } from '@/components/Hall'
 import { OPEN } from '@/lib/back'
+import { turnOf, upright } from '@/lib/upright'
 import { cn } from '@/lib/utils'
 import type { T } from '@/lib/i18n'
 
@@ -47,7 +48,7 @@ export function useTurning(box: RefObject<HTMLElement | null>, turn: (d: 1 | -1)
     }
     const down = (e: TouchEvent) => { x = e.touches[0].clientX; y = e.touches[0].clientY }
     const up = (e: TouchEvent) => {
-      const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y
+      const a = e.changedTouches[0].clientX - x, b = e.changedTouches[0].clientY - y, rot = turnOf(el), [dx, dy] = rot === '90' ? [b, -a] : rot === '270' ? [-b, a] : [a, b]
       if (Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy) || (e.target as Element).closest('[data-slot=slider], input')) return
       now.current((dx < 0) === (document.documentElement.dir !== 'rtl') ? 1 : -1)
     }
@@ -104,9 +105,9 @@ export function Flow({ minW, maxCols = 3, gap = 1.25, children, t, slot, past, l
   const u = rem(), g = Math.round(gap * u), cols = Math.max(1, Math.min(maxCols, Math.floor((w + g) / (minW * u + g)))), step = w + g
   const p = Math.min(page, count - 1)
   const measure = useCallback(() => {
-    const el = text.current!, from = el.getBoundingClientRect(), one = step / cols
+    const el = text.current!, rot = turnOf(el), from = upright(el.getBoundingClientRect(), rot), one = step / cols
     if (!w) return
-    const far = Math.max(1, ...[...el.querySelectorAll('*')].flatMap((x) => [...x.getClientRects()].filter((r) => r.width > 1).map((r) => (document.documentElement.dir === 'rtl' ? from.right - r.left : r.right - from.left))))
+    const far = Math.max(1, ...[...el.querySelectorAll('*')].flatMap((x) => [...x.getClientRects()].map((r) => upright(r, rot)).filter((r) => r.width > 1).map((r) => (document.documentElement.dir === 'rtl' ? from.right - r.left : r.right - from.left))))
     const used = Math.max(1, Math.ceil((far - 2) / one)), count = Math.ceil(used / cols)
     setMade((o) => (o.used === used && o.count === count ? o : { used, count }))
   }, [w, step, cols])
@@ -118,7 +119,7 @@ export function Flow({ minW, maxCols = 3, gap = 1.25, children, t, slot, past, l
   useTurning(ref, turn)
   // Something on another page got the focus, from the Tab key or a screen reader: turn to its page.
   const focused = (e: React.FocusEvent) => {
-    const a = text.current!.getBoundingClientRect(), b = e.target.getBoundingClientRect()
+    const rot = turnOf(text.current), a = upright(text.current!.getBoundingClientRect(), rot), b = upright(e.target.getBoundingClientRect(), rot)
     setPage(Math.max(0, Math.floor(((document.documentElement.dir === 'rtl' ? a.right - b.right : b.left - a.left) + 2) / step)))
   }
   const shift = count === 1 && used < cols ? ((cols - used) * step) / cols / 2 : 0

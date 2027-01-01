@@ -32,7 +32,7 @@ export function CameraTest({ rot, onClose, t }: { rot: number; onClose: () => vo
     <Dialog open onOpenChange={(o) => !o && onClose()}>
       <DialogContent closeLabel={t('close')} described>
         <DialogHeader><DialogTitle>{t('testCam')}</DialogTitle><DialogDescription>{t('camPlace')}</DialogDescription></DialogHeader>
-        <canvas ref={view} width={640} height={360} className="mx-auto block max-h-[50vh] max-w-full rounded-md bg-black" />
+        <canvas ref={view} width={640} height={360} className="mx-auto block max-h-[calc(var(--dh)*.5)] max-w-full rounded-md bg-black" />
         <p id="camSay" aria-live="polite" className="min-h-8 text-xl font-bold">{say}</p>
         <DialogFooter><Button variant="outline" onClick={() => cam.current?.tracker.reset()}>{t('recal')}</Button></DialogFooter>
       </DialogContent>

@@ -22,6 +22,9 @@ export function Dialog({ open: asked = true, ...props }: React.ComponentProps<ty
   return <DialogPrimitive.Root open={open} {...props} />
 }
 
+/** Where dialogs are put: on the page, or inside the solat screen, so that they turn with it. */
+export const DialogPlace = React.createContext<{ in: HTMLElement | null; turned: boolean }>({ in: null, turned: false })
+
 const MOVE = 'duration-200 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0'
 /** The look of every dialog, also used by the menu of the solat screen, which is placed inside its turned screen. */
 export const dialogBox = cn('rounded-lg border bg-popover text-popover-foreground shadow-lg outline-none data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95', MOVE)
@@ -35,12 +38,12 @@ export function DialogClose({ className, label }: { className?: string; label: s
 
 /** `described`: it holds a DialogDescription, which screen readers read out as it opens. */
 export function DialogContent({ className, children, closeLabel, described, ...props }: React.ComponentProps<typeof DialogPrimitive.Content> & { closeLabel: string; described?: boolean }) {
-  const opener = React.useRef(document.activeElement as HTMLElement | null)
+  const place = React.useContext(DialogPlace), opener = React.useRef(document.activeElement as HTMLElement | null)
   return (
-    <DialogPrimitive.Portal>
+    <DialogPrimitive.Portal container={place.in}>
       <DialogOverlay />
       <DialogPrimitive.Content data-slot="dialog-content" {...(described ? {} : { 'aria-describedby': undefined })} onCloseAutoFocus={() => { if (opener.current?.isConnected) opener.current.focus({ preventScroll: true }) }}
-        className={cn(dialogBox, 'fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-24px)] w-[calc(100vw-24px)] max-w-[42rem] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-auto p-4 short:gap-2 tall:max-h-[84dvh] tall:p-6 wide:tall:max-h-[78dvh]', className)} {...props}>
+        className={cn(dialogBox, 'fixed top-1/2 left-1/2 z-50 flex max-h-[calc(var(--dh)-24px)] w-[calc(var(--dw)-24px)] max-w-[42rem] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-auto p-4 short:gap-2 tall:max-h-[calc(var(--dh)*.84)] tall:p-6 wide:tall:max-h-[calc(var(--dh)*.78)]', className)} {...props}>
         {children}
         <DialogClose label={closeLabel} />
       </DialogPrimitive.Content>

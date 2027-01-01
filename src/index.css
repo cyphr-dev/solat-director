@@ -39,6 +39,8 @@
 :root[data-look='pure'] { --strip: #000; --strip-ink: #fff; --strip-soft: #c3cfea; --strip-line: #ffffff3d; --cast: 0 1px 0 #ffffff3d, 0 10px 34px #6f7fae4d; }
 :root[data-contrast] { --strip: #000; --strip-ink: #fff; --strip-soft: #fff; --strip-line: #fff; --cast: 0 2px 0 #fff; }
 :root[data-contrast][data-look='light'] { --strip: #fff; --strip-ink: #000; --strip-soft: #000; --strip-line: #000; --cast: 0 2px 0 #000; }
+/* the room for a dialog: the display, or the solat screen, which may be turned */
+:root { --dw: 100vw; --dh: 100dvh; }
 .casts { box-shadow: var(--cast); }
 /* high contrast: works with each of the three looks */
 :root[data-contrast] { --s0: #000; --s1: #001a3d; --s2: #0a3a73; --s3: #7fb2f0; --glow: 0; --star: 0; --orn: #fff; --border-bg: #000; --corner: #000; --w0: #000; --g: #000; --card: #000; --ink: #fff; --soft: #fff; --line: #fff; --field: #fff; --muted: #000; --accent: #fff; --accent-ink: #000; --cue: #ffd60a; --cue-ink: #000; --cue-edge: #fff; }
@@ -100,7 +102,7 @@ h1[tabindex='-1'] { outline: none; }
    Sized from its own box, so it also works turned on its side. ---- */
 #pray { position: fixed; inset: 0; z-index: 40; overflow: hidden; background: var(--pg); color: var(--pg-ink); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
 #stage { --k: 1; --fs: max(15px, min(1.7cqmax, 3cqmin)); position: absolute; left: 50%; top: 50%; width: 100vw; height: 100dvh; transform: translate(-50%, -50%); container-type: size; cursor: none; }
-#stage.show { cursor: default; }
+#stage { --dw: 100cqw; --dh: 100cqh; } #stage.show { cursor: default; }
 #stage[data-rot='90'] { width: 100dvh; height: 100vw; transform: translate(-50%, -50%) rotate(90deg); }
 #stage[data-rot='270'] { width: 100dvh; height: 100vw; transform: translate(-50%, -50%) rotate(-90deg); }
 /* Wide: the reading on the right, the cards on the left. Tall: the reading on top, the cards below. The same in every menu language. */
@@ -194,6 +196,7 @@ h1[tabindex='-1'] { outline: none; }
 .hall .floor { padding: 1.8cqh 12px calc(6cqh * (var(--fit) * 2 - 1) + 4px); text-align: center; }
 .hall > [data-tight='very'] .floor { padding: 0; }
 @container (max-height: 430px) { #text { --edging: 0px; } .edging { display: none; } .hall .extra { display: none; } #shade { grid-area: 1 / 1 / -1 / -1; } #tools { width: min(100%, 38em); grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1em; padding: .8em 1em; } #tools :is(label, [data-slot='button']) { gap: .5em; padding-inline: .6em; } #tools label { padding-inline: calc(.6em + 1px); } #tools h2 { grid-column: 1 / -1; } }
+@container (max-height: 335px) { #tools { row-gap: .25em; padding-block: .4em; } #tools h2 { padding-block: .1em .25em; } }
 /* every button answers a press at once */
 :is(button, [role='option']):active:not(:disabled) { filter: brightness(1.25); } :is([data-slot='button'], [data-slot='toggle-group-item'], [data-slot='item'], [data-slot='tabs-trigger']):active:not(:disabled) { scale: .97; }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition: none !important; } }

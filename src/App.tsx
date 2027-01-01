@@ -8,7 +8,7 @@ import { useDwell } from '@/lib/dwell'
 import { isRtl, menuLang, translator } from '@/lib/i18n'
 import { planOf, remember, useLook, useSettings } from '@/lib/settings'
 import { useSky } from '@/lib/sky'
-import { buildSteps, planName, type Step } from '@/lib/solat'
+import { buildSteps, planName, type Plan, type Step } from '@/lib/solat'
 
 /* The browser's own Back button moves through the app: home, choosing a solat, its plan, solat. `d` counts the pages below this one. */
 type View = 'home' | 'choose' | 'plan' | 'pray'
@@ -17,17 +17,17 @@ const open = (v: View) => history.pushState({ v, d: (here().d ?? 0) + 1 }, '')
 
 /** Everything outside the solat is sized in rem, and picks its layout by how many rem the display has. On a small display the text stops
     growing at the size where the buttons would no longer fit. The solat screen has no such limit: it adds pages. */
-function sizeText(scale: number) {
-  const h = document.documentElement, px = scale ? Math.min(16 * scale, innerHeight / 22, innerWidth / 15) : 16
+function sizeText(scale: number, turned: boolean) {
+  const [W, H] = turned ? [innerHeight, innerWidth] : [innerWidth, innerHeight], h = document.documentElement, px = scale ? Math.min(16 * scale, H / 22, W / 15) : 16
   h.style.fontSize = px + 'px'
-  h.toggleAttribute('data-wide', innerWidth / px >= 40); h.toggleAttribute('data-tall', innerHeight / px >= 40); h.toggleAttribute('data-short', innerHeight / px < 28)
+  h.toggleAttribute('data-wide', W / px >= 40); h.toggleAttribute('data-tall', H / px >= 40); h.toggleAttribute('data-short', H / px < 28)
 }
 
 export default function App() {
   const [s, set] = useSettings()
   const [steps, setSteps] = useState<Step[] | null>(null)
   const [view, setView] = useState<View>(() => { const v = here().v; return v === 'plan' || v === 'choose' ? v : 'home' })
-  const at = useRef({ i: 0, p: 0 }), begun = useRef('') // where the solat is, kept so that one ended by mistake can go on
+  const at = useRef({ i: 0, p: 0 }), plan0 = useRef<Plan>(null), begun = useRef('') // where the solat is, kept so that one ended by mistake can go on
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
   const lang = menuLang(s.lang), t = useMemo(() => translator(lang), [lang]), look = useLook(s.look), sky = useSky(s, view === 'plan' || view === 'pray'), [part, setPart] = useState<ChoosePart>('usual')
@@ -37,9 +37,10 @@ export default function App() {
     h.lang = lang; h.dir = isRtl(lang) ? 'rtl' : 'ltr'; h.dataset.look = look; h.dataset.sky = sky
     h.toggleAttribute('data-contrast', s.contrast); h.toggleAttribute('data-dwell', s.dwell)
   }, [lang, look, s.contrast, s.dwell, sky])
+  const [adjusting, setAdjusting] = useState(false) // the settings are open over the solat, as large as on any other page
   const [, resized] = useState(0)
   useEffect(() => { const f = () => resized((n) => n + 1); addEventListener('resize', f); return () => removeEventListener('resize', f) }, [])
-  sizeText(view === 'pray' ? 0 : s.scale) // before the page is drawn, because its parts are fitted to this size
+  sizeText(view === 'pray' && !adjusting ? 0 : s.scale, view === 'pray' && !!s.rot) // before the page is drawn, because its parts are fitted to this size
 
   // A new page is announced: its title changes and its heading takes the focus.
   const last = useRef(view)
@@ -71,12 +72,20 @@ export default function App() {
         // Pages are measured with the real fonts, but a missing font never blocks the solat.
         Promise.race([Promise.all(['40px "Amiri Quran"', '40px Amiri'].map((f) => document.fonts.load(f, 'بسم الله'))), new Promise((r) => setTimeout(r, 4000))]).catch(() => {}),
       ])
-      set(remember); at.current = { i: 0, p: 0 }; begun.current = planName(plan, t); setSteps(made); show('pray')
+      set(remember); at.current = { i: 0, p: 0 }; begun.current = planName(plan, t); plan0.current = s.meaning ? null : plan; setSteps(made); show('pray')
     } catch { setFailed(true); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}) }
     setBusy(false)
   }
+  // The meanings of the surahs, for a solat begun without them, once they are switched on.
+  useEffect(() => {
+    const plan = plan0.current
+    if (view !== 'pray' || !s.meaning || !plan) return
+    let on = true
+    buildSteps({ plan, lang: s.lang, meaning: true, t }).then((made) => { if (on) { plan0.current = null; setSteps(made) } }).catch(() => {}) // offline: the other meanings still show
+    return () => { on = false }
+  }, [view, s.meaning, s.lang, t])
   const end = useCallback(() => history.go(-(here().d ?? 1) - (history.state?.dialog ?? 0)), []) // all the way home
-  if (view === 'pray' && steps) return <PrayerScreen steps={steps} at0={at} s={s} set={set} t={t} onEnd={end} />
+  if (view === 'pray' && steps) return <PrayerScreen steps={steps} at0={at} s={s} set={set} t={t} onEnd={end} onAdjust={setAdjusting} />
   const back = () => history.back()
   if (view === 'plan') return <Planner s={s} set={set} t={t} onBegin={begin} onBack={back} busy={busy} failed={failed} />
   if (view === 'choose') return <Choose s={s} set={set} t={t} start={part} onPart={setPart} onPlan={() => show('plan')} onBack={back} />

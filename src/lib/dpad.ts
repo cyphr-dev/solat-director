@@ -1,23 +1,26 @@
 import { useEffect } from 'react'
 import { OPEN } from '@/lib/back'
+import { upright } from '@/lib/upright'
 
 /* The arrows of a TV remote, a D-pad or a game controller move from button to button, and OK presses. */
 type Dir = 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown'
 const DIRS: Record<Dir, [x: number, y: number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
-const STOPS = 'button:not(:disabled), a[href], input, [role=slider]'
+const STOPS = 'button:not(:disabled), a[href], input, [role=slider]:not([data-disabled])'
 /** Where the arrows start on a page: its main button, or the solat that comes next. */
 const FIRST = '#start, [data-solat][data-lit], #begin'
 
 const root = document.documentElement
 const on = () => root.hasAttribute('data-pad')
 const solat = () => document.querySelector<HTMLElement>('#stage')
+/** Where something is, as the reader sees it on a turned solat screen. */
+const place = (e?: Element | null) => e ? upright(e.getBoundingClientRect(), solat()?.dataset.rot) : undefined
 const scope = () => [...document.querySelectorAll<HTMLElement>(OPEN)].at(-1) ?? solat() ?? document.querySelector<HTMLElement>('main') ?? document.body
 const focused = () => { const e = document.activeElement as HTMLElement | null; return e?.matches(STOPS) && scope().contains(e) ? e : null }
 
 /** What can be reached now, leaving out what is on another page. */
 function stops() {
   return [...scope().querySelectorAll<HTMLElement>(STOPS)].filter((e) => {
-    const r = e.getBoundingClientRect(), page = e.closest('[data-flow]')?.parentElement?.getBoundingClientRect()
+    const r = place(e)!, page = place(e.closest('[data-flow]')?.parentElement)
     if (!r.width || !r.height || getComputedStyle(e).visibility === 'hidden' || e.closest('[aria-hidden=true], [inert]')) return false
     return !page || (r.right > page.left + 1 && r.left < page.right - 1 && r.bottom > page.top + 1 && r.top < page.bottom - 1)
   })
@@ -26,10 +29,10 @@ function stops() {
 let last: DOMRect | null = null // where the focus was, in case its button goes away
 function focus(e?: HTMLElement | null) {
   if (!e) return
-  e.focus({ preventScroll: true }); last = e.getBoundingClientRect()
+  e.focus({ preventScroll: true }); last = place(e)!
 }
 /** Where a button is. A switch counts as its whole line. */
-const box = (e: HTMLElement) => ((e.matches('[role=switch]') && e.closest('label')) || e).getBoundingClientRect()
+const box = (e: HTMLElement) => place((e.matches('[role=switch]') && e.closest('label')) || e)!
 const mid = (r: DOMRect) => [r.left + r.width / 2, r.top + r.height / 2]
 function near(to: DOMRect) {
   const [x, y] = mid(to), far = (e: HTMLElement) => { const [a, b] = mid(box(e)); return Math.hypot(a - x, b - y) }
@@ -42,14 +45,14 @@ function ahead(from: HTMLElement, [dx, dy]: [number, number]) {
   const a = box(from), [ax, ay] = mid(a)
   let best: HTMLElement | null = null, low = Infinity
   if (dy) { // from a row of buttons to the next row, to the nearest in it
-    const row = from.closest('[data-row]'), edge = row?.getBoundingClientRect(), gap = (r: DOMRect) => (dy > 0 ? r.top - edge!.bottom : edge!.top - r.bottom)
+    const row = from.closest('[data-row]'), edge = place(row), gap = (r: DOMRect) => (dy > 0 ? r.top - edge!.bottom : edge!.top - r.bottom)
     const off = (e: HTMLElement) => { const r = box(e); return Math.max(0, r.left - ax, ax - r.right) }
     const inside = row ? stops().filter((e) => { const r = box(e); return row.contains(e) && (dy > 0 ? r.top >= a.bottom - 1 : r.bottom <= a.top + 1) }) : []
     if (inside.length) return inside.sort((x, y) => off(x) - off(y))[0] // a second line in the same row
     const next = row ? stops().filter((e) => !row.contains(e) && gap(box(e)) > -2).sort((x, y) => gap(box(x)) - gap(box(y))) : []
     if (next[0]?.closest('[data-row]')) {
-      const near = next[0].closest('[data-row]')!.getBoundingClientRect()
-      return next.filter((e) => { const r = e.closest('[data-row]')?.getBoundingClientRect(); return r && r.top < near.bottom && r.bottom > near.top }).sort((x, y) => off(x) - off(y))[0]
+      const near = place(next[0].closest('[data-row]'))!
+      return next.filter((e) => { const r = place(e.closest('[data-row]')); return r && r.top < near.bottom && r.bottom > near.top }).sort((x, y) => off(x) - off(y))[0]
     }
   }
   for (const e of stops()) {
@@ -73,7 +76,8 @@ function turn(dx: number, from: DOMRect) {
   const next = dx > 0 === (root.dir !== 'rtl'), button = [...scope().querySelectorAll<HTMLButtonElement>(`[data-turn=${next ? 'next' : 'back'}][data-more]:not(:disabled)`)].at(-1)
   if (!button) return
   button.click()
-  setTimeout(() => focus(near(new DOMRect(dx > 0 ? 0 : innerWidth, from.top, 0, from.height))), 80)
+  const page = place(scope())!
+  setTimeout(() => focus(near(new DOMRect(dx > 0 ? page.left : page.right, from.top, 0, from.height))), 80)
 }
 
 let editing: Element | null = null // a number that Up and Down change, after OK
@@ -84,17 +88,15 @@ function edit(e: HTMLElement | null) {
 /** Gives false when the arrow keeps its usual meaning. */
 function move(key: Dir): boolean {
   if (document.querySelector('[role=listbox]')) return false // an open dropdown moves through its own list
-  const stage = solat(), menu = !!document.querySelector(`#tools${OPEN}`), was = focused()
+  const stage = solat(), menu = depth() > 0, was = focused()
   if (editing && editing === was) return false
-  let [x, y] = DIRS[key]
+  const [x, y] = DIRS[key]
   if (stage) {
     // Left and right turn the pages of the solat. Up and down go to its buttons, and past the last of them back to the reading.
     if (!menu && !(on() && was)) {
       if (x) return false
       root.setAttribute('data-pad', ''); focus(stage.querySelector<HTMLElement>('#nav .go, #menu')); return true
     }
-    const rot = stage.dataset.rot
-    if (rot === '90') [x, y] = [-y, x]; else if (rot === '270') [x, y] = [y, -x]
   }
   root.setAttribute('data-pad', '')
   if (!was) { focus(last && document.activeElement === document.body ? near(last) : (y > 0 && !stage && stops().find((e) => e.closest('[data-rakaat]'))) || first()); return true } // down goes into the plan
@@ -106,7 +108,7 @@ function move(key: Dir): boolean {
   const to = ahead(was, [x, y])
   if (to) focus(to)
   else if (stage && !menu) was.blur()
-  else if (x && !stage) turn(x, was.getBoundingClientRect())
+  else if (x) turn(x, place(was)!)
   return true
 }
 
