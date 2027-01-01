@@ -62,9 +62,9 @@ export function About({ t, onClose }: { t: T; onClose: () => void }) {
           {LANGUAGES.map((l) => <li key={l.code}>{l.name}: {l.url ? <A href={l.url}>{l.by}</A> : l.by}</li>)}
         </ul>
         <H>{t('cPhotos')}</H>
-        <p lang="en" dir="ltr">From Wikimedia Commons, made smaller and tinted in the app. Each photo stays under its own licence.</p>
+        <p lang="en" dir="ltr">From Wikimedia Commons, cropped, made smaller and tinted in the app. Each photo stays under its own licence.</p>
         <ul lang="en" dir="ltr" className={LIST}>
-          {PHOTOS.map((p) => <li key={p.file}><A href={p.url}>{p.place}</A>: {p.by} (<A href={p.terms}>{p.licence}</A>)</li>)}
+          {PHOTOS.map((p) => <li key={p.file}><A href={p.url}>{p.place}</A>: <bdi>{p.by}</bdi> (<A href={p.terms}>{p.licence}</A>)</li>)}
         </ul>
         <H>{t('cTools')}</H>
         <ul lang="en" dir="ltr" className={LIST}>
