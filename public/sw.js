@@ -1,7 +1,7 @@
 // Keeps the app working offline. The build fills in the version and the list of files.
 const VERSION = '__VERSION__', FILES = '__FILES__'
 const APP = 'app-' + VERSION, SAVED = 'saved'
-// The app, its fonts and every surah are saved at once. A translation and the camera tracker are saved the first time they are used.
+// The app, its fonts and every surah are saved at once. A translation, the camera tracker and a masjid photo are saved the first time they are used.
 self.addEventListener('install', (e) => e.waitUntil(caches.open(APP).then((c) => c.addAll(FILES.split('\n').map((f) => new Request(f, { cache: 'no-cache' })))).then(() => self.skipWaiting())))
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== APP && k !== SAVED).map((k) => caches.delete(k)))).then(() => self.clients.claim())))
 const keep = async (req) => {

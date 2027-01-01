@@ -58,7 +58,8 @@
 .skyline { background: linear-gradient(var(--s0), var(--s1) 78%, var(--s2) 94%, color-mix(in srgb, var(--s2), var(--s3) 60%)); }
 /* the home page's photo, under a tint of the sky's colour that is deep enough for white words anywhere on it. High contrast leaves the photo out. */
 .photo { color: #fff; background: var(--s0); }
-.photo-back { position: absolute; inset: 0; z-index: -10; } .photo-back img { width: 100%; height: 100%; object-fit: cover; }
+.photo-back { position: absolute; inset: 0; z-index: -10; background: linear-gradient(var(--s0), var(--s1) 50%, var(--s2)); } .photo-back img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-aspect-ratio: 4/5) { .photo-back img { object-position: 50% 60% !important; } }
 .photo-back::after { content: ''; position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--s0), transparent 22%), color-mix(in srgb, var(--s0), transparent 31%) 24% 62%, color-mix(in srgb, var(--s0), transparent 12%)); }
 .photo :is(.on-sky, h1, h1 + p, h2, time) { text-shadow: 0 1px 3px #000a, 0 0 14px #0008; }
 :root[data-contrast] .photo { background: #000; } :root[data-contrast] .photo-back { display: none; }

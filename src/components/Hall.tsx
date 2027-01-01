@@ -2,7 +2,7 @@ import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type Rea
 import { Body } from '@/components/Figure'
 import { cn } from '@/lib/utils'
 import type { Pose } from '@/lib/solat'
-import type { Photo } from '@/lib/photos'
+import { sourcesOf, type Photo } from '@/lib/photos'
 import { Corners, drop, Frame, Grain, opening, Run } from '@/components/Ornament'
 
 /** The room for words in the opening, from its point down, with its measures. */
@@ -44,6 +44,12 @@ export function Stars({ w, h, n, seed = 7 }: { w: number; h: number; n: number; 
 
 const Sky = ({ at = [0, .5, .84, 1] }: { at?: number[] }) => <>{at.map((o, i) => <stop key={i} offset={o} style={{ stopColor: `var(--s${i})` }} />)}</>
 
+/** A masjid behind the page. Until it has loaded, or offline before it was ever shown, there is the plain sky. */
+function Masjid({ photo }: { photo: Photo }) {
+  const { src, sources } = sourcesOf(photo), [failed, setFailed] = useState('')
+  return <div aria-hidden="true" className="photo-back">{failed !== src && <picture key={src}>{sources.map((x) => <source key={x.srcSet} {...x} />)}<img src={src} alt="" decoding="async" onError={() => setFailed(src)} style={{ objectPosition: photo.at ?? '50% 60%' }} /></picture>}</div>
+}
+
 /** The top of a page: a wall with a bordered panel, and a scalloped opening in it that shows the sky. `sky` is written in the opening, in the middle of the room there is below the scallops, and `floor` below the panel.
     The opening is drawn around the words, whatever their language, length and size. With `foot`, which stands at the bottom of the opening, the words get the room that is left instead, so nothing else moves when they change. `onRoom` tells how much that is.
     With `photo` the opening isn't drawn, but the words keep its room, so they stand the same with and without it. */
@@ -69,7 +75,7 @@ export function Hall({ photo, header, sky, floor, className, room, foot, onRoom,
   const { hor } = m, cx = W / 2, low = hor - T - gap, end = foot ? apex + (low - apex) * .7 : m.end, hole = opening(cx, w, apex, rise, low, lobe), said = Math.min(.9, Math.max(.5, (end - apex) / (low - apex || 1)))
   return (
     <div ref={ref} className={cn('relative isolate flex flex-col overflow-hidden', photo && 'photo', className)}>
-      {photo && <div aria-hidden="true" className="photo-back"><img src={`${import.meta.env.BASE_URL}photos/${photo.file}`} alt="" decoding="async" style={{ objectPosition: photo.at ?? '50% 60%' }} /></div>}
+      {photo && <Masjid photo={photo} />}
       {!photo && hor > 0 && <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true" className="absolute inset-0 -z-10">
         <defs>
           <linearGradient id={`${id}s`} x1="0" y1={apex} x2="0" y2={low} gradientUnits="userSpaceOnUse"><Sky at={[0, said * .8, said + (1 - said) * .62, 1.12]} /></linearGradient>
