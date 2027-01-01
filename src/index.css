@@ -115,9 +115,10 @@ h1[tabindex='-1'] { outline: none; }
 .card { min-width: 0; min-height: 0; overflow: hidden; flex-direction: row; align-items: center; gap: 0; padding: .55em .7em; }
 #count { flex-direction: column; align-items: flex-start; justify-content: center; gap: .3em; color: var(--pg-say); }
 /* always in sight: the menu, Back and Next */
-#menu, #pager button { width: max(44px, 2.1em); height: max(44px, 2.1em); font-size: inherit; }
+#foot { --btn: max(44px, calc(var(--fs) * 2.1)); } /* every button in the card is this high */
+#menu, #pager button { width: var(--btn); height: var(--btn); font-size: inherit; }
 :is(#menu, #pager button) svg { width: max(24px, 1.2em); height: max(24px, 1.2em); }
-#pager { flex: 0 1 auto; max-width: 20em; display: flex; align-items: center; justify-content: space-between; gap: .35em; white-space: nowrap; }
+#pager { flex: 0 1 auto; max-width: 20em; display: flex; align-items: center; justify-content: space-between; gap: .35em; white-space: nowrap; } #slide:only-child { margin-inline: auto; }
 #big { font-size: 2.9em; line-height: 1; font-weight: 700; color: var(--pg-ink); }
 #big small { font-size: .5em; font-weight: 400; color: var(--pg-say); }
 #set { font-weight: 600; color: var(--pg-ink); }
@@ -166,8 +167,8 @@ h1[tabindex='-1'] { outline: none; }
 #eye { order: 1; flex: 1 0 100%; height: 2.7em; margin-top: 4px; line-height: 1.3; overflow: hidden; }
 #eye::before { content: ''; display: inline-block; width: .7em; height: .7em; border-radius: 50%; background: var(--pg-fill); margin-inline-end: .45em; }
 #eye.on::before { background: #1fb866; }
-#keys { flex: 1 1 calc(max(44px, var(--t) * 2.1) * 3 + 3em); max-width: 24em; display: flex; justify-content: space-between; gap: 6px; } #foot .scale { flex: 1 1 0; min-width: 0; max-width: 16em; } #foot .scale [data-slot='button-group-text'], #foot .scale > div { min-width: 0; padding-inline: 2px; }
-#foot .scale > * { font-size: var(--fs); } #foot .scale button { min-width: max(44px, calc(var(--t) * 2.1)); min-height: max(44px, calc(var(--t) * 2.1)); }
+#keys { flex: 1 1 calc(var(--btn) * 3 + 3em); max-width: 24em; display: flex; justify-content: space-between; gap: 6px; } #foot .scale { flex: 1 1 0; min-width: 0; max-width: 16em; } #foot .scale [data-slot='button-group-text'], #foot .scale > div { min-width: 0; padding-inline: 2px; }
+#foot .scale > * { font-size: var(--fs); } #foot .scale { height: var(--btn); } #foot .scale button { width: auto; min-width: var(--btn); height: auto; }
 #warn { display: block; position: absolute; inset: auto 0 0 0; z-index: 1; border-width: 0; border-radius: 0; background: var(--cue); color: var(--cue-ink); font-size: max(20px, min(4cqw, 7cqh)); line-height: 1.2; font-weight: 700; text-align: center; padding: 2.4cqh 2cqw; }
 /* large buttons: a third of the short side deep, across the bottom, where a pointer or gaze can't miss them */
 #nav { grid-area: nav; display: grid; grid-template-columns: 1fr 2fr .7fr; gap: 1.4cqw; padding-bottom: .6cqh; }
