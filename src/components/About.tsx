@@ -4,7 +4,7 @@ import { Skyline } from '@/components/Hall'
 import { Flow } from '@/components/Pages'
 import about from '@/data/about.json'
 import { HADITH_VERSIONS } from '@/lib/hadith'
-import { LANGUAGES, NIAT, READINGS, solatName, type SolatId } from '@/lib/solat'
+import { CHECKED, LANGUAGES, NIAT, READINGS, solatName, type SolatId } from '@/lib/solat'
 import type { T } from '@/lib/i18n'
 
 const A = ({ href, children }: { href: string; children: ReactNode }) => <a href={href} target="_blank" rel="noreferrer" className="underline underline-offset-4 outline-none hover:no-underline focus-visible:ring-[3px] focus-visible:ring-ring">{children}</a>
@@ -49,9 +49,9 @@ export function About({ t, onClose }: { t: T; onClose: () => void }) {
         <p>{t('aboutNote')}</p><p>{t('aboutAI')}</p>
         <ul lang="en" dir="ltr" className={LIST}>
           {PARTS.map(([name, k]) => <li key={k}><bdi>{t(name)}</bdi>: {READINGS[k].src}</li>)}
-          <li>Aidilfitri and Aidiladha, the tasbih between the takbir, and the readings of Jenazah after the third and fourth takbir: {READINGS.antara.src}. The number of tasbih, 6 and then 4, follows a guide credited to JAKIM; MUIS also has one after the seventh takbir. The solat for an eclipse has two rukuk in each rakaat, as described by MUIS and Indonesia’s Ministry of Religious Affairs; MUIS also allows it with one.</li>
+          {CHECKED && <><li>Aidilfitri and Aidiladha, the tasbih between the takbir, and the readings of Jenazah after the third and fourth takbir: {READINGS.antara.src}. The number of tasbih, 6 and then 4, follows a guide credited to JAKIM; MUIS also has one after the seventh takbir. The solat for an eclipse has two rukuk in each rakaat, as described by MUIS and Indonesia’s Ministry of Religious Affairs; MUIS also allows it with one.</li>
           <li>Niat before takbir: not from hadith. The niat itself is in the heart, and these are wordings taught to help it. They are for praying alone, except Jumaat, which is behind an imam. Their spelling and vowel marks are made alike here.
-            {' '}{Object.entries(NIAT).reduce<[string, string[]][]>((a, [k, x]) => { const name = k.startsWith('witir') ? `${t('witir')} ${k.slice(5)}` : solatName(k as SolatId, t), had = a.find(([src]) => src === x.src); if (had) had[1].push(name); else a.push([x.src, [name]]); return a }, []).map(([src, names]) => `${names.join(', ')}: ${src}.`).join(' ')}</li>
+            {' '}{Object.entries(NIAT).reduce<[string, string[]][]>((a, [k, x]) => { const name = k.startsWith('witir') ? `${t('witir')} ${k.slice(5)}` : solatName(k as SolatId, t), had = a.find(([src]) => src === x.src); if (had) had[1].push(name); else a.push([x.src, [name]]); return a }, []).map(([src, names]) => `${names.join(', ')}: ${src}.`).join(' ')}</li></>}
           <li>Home page hadith, in Arabic and every translation: <A href="https://hadeethenc.com">HadeethEnc.com</A>, the Encyclopedia of Translated Prophetic Hadiths, shown whole and unchanged. Versions: {LANGUAGES.filter((l) => HADITH_VERSIONS[l.code]).map((l) => `${l.name} ${HADITH_VERSIONS[l.code]}`).join(', ')}.</li>
           <li>Arabic of the other readings collected in <A href="https://github.com/fawazahmed0/hadith-api">hadith-api</A> by Fawaz Ahmed.</li>
         </ul>

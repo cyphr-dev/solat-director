@@ -9,7 +9,7 @@ import { NewSolat } from '@/components/NewSolat'
 import { rem, Tiles } from '@/components/Pages'
 import { Screen, useParts } from '@/components/Screen'
 import { cn } from '@/lib/utils'
-import { pickLabel, planName, planNote, planPicks, OTHERS, SOLAT, solatName, solatSize, surahOf, type Plan, type SolatId } from '@/lib/solat'
+import { CHECKED, pickLabel, planName, planNote, planPicks, OTHERS, SOLAT, solatName, solatSize, surahOf, type Plan, type SolatId } from '@/lib/solat'
 import { recentPlan, removePreset, savePreset, type SetSettings, type Settings } from '@/lib/settings'
 import { useTimes } from '@/components/SolatTimes'
 import { useUndo } from '@/lib/undo'
@@ -45,8 +45,8 @@ function Door({ id, ar, sky, r, tag, h, onOpen, t }: { id: SolatId; ar?: string;
 }
 
 const NEW = [['one', 'custom', PlusIcon], ['row', 'row', ListPlusIcon]] as const
-const PARTS = ['usual', 'others', 'mine', 'recent'] as const
-export type ChoosePart = (typeof PARTS)[number]
+export type ChoosePart = 'usual' | 'others' | 'mine' | 'recent'
+const PARTS: ChoosePart[] = CHECKED ? ['usual', 'others', 'mine', 'recent'] : ['usual', 'mine', 'recent']
 
 /** Choose what to pray: one of the usual solat, one the user made, or one begun before. */
 export function Choose({ s, set, t, start, onPart, onPlan, onBack }: { s: Settings; set: SetSettings; t: T; start: ChoosePart; onPart: (p: ChoosePart) => void; onPlan: () => void; onBack: () => void }) {

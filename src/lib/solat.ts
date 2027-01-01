@@ -9,7 +9,10 @@ export interface Surah { n: number; ar: string; name: string; count: number; wor
 export interface Pick { s: number; a: number; b: number }
 interface Reading { ar: string[]; tr: string[]; mean: Record<string, string[]>; src: string }
 
-export const READINGS = { ...readings, ...moreReadings } as Record<string, Reading>
+/** The Arabic niat, and the solat with steps or readings of their own, wait for an ustaz to check them. Until then they show with `npm run dev` only. Once checked, put `true` here. */
+export const CHECKED: boolean = import.meta.env.DEV
+
+export const READINGS = { ...readings, ...(CHECKED ? moreReadings : {}) } as Record<string, Reading>
 export const SURAHS = surahList as Surah[]
 export const LANGUAGES = languageList as { code: string; name: string; by: string; url: string }[]
 const START = SURAHS.reduce<number[]>((at, s, i) => { at[s.n] = i ? at[s.n - 1] + SURAHS[i - 1].count : 0; return at }, [])
@@ -21,17 +24,18 @@ export type SolatId = Daily | 'jumaat' | 'sunat' | 'qasar' | 'witir' | 'terawih'
 /** `ar` is written in the doorway of the daily ones. `sky` is the time of day a solat belongs to. */
 interface Solat { id: SolatId; r: number; ar?: string; start: number[][]; sky?: Daily }
 const two = (id: SolatId, sky?: Daily): Solat => ({ id, r: 2, start: [[109], [112]], sky })
+/** Any solat shortened on a journey. Once the others are checked, each has its own, and this is kept for those who planned it before. */
+const QASAR: Solat = { id: 'qasar', r: 2, start: [[108], [112]] }
 export const SOLAT: Solat[] = [
   { id: 'subuh', r: 2, ar: 'الفجر', start: [[93], [94]] },
   { id: 'zohor', r: 4, ar: 'الظهر', start: [[107], [108], [], []] },
   { id: 'asar', r: 4, ar: 'العصر', start: [[103], [105], [], []] },
   { id: 'maghrib', r: 3, ar: 'المغرب', start: [[109], [112], []] },
   { id: 'isyak', r: 4, ar: 'العشاء', start: [[95], [97], [], []] },
-  { id: 'jumaat', r: 2, start: [[87], [88]], sky: 'zohor' },
-  two('sunat'),
+  ...(CHECKED ? [{ id: 'jumaat', r: 2, start: [[87], [88]], sky: 'zohor' } as Solat, two('sunat')] : [two('sunat'), QASAR]),
   { id: 'witir', r: 1, start: [[112, 113, 114]] },
 ]
-export const OTHERS: Solat[] = [
+export const OTHERS: Solat[] = !CHECKED ? [] : [
   two('terawih'), { id: 'fitri', r: 2, start: [[87], [88]] }, { id: 'adha', r: 2, start: [[87], [88]] },
   ...(['dhuha', 'tahajjud', 'hajat', 'istikharah', 'taubat', 'masjid'] as const).map((id) => two(id)),
   // stands twice in each rakaat, so it begins with a surah for each time
@@ -41,8 +45,7 @@ export const OTHERS: Solat[] = [
   two('b_subuh', 'subuh'), two('b_zohor', 'zohor'), two('a_zohor', 'zohor'), two('b_asar', 'asar'), two('b_maghrib', 'maghrib'), two('a_maghrib', 'maghrib'), two('b_isyak', 'isyak'), two('a_isyak', 'isyak'),
   two('q_zohor', 'zohor'), two('q_asar', 'asar'), two('q_isyak', 'isyak'),
 ]
-/** 'qasar' names no solat. It is no longer offered, but is kept for those who planned it before. */
-const ALL = [...SOLAT, ...OTHERS, two('qasar')]
+const ALL = [...SOLAT, ...OTHERS, QASAR]
 export const solatOf = (id: SolatId) => ALL.find((x) => x.id === id)!
 export const isJenazah = (id: SolatId | null) => !!id?.startsWith('j_')
 export const solatSize = (id: SolatId | null, r: number, t: T) => `${r} ${t(isJenazah(id) ? 'takbirs' : 'rakaat')}`
@@ -51,7 +54,7 @@ export const solatName = (id: SolatId, t: T): string => {
   return !of || !'qba'.includes(k) ? t(id as Key) : k === 'q' ? `${t('qasar')} ${t(of)}` : t(k === 'b' ? 'beforeS' : 'afterS', { s: t(of) })
 }
 /** The niat of a solat prayed alone (Jumaat: behind an imam), as published. A solat without a published wording has none. */
-export const NIAT = niatList as Record<string, { ar: string; tr: string; say: string; src: string }>
+export const NIAT = (CHECKED ? niatList : {}) as Record<string, { ar: string; tr: string; say: string; src: string }>
 export const SHOWS = ['iftitah', 'fatihah', 'surah', 'ruku', 'sujud', 'tahiyat', 'doa', 'qunut'] as const
 export type Show = Record<(typeof SHOWS)[number], boolean>
 
