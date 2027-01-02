@@ -31,6 +31,8 @@ With `npm run dev`, `?hadith=muslim-802` at the end of the address shows that ha
 | Solat types and the surahs each starts with | `src/lib/solat.ts` |
 | Masjid outlines | `tools/masjids.py`, which writes `src/data/masjids.json` |
 | Sky colours for each solat | `src/index.css` |
+| App icon and the picture for shared links | `tools/icon.py`, which writes them to `public/` |
+| Title, description and address for shared links | `index.html` |
 | Calculation methods for solat times | `src/lib/times.ts` |
 | The Behind the scenes window | `src/components/About.tsx`, `src/data/about.json` |
 | Hadith on the home page | `tools/hadith.mjs`, which writes `src/data/hadith.json` |

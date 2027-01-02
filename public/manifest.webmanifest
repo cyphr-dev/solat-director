@@ -1,7 +1,7 @@
 {
   "id": "/", "name": "Solat Director", "short_name": "Solat Director",
-  "description": "Arrange your surahs for each rakaat, then follow the whole solat in large, clear pages.",
-  "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#131a35", "theme_color": "#131a35", "categories": ["lifestyle", "education"],
+  "description": "Plan the surahs for each rakaat, then follow your solat in large, clear pages.",
+  "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#0f172a", "theme_color": "#0f172a", "categories": ["lifestyle", "education"],
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
