@@ -102,4 +102,8 @@ The app lists every source, translator and tool under Behind the scenes.
 - The translations belong to their translators and publishers. The surah translations aren't stored in this repository, and the setup step fetches them. Tanzil offers them for non-commercial use, and QuranEnc asks for its text to stay unchanged and credited. Keep to those terms if you publish your own copy.
 - Meanings of the readings other than surahs were written by AI and still need checking by people who know each language.
 
+## Licence
+
+The code is under the [MIT licence](LICENSE): use it, change it and share it, and keep the copyright notice. The Quran text, translations, hadith, masjid photos, places and zone outlines aren't covered by it. They keep their own terms, listed above.
+
 Built with love by [cyphrlabs](https://cyphr.my), with help from Claude, by Anthropic.
