@@ -136,7 +136,8 @@ export function PrayerScreen({ steps, at0, s, set, t, onEnd, onAdjust }: { steps
           {(s.meaning || !step.niat) && <p dir="auto" className="said on-sky">{step.say}</p>}
           <p lang="ar" className="takbir on-sky">{u.ar}</p>
           {(s.translit || s.meaning) && <p className="extra on-sky">{s.translit && <i lang="ar-Latn">{u.tr}</i>}{s.translit && s.meaning && u.mean && ' · '}{s.meaning && <span lang={step.lang}>{u.mean}</span>}</p>}</>}
-        floor={<div className="floor">{step.start && <p className="extra">{t('f_hands')}</p>}</div>} /></Fitted>
+        // inside the frame, which is then as high as any other page
+        foot={step.start && <p className="hands extra on-sky">{t('f_hands')}</p>} /></Fitted>
     )
   }, [step, N, inRow, t, s.translit, s.meaning, s.scale])
   const slides = useSlides(order, html, hall)
