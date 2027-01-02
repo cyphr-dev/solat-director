@@ -140,6 +140,7 @@
  "auto": "Konumuma göre",
  "hanafi": "Geç ikindi (Hanefi)",
  "timesNote": "Bu cihazda hesaplanır. Yerel caminizden veya kurumunuzdan birkaç dakika farklı olabilir, onlarınkine uyun.",
+ "timesZone": "JAKIM’in {y} resmî vakitleri, bölge {z}.",
  "install": "Uygulamayı yükle",
  "behind": "Perde arkası",
  "love": "{s} tarafından sevgiyle yapıldı",

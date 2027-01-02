@@ -140,6 +140,7 @@
  "auto": "Sesuai lokasi saya",
  "hanafi": "Asar lebih akhir (Hanafi)",
  "timesNote": "Dihitung di perangkat ini. Waktu bisa berbeda beberapa menit dari masjid atau otoritas setempat, jadi ikuti waktu mereka.",
+ "timesZone": "Waktu resmi JAKIM {y} untuk zona {z}.",
  "install": "Pasang aplikasi",
  "behind": "Di balik layar",
  "love": "Dibuat dengan cinta oleh {s}",

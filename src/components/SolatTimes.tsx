@@ -11,7 +11,8 @@ import type { SetSettings, Settings } from '@/lib/settings'
 import type { T } from '@/lib/i18n'
 import { Nothing } from '@/components/Nothing'
 import { rem, Tiles } from '@/components/Pages'
-import { autoMethod, deviceZone, guessPlace, loadCities, METHODS, solatTimes, type City } from '@/lib/times'
+import { loadZoneMap, zoneName, ZONE_YEAR, type ZoneMap } from '@/lib/malaysia'
+import { autoMethod, deviceZone, findCities, guessPlace, loadCities, METHODS, needsZone, official, placeZone, solatTimes, withZone, type City, type Place } from '@/lib/times'
 import { cn } from '@/lib/utils'
 
 const locale = (l: string) => { try { return Intl.getCanonicalLocales(l)[0] } catch { return 'en' } }
@@ -25,6 +26,10 @@ export function useTimes(s: Settings, set: SetSettings) {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => { let id = 0; const tick = () => { setNow(new Date()); wait() }, wait = () => { id = window.setTimeout(tick, 15000 - (Date.now() % 15000) + 5) }; wait(); return () => clearTimeout(id) }, []) // in step with the clock, which shows on the page
   useEffect(() => { if (!s.place) guessPlace().then((p) => p && set((o) => (o.place ? {} : { place: p }))).catch(() => {}) }, [s.place, set])
+  useEffect(() => {
+    const p = s.place
+    if (p && needsZone(p)) withZone(p).then((q) => set((o) => (o.place === p ? { place: q } : {}))).catch(() => {})
+  }, [s.place, set])
   const got = useMemo(() => (s.place ? solatTimes(s.place, s.method, s.hanafi, now) : null), [s.place, s.method, s.hanafi, now])
   return { got, now }
 }
@@ -76,28 +81,30 @@ export function TimesList({ s, t, lang, times: { got } }: { s: Settings; t: T; l
   )
 }
 
-const plain = (x: string) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 export function PlaceDialog({ s, set, t, onClose }: { s: Settings; set: SetSettings; t: T; onClose: () => void }) {
   const [cities, setCities] = useState<City[]>([])
+  const [map, setMap] = useState<ZoneMap>()
   const [q, setQ] = useState('')
   const [fail, setFail] = useState(false)
-  useEffect(() => { loadCities().then(setCities).catch(() => {}) }, [])
-  const key = plain(q.trim())
-  const hits = useMemo(() => (key.length < 2 ? [] : [...cities.filter((c) => plain(c[0]).startsWith(key)), ...cities.filter((c) => !plain(c[0]).startsWith(key) && plain(c.slice(0, 3).join(' ')).includes(key))].slice(0, 30)), [cities, key])
+  useEffect(() => { loadCities().then(setCities).catch(() => {}); loadZoneMap().then(setMap).catch(() => {}) }, [])
+  const key = q.trim()
+  const hits = useMemo(() => (key.length < 2 ? [] : findCities(cities, key)), [cities, key])
+  const pick = ({ name, lat, lng, tz }: Place) => { const p = { name, lat, lng, tz }; set({ place: map ? { ...p, zone: placeZone(map, p), zoned: ZONE_YEAR } : p }); onClose() }
+  const zoneOf = (c: City) => { const z = map && placeZone(map, c); return z ? z : '' }
   const here = () => {
     setFail(false)
     if (!navigator.geolocation) { setFail(true); return }
     // Two decimals, about a kilometre: enough for the times.
-    navigator.geolocation.getCurrentPosition(({ coords: c }) => { set({ place: { name: t('here'), lat: Math.round(c.latitude * 100) / 100, lng: Math.round(c.longitude * 100) / 100, tz: deviceZone() } }); onClose() }, () => setFail(true), { timeout: 15000, maximumAge: 36e5 })
+    navigator.geolocation.getCurrentPosition(({ coords: c }) => { pick({ name: t('here'), lat: Math.round(c.latitude * 100) / 100, lng: Math.round(c.longitude * 100) / 100, tz: deviceZone() }) }, () => setFail(true), { timeout: 15000, maximumAge: 36e5 })
   }
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
       <DialogContent closeLabel={t('close')} described={key.length < 2} className={cn('[&_label]:shrink-0', key.length > 1 && 'h-[min(100dvh-24px,40rem)]')}>
-        <DialogHeader><DialogTitle>{t('place')}</DialogTitle>{key.length < 2 && <DialogDescription>{t('timesNote')}</DialogDescription>}</DialogHeader>
+        <DialogHeader><DialogTitle>{t('place')}</DialogTitle>{key.length < 2 && <DialogDescription>{s.place && official(s.place, s.method, new Date()) ? t('timesZone', { z: zoneName(s.place.zone!), y: ZONE_YEAR }) : t('timesNote')}</DialogDescription>}</DialogHeader>
         <Button variant="outline" onClick={here}><LocateFixedIcon aria-hidden="true" />{t('useHere')}</Button>
         {fail && <Alert className="block">{t('locFail')}</Alert>}
         <Input id="city" className="shrink-0" type="search" autoComplete="off" placeholder={t('findCity')} aria-label={t('findCity')} value={q} onChange={(e) => setQ(e.target.value)} />
-        {key.length > 1 ? hits.length || !cities.length ? <Tiles items={hits} minW={15} minH={innerWidth < 20 * rem() ? 4.4 : 3.4} gap={.3} reset={key} t={t} render={(c) => <Item key={c.join()} asChild size="sm" className="min-w-0 flex-nowrap px-3 py-0"><button data-city onClick={() => { set({ place: { name: c[0], lat: c[3], lng: c[4], tz: c[5] } }); onClose() }}><ItemContent className="min-w-0 gap-0"><ItemTitle className="line-clamp-1">{c[0]}</ItemTitle><ItemDescription className="line-clamp-2 leading-tight">{[c[1], c[2]].filter(Boolean).join(', ')}</ItemDescription></ItemContent></button></Item>} /> : <Nothing icon={MapPinOffIcon} text={t('noCity')} /> : <>
+        {key.length > 1 ? hits.length || !cities.length ? <Tiles items={hits} minW={15} minH={innerWidth < 20 * rem() ? 4.4 : 3.4} gap={.3} reset={key} t={t} render={(c) => <Item key={`${c.name},${c.lat},${c.lng}`} asChild size="sm" className="min-w-0 flex-nowrap px-3 py-0"><button data-city onClick={() => pick(c)}><ItemContent className="min-w-0 gap-0"><ItemTitle className="line-clamp-1">{c.name}</ItemTitle><ItemDescription className="line-clamp-2 leading-tight">{[c.state, c.country, zoneOf(c)].filter(Boolean).join(', ')}</ItemDescription></ItemContent></button></Item>} /> : <Nothing icon={MapPinOffIcon} text={t('noCity')} /> : <>
         <Label htmlFor="method" className="flex-col items-start gap-1.5">{t('method')}
           <Dropdown id="method" value={s.method || 'auto'} onChange={(v) => set({ method: v === 'auto' ? '' : v })}
             items={[['auto', `${t('auto')}${s.place ? `: ${METHODS.find((m) => m.id === autoMethod(s.place!.tz))!.name}` : ''}`], ...METHODS.map((m): [string, string] => [m.id, m.name])]} />

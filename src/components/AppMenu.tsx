@@ -30,7 +30,7 @@ export function AppMenu({ s, set, t }: { s: Settings; set: SetSettings; t: T }) 
       <PopoverContent align="end" aria-label={t('menu')} className="max-h-(--radix-popover-content-available-height) w-[min(22rem,calc(100vw-24px))] overflow-auto p-2 short:p-1.5">
         <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-1 ps-2.5"><span className="flex items-center gap-2.5"><Mark of={ALargeSmallIcon} />{t('textSize')}</span><ScaleButtons scale={s.scale} set={set} t={t} /></div>
         {row('lang', LanguagesIcon, t('language'), ownName(s.lang, LANGUAGES.find((l) => l.code === s.lang)!.name))}
-        {row('place', MapPinIcon, t('place'), s.place?.name)}
+        {row('place', MapPinIcon, t('place'), s.place ? [s.place.name, s.place.zone].filter(Boolean).join(' · ') : undefined)}
         {row('settings', SettingsIcon, t('settings'))}
         {row('about', InfoIcon, t('behind'))}
         {install && <Button id="install" variant="ghost" className="w-full justify-start gap-2.5 px-2.5 has-[>svg]:px-2.5 font-normal" onClick={install}><Mark of={DownloadIcon} />{t('install')}</Button>}

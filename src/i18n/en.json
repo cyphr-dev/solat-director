@@ -140,6 +140,7 @@
  "auto": "Match my location",
  "hanafi": "Later Asar (Hanafi)",
  "timesNote": "Worked out on this device. Times can differ by a few minutes from your local mosque or authority, so follow theirs.",
+ "timesZone": "JAKIM’s official {y} times for zone {z}.",
  "install": "Install app",
  "behind": "Behind the scenes",
  "love": "Built with love by {s}",

@@ -140,6 +140,7 @@
  "auto": "Passend zu meinem Ort",
  "hanafi": "Späteres Asr (hanafitisch)",
  "timesNote": "Auf diesem Gerät berechnet. Die Zeiten können um einige Minuten von Ihrer Moschee oder Behörde abweichen. Richten Sie sich nach diesen.",
+ "timesZone": "Offizielle Zeiten von JAKIM für {y}, Zone {z}.",
  "install": "App installieren",
  "behind": "Hinter den Kulissen",
  "love": "Mit Liebe gebaut von {s}",

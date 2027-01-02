@@ -140,6 +140,7 @@
  "auto": "Según mi lugar",
  "hanafi": "Asr más tarde (hanafí)",
  "timesNote": "Calculados en este dispositivo. Pueden variar unos minutos respecto a su mezquita o autoridad local; siga los de ellas.",
+ "timesZone": "Horarios oficiales de JAKIM de {y} para la zona {z}.",
  "install": "Instalar la aplicación",
  "behind": "Entre bastidores",
  "love": "Hecho con amor por {s}",
