@@ -20,7 +20,7 @@ function Surah({ p, w, pace, lang, onPick, t }: { p: Pick; w: number; pace: numb
   const u = rem(), swap = w > 15 * u
   return (
     <Item asChild variant="muted" size="sm" className="min-w-0 flex-nowrap gap-2 overflow-hidden bg-muted px-3 py-0"><button data-surah-card onClick={onPick}>
-      <ItemContent className="min-w-0 gap-0"><ItemTitle className="line-clamp-1">{pickLabel(p)}</ItemTitle><ItemDescription className="line-clamp-1">{t('ayat', { n: p.b - p.a + 1 })} · {time(seconds(p, pace), lang)}</ItemDescription></ItemContent>
+      <ItemContent className="min-w-0 gap-0"><ItemTitle className="line-clamp-1">{pickLabel(p)}</ItemTitle><ItemDescription className="line-clamp-1">{t('ayat', { n: p.b - p.a + 1 })}{w > 9 * u && ` · ${time(seconds(p, pace), lang)}`}</ItemDescription></ItemContent>
       {w > 22 * u && <span lang="ar" aria-hidden="true" className="shrink-0 font-quran text-2xl/[1.6]">{surahOf(p.s).ar}</span>}
       <ItemActions className={swap ? undefined : 'sr-only'}><Badge variant="outline"><RefreshCwIcon aria-hidden="true" />{t('swap')}</Badge></ItemActions>
     </button></Item>
@@ -40,7 +40,7 @@ interface List { pace: number; lang: string; t: T }
 function Row({ picks, r, w, h, of, pace, lang, onPick, t }: List & { picks: Pick[]; r: number; w: number; h: number; of?: string; onPick: (j: number) => void }) {
   const u = rem(), cols = Math.floor((w / u - (w < 30 * u ? 7.2 : 13)) / 7.35), fits = cols * Math.floor((h / u - .3) / 2.95) >= picks.length // else one at a time, so that its name can be read
   const name = t('rakaatN', { n: r + 1 }), full = of ? `${of}, ${name}` : name
-  const title = <><Arch n={r + 1} on={!!picks.length} /><span className={cn('min-w-[5.4rem] shrink-0 text-lg font-semibold', w < 30 * u && (picks.length || of) && 'sr-only')}>{name}</span></>
+  const title = <><Arch n={r + 1} on={!!picks.length} /><span className={cn('min-w-[5.4rem] shrink-0 text-lg font-semibold', w < 30 * u && (picks.length || of || w < 20 * u) && 'sr-only')}>{name}</span></>
   const row = 'min-w-0 flex-nowrap gap-2.5'
   return picks.length ? (
     <Item variant="outline" data-rakaat={r + 1} data-row role="group" aria-label={full} className={cn(row, 'items-stretch bg-card p-1 ps-2.5')}>

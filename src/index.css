@@ -200,4 +200,9 @@ h1[tabindex='-1'] { outline: none; }
 @container (max-height: 335px) { #tools { row-gap: .25em; padding-block: .4em; } #tools h2 { padding-block: .1em .25em; } }
 /* every button answers a press at once */
 :is(button, [role='option']):active:not(:disabled) { filter: brightness(1.25); } :is([data-slot='button'], [data-slot='toggle-group-item'], [data-slot='item'], [data-slot='tabs-trigger']):active:not(:disabled) { scale: .97; }
+/* from one screen of the app to the next (lib/motion.ts) */
+@keyframes leave { to { opacity: 0; transform: translateX(calc(var(--go, 0px) * -1)); } } @keyframes arrive { from { opacity: 0; transform: translateX(var(--go, 0px)); } }
+::view-transition { background: var(--w0); }
+::view-transition-old(root) { animation: leave .14s ease-in both; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: arrive .24s .08s cubic-bezier(.2, .7, .3, 1) both; mix-blend-mode: normal; }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition: none !important; } }

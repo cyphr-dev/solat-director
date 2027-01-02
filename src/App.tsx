@@ -5,6 +5,7 @@ import { Choose, type ChoosePart } from '@/components/Choose'
 import { PrayerScreen } from '@/components/PrayerScreen'
 import { useDpad } from '@/lib/dpad'
 import { useDwell } from '@/lib/dwell'
+import { crossTo } from '@/lib/motion'
 import { isRtl, menuLang, translator } from '@/lib/i18n'
 import { planOf, remember, useLook, useSettings } from '@/lib/settings'
 import { useSky } from '@/lib/sky'
@@ -12,6 +13,7 @@ import { buildSteps, planName, type Plan, type Step } from '@/lib/solat'
 
 /* The browser's own Back button moves through the app: home, choosing a solat, its plan, solat. `d` counts the pages below this one. */
 type View = 'home' | 'choose' | 'plan' | 'pray'
+const VIEWS: View[] = ['home', 'choose', 'plan', 'pray']
 const here = () => (history.state ?? {}) as { v?: View; d?: number }
 const open = (v: View) => history.pushState({ v, d: (here().d ?? 0) + 1 }, '')
 
@@ -52,11 +54,17 @@ export default function App() {
   useDwell(s.dwell)
   useDpad(view)
 
-  const show = (v: View) => { open(v); setView(v) }
+  // Every move to another screen goes through here. The solat itself only fades in and out.
+  const going = useRef(view), go = useRef((v: View) => {
+    const from = going.current; if (v === from) return
+    going.current = v
+    crossTo(from === 'pray' || v === 'pray' ? 0 : Math.sign(VIEWS.indexOf(v) - VIEWS.indexOf(from)), () => setView(v))
+  }).current
+  const show = (v: View) => { open(v); go(v) }
   const built = useRef(false); built.current = !!steps
   useEffect(() => {
     if (here().v === 'pray') history.replaceState(null, '') // reloaded during a solat: its pages are gone
-    const moved = () => { const v = here().v ?? 'home'; setView(v === 'pray' && !built.current ? 'plan' : v) }
+    const moved = () => { const v = here().v ?? 'home'; go(v === 'pray' && !built.current ? 'plan' : v) }
     addEventListener('popstate', moved)
     return () => removeEventListener('popstate', moved)
   }, [])

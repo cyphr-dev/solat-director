@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { useSize } from '@/components/Hall'
 import { OPEN } from '@/lib/back'
 import { turnOf, upright } from '@/lib/upright'
+import { useComesIn } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 import type { T } from '@/lib/i18n'
 
@@ -60,12 +61,12 @@ export function useTurning(box: RefObject<HTMLElement | null>, turn: (d: 1 | -1)
 const Foot = ({ buttons, slot, ref }: { buttons: ReactNode; slot?: HTMLElement | null; ref?: RefObject<HTMLDivElement | null> }) => slot ? createPortal(buttons, slot) : <div ref={ref} data-foot className="flex shrink-0 flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-3">{buttons}</div>
 
 /** Things of one size, as many to a page as fit. */
-export function Tiles<X>({ items, minW, minH, maxCols = 9, fill, shape, side, gap = .75, at = 0, reset, render, t, slot, past, last, className }: Shared & {
+export function Tiles<X>({ items, minW, minH, maxCols = 9, fill, shape, side, gap = .75, at = 0, reset, empty, render, t, slot, past, last, className }: Shared & {
   items: X[]; /** the smallest size of one, in rem */ minW: number; minH: number; maxCols?: number
   /** each one grows to share the page */ fill?: boolean; gap?: number
   /** the best height of one for its width, and the most: the page has as many columns as bring them closest to it, and the height left over goes between them */ shape?: [best: number, most: number]
   /** the page buttons stand at either side, where there is no height for a row of them */ side?: boolean
-  /** the one to open at, and what sends the reader back to the first page when it changes */ at?: number; reset?: string
+  /** the one to open at, and what sends the reader back to the first page when it changes */ at?: number; reset?: string; /** what to show when there are none */ empty?: ReactNode
   render: (x: X, i: number, size: { w: number; h: number }) => ReactNode
 }) {
   const [ref, { w, h }] = useSize<HTMLDivElement>(), [first, setFirst] = useState(last ? items.length - 1 : at)
@@ -87,11 +88,12 @@ export function Tiles<X>({ items, minW, minH, maxCols = 9, fill, shape, side, ga
   const page = Math.min(count - 1, Math.floor(Math.max(0, first) / per))
   const turn = useCallback((d: 1 | -1) => { const to = page + d; if (to >= 0 && to < count) setFirst(to * per); else past?.[d]?.go() }, [page, count, per, past])
   useTurning(ref, turn)
+  const grid = useRef<HTMLDivElement>(null); useComesIn(grid, page)
   return (
     <div ref={ref} className={cn('relative flex min-h-0 min-w-0 flex-1 flex-col', className)}>
-      <div className={cn('grid min-h-0 flex-1', shape ? 'content-evenly' : 'content-start', beside && 'mx-12')} style={{ gap: g, gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridAutoRows: cell.h }}>
+      {!n && empty ? empty : <div ref={grid} className={cn('grid min-h-0 flex-1', shape ? 'content-evenly' : 'content-start', beside && 'mx-12')} style={{ gap: g, gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridAutoRows: cell.h }}>
         {h > 0 && items.slice(page * per, (page + 1) * per).map((x, i) => render(x, page * per + i, cell))}
-      </div>
+      </div>}
       {beside && ([-1, 1] as const).map((d) => <Button key={d} variant="ghost" size="icon" className={cn('absolute top-1/2 -translate-y-1/2', d < 0 ? 'start-0' : 'end-0')} aria-label={`${t(d < 0 ? 'back' : 'next')}, ${t('page', { a: page + 1, b: count })}`} disabled={d < 0 ? !page : page === count - 1} onClick={() => turn(d)}>{d < 0 ? <ChevronLeftIcon aria-hidden="true" className="rtl:-scale-x-100" /> : <ChevronRightIcon aria-hidden="true" className="rtl:-scale-x-100" />}</Button>)}
       {paged && !beside && <Foot ref={footer} slot={slot} buttons={(count > 1 || past) && <PageButtons page={page} count={count} turn={turn} past={past} t={t} />} />}
     </div>
@@ -116,7 +118,7 @@ export function Flow({ minW, maxCols = 3, gap = 1.25, children, t, slot, past, l
   const place = useCallback(() => { const v = view.current; if (v) { v.scrollTop = 0; v.scrollLeft = p * step * (document.documentElement.dir === 'rtl' ? -1 : 1) } }, [p, step])
   useLayoutEffect(place)
   const turn = useCallback((d: 1 | -1) => { const to = p + d; if (to >= 0 && to < count) setPage(to); else past?.[d]?.go() }, [p, count, past])
-  useTurning(ref, turn)
+  useTurning(ref, turn); useComesIn(text, p)
   // Something on another page got the focus, from the Tab key or a screen reader: turn to its page.
   const focused = (e: React.FocusEvent) => {
     const rot = turnOf(text.current), a = upright(text.current!.getBoundingClientRect(), rot), b = upright(e.target.getBoundingClientRect(), rot)

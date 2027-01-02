@@ -22,7 +22,7 @@ export function AppMenu({ s, set, t }: { s: Settings; set: SetSettings; t: T }) 
   const close = () => setShow(null)
   useBackCloses(open, () => setOpen(false))
   const row = (id: 'lang' | 'place' | 'settings' | 'about', icon: LucideIcon, name: string, now?: string) => (
-    <Button id={id} variant="ghost" className="w-full justify-start gap-2.5 px-2.5 has-[>svg]:px-2.5 text-start font-normal" onClick={() => { afterClose(() => setShow(id)); setOpen(false) }}><Mark of={icon} /><span className="me-auto">{name}</span>{now && <bdi className="min-w-0 truncate text-sm text-muted-foreground">{now}</bdi>}</Button>
+    <Button id={id} variant="ghost" className="w-full justify-start gap-2.5 px-2.5 has-[>svg]:px-2.5 text-start font-normal" onClick={() => { afterClose(() => setShow(id)); setOpen(false) }}><Mark of={icon} /><span className="me-auto">{name}</span>{now && <bdi className="line-clamp-2 min-w-0 text-end text-sm leading-tight text-muted-foreground">{now}</bdi>}</Button>
   )
   return <>
     <Popover open={open} onOpenChange={setOpen}>

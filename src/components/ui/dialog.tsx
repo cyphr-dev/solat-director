@@ -43,7 +43,7 @@ export function DialogContent({ className, children, closeLabel, described, ...p
     <DialogPrimitive.Portal container={place.in}>
       <DialogOverlay />
       <DialogPrimitive.Content data-slot="dialog-content" {...(described ? {} : { 'aria-describedby': undefined })} onCloseAutoFocus={() => { if (opener.current?.isConnected) opener.current.focus({ preventScroll: true }) }}
-        className={cn(dialogBox, 'fixed top-1/2 left-1/2 z-50 flex max-h-[calc(var(--dh)-24px)] w-[calc(var(--dw)-24px)] max-w-[42rem] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-auto p-4 short:gap-2 tall:max-h-[calc(var(--dh)*.84)] tall:p-6 wide:tall:max-h-[calc(var(--dh)*.78)]', className)} {...props}>
+        className={cn(dialogBox, 'fixed top-1/2 left-1/2 z-50 flex max-h-[calc(var(--dh)-24px)] w-[calc(var(--dw)-24px)] max-w-[42rem] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-auto p-4 max-wide:max-tall:max-h-[calc(var(--dh)-12px)] max-wide:max-tall:gap-2 max-wide:max-tall:p-3 short:gap-2 tall:max-h-[calc(var(--dh)*.84)] tall:p-6 wide:tall:max-h-[calc(var(--dh)*.78)]', className)} {...props}>
         {children}
         <DialogClose label={closeLabel} />
       </DialogPrimitive.Content>
@@ -52,13 +52,13 @@ export function DialogContent({ className, children, closeLabel, described, ...p
 }
 
 export function DialogHeader({ className, ...props }: React.ComponentProps<'div'>) {
-  return <div data-slot="dialog-header" className={cn('flex shrink-0 flex-col gap-2 pe-10 text-start', className)} {...props} />
+  return <div data-slot="dialog-header" className={cn('flex shrink-0 flex-col gap-2 text-start', className)} {...props} />
 }
 export function DialogFooter({ className, ...props }: React.ComponentProps<'div'>) {
   return <div data-slot="dialog-footer" className={cn('flex shrink-0 flex-col-reverse gap-2 wide:flex-row wide:justify-end short:flex-row short:justify-end', className)} {...props} />
 }
 export function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
-  return <DialogPrimitive.Title data-slot="dialog-title" className={cn('hyphens-auto wrap-anywhere text-lg leading-tight font-semibold', className)} {...props} />
+  return <DialogPrimitive.Title data-slot="dialog-title" className={cn('hyphens-auto pe-10 wrap-anywhere text-lg leading-tight font-semibold max-wide:max-tall:text-base', className)} {...props} />
 }
 export function DialogDescription({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Description>) {
   return <DialogPrimitive.Description data-slot="dialog-description" className={cn('text-sm leading-normal text-muted-foreground', className)} {...props} />

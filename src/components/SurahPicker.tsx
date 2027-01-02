@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { Trash2Icon } from 'lucide-react'
+import { SearchXIcon, Trash2Icon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Nothing } from '@/components/Nothing'
 import { Tiles } from '@/components/Pages'
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '@/components/ui/item'
 import { Input } from '@/components/ui/input'
@@ -37,7 +38,7 @@ export function SurahPicker({ of, rakaat, current, onPick, onRemove, onClose, t 
             <ItemMedia className="w-8 translate-y-0! justify-start self-center!">{s.n}</ItemMedia>
             <ItemContent className="min-w-0 gap-0"><ItemTitle className="line-clamp-1">{s.name}</ItemTitle><ItemDescription>{t('ayat', { n: s.count })}</ItemDescription></ItemContent>
             <ItemActions><span lang="ar" className="font-quran text-2xl leading-relaxed whitespace-nowrap">{s.ar}</span></ItemActions>
-          </button></Item>)} /> : <p className="flex-1 py-4">{t('none')}</p>}
+          </button></Item>)} /> : <Nothing icon={SearchXIcon} text={t('none')} />}
         {n && <div className="flex shrink-0 flex-wrap items-end gap-3 border-t pt-3">
           <Label htmlFor="from" className="flex-col items-start gap-1 short:wide:flex-row short:wide:items-center short:wide:gap-2">{t('from')}<Input id="from" type="number" inputMode="numeric" min={1} max={surahOf(n).count} className="w-20" value={from} onChange={(e) => setFrom(e.target.value)} /></Label>
           <Label htmlFor="to" className="flex-col items-start gap-1 short:wide:flex-row short:wide:items-center short:wide:gap-2">{t('to')}<Input id="to" type="number" inputMode="numeric" min={1} max={surahOf(n).count} className="w-20" value={to} onChange={(e) => setTo(e.target.value)} /></Label>

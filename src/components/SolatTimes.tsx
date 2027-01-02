@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { LocateFixedIcon } from 'lucide-react'
+import { LocateFixedIcon, MapPinOffIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Check, Dropdown } from '@/components/Panel'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -9,7 +9,8 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import type { SetSettings, Settings } from '@/lib/settings'
 import type { T } from '@/lib/i18n'
-import { Tiles } from '@/components/Pages'
+import { Nothing } from '@/components/Nothing'
+import { rem, Tiles } from '@/components/Pages'
 import { autoMethod, deviceZone, guessPlace, loadCities, METHODS, solatTimes, type City } from '@/lib/times'
 import { cn } from '@/lib/utils'
 
@@ -66,7 +67,7 @@ export function TimesList({ s, t, lang, times: { got } }: { s: Settings; t: T; l
       {got.today.map((x) => {
         const lit = x.id === got.turn.id
         return <li key={x.id} aria-current={lit && got.turn.on ? 'time' : undefined} className="relative min-w-0 border-(--strip-line) font-title px-1 py-2.5 text-center leading-snug not-[:nth-child(3n+1)]:border-s nth-[n+4]:border-t wide:px-2 wide:py-1 wide:not-first:border-s wide:nth-[n+4]:border-t-0">
-          <span className={cn('block text-[clamp(.9375rem,4vw,1.125rem)] wrap-anywhere wide:text-[clamp(.9375rem,1.7vw,1.5rem)]', lit ? 'font-bold' : 'text-(--strip-soft)')}>{t(x.id)}</span><time dateTime={x.at.toISOString()} className={cn('block text-[clamp(1rem,5.4vw,1.5rem)] leading-tight whitespace-nowrap lining-nums tabular-nums wide:text-[clamp(1.15rem,2.7vw,2.75rem)]', lit ? 'font-bold' : 'text-(--strip-soft)')}><bdi>{clockOf(x.at, lang, s.place!.tz)}</bdi></time>
+          <span className={cn('block text-[clamp(.9375rem,4vw,1.125rem)] hyphens-auto wrap-break-word wide:text-[clamp(.9375rem,1.7vw,1.5rem)]', lit ? 'font-bold' : 'text-(--strip-soft)')}>{t(x.id)}</span><time dateTime={x.at.toISOString()} className={cn('block text-[clamp(1rem,5.4vw,1.5rem)] leading-tight whitespace-nowrap lining-nums tabular-nums wide:text-[clamp(1.15rem,2.7vw,2.75rem)]', lit ? 'font-bold' : 'text-(--strip-soft)')}><bdi>{clockOf(x.at, lang, s.place!.tz)}</bdi></time>
           {lit && !got.turn.on && <span className="sr-only">{t('nextTag')}</span>}
           {lit && <span aria-hidden="true" className="absolute inset-x-0 bottom-1 mx-auto h-1 w-10 rounded-full bg-primary wide:-bottom-1.5 tall:wide:-bottom-2.5" />}
         </li>
@@ -95,8 +96,8 @@ export function PlaceDialog({ s, set, t, onClose }: { s: Settings; set: SetSetti
         <DialogHeader><DialogTitle>{t('place')}</DialogTitle>{key.length < 2 && <DialogDescription>{t('timesNote')}</DialogDescription>}</DialogHeader>
         <Button variant="outline" onClick={here}><LocateFixedIcon aria-hidden="true" />{t('useHere')}</Button>
         {fail && <Alert className="block">{t('locFail')}</Alert>}
-        <Input id="city" type="search" autoComplete="off" placeholder={t('findCity')} aria-label={t('findCity')} value={q} onChange={(e) => setQ(e.target.value)} />
-        {key.length > 1 ? hits.length || !cities.length ? <Tiles items={hits} minW={15} minH={3.4} gap={.3} reset={key} t={t} render={(c) => <Item key={c.join()} asChild size="sm" className="min-w-0 flex-nowrap px-3 py-0"><button data-city onClick={() => { set({ place: { name: c[0], lat: c[3], lng: c[4], tz: c[5] } }); onClose() }}><ItemContent className="min-w-0 gap-0"><ItemTitle className="line-clamp-1">{c[0]}</ItemTitle><ItemDescription className="line-clamp-1">{[c[1], c[2]].filter(Boolean).join(', ')}</ItemDescription></ItemContent></button></Item>} /> : <p className="flex-1" role="status">{t('noCity')}</p> : <>
+        <Input id="city" className="shrink-0" type="search" autoComplete="off" placeholder={t('findCity')} aria-label={t('findCity')} value={q} onChange={(e) => setQ(e.target.value)} />
+        {key.length > 1 ? hits.length || !cities.length ? <Tiles items={hits} minW={15} minH={innerWidth < 20 * rem() ? 4.4 : 3.4} gap={.3} reset={key} t={t} render={(c) => <Item key={c.join()} asChild size="sm" className="min-w-0 flex-nowrap px-3 py-0"><button data-city onClick={() => { set({ place: { name: c[0], lat: c[3], lng: c[4], tz: c[5] } }); onClose() }}><ItemContent className="min-w-0 gap-0"><ItemTitle className="line-clamp-1">{c[0]}</ItemTitle><ItemDescription className="line-clamp-2 leading-tight">{[c[1], c[2]].filter(Boolean).join(', ')}</ItemDescription></ItemContent></button></Item>} /> : <Nothing icon={MapPinOffIcon} text={t('noCity')} /> : <>
         <Label htmlFor="method" className="flex-col items-start gap-1.5">{t('method')}
           <Dropdown id="method" value={s.method || 'auto'} onChange={(v) => set({ method: v === 'auto' ? '' : v })}
             items={[['auto', `${t('auto')}${s.place ? `: ${METHODS.find((m) => m.id === autoMethod(s.place!.tz))!.name}` : ''}`], ...METHODS.map((m): [string, string] => [m.id, m.name])]} />

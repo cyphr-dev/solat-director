@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
-import { CheckIcon } from 'lucide-react'
+import { CheckIcon, SearchXIcon } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '@/components/ui/item'
+import { Nothing } from '@/components/Nothing'
 import { Tiles } from '@/components/Pages'
 import { LANGUAGES } from '@/lib/solat'
 import { cn } from '@/lib/utils'
@@ -24,7 +25,7 @@ export function LanguageDialog({ value, onChange, onClose, t }: { value: string;
           <Item key={l.code} asChild size="sm" className={cn('min-w-0 flex-nowrap px-3 py-0', l.code === value && 'bg-accent text-accent-foreground')}><button data-lang={l.code} aria-pressed={l.code === value} onClick={() => onChange(l.code)}>
             <ItemMedia className="translate-y-0! self-center!"><CheckIcon aria-hidden="true" className={cn('size-5', l.code !== value && 'invisible')} /></ItemMedia>
             <ItemContent className="min-w-0 gap-0"><ItemTitle><bdi className="line-clamp-1">{l.own}</bdi></ItemTitle>{l.own !== l.name && <ItemDescription className="line-clamp-1">{l.name}</ItemDescription>}</ItemContent>
-          </button></Item>)} /> : <p className="flex-1">—</p>}
+          </button></Item>)} /> : <Nothing icon={SearchXIcon} text={t('noLang')} />}
       </DialogContent>
     </Dialog>
   )
