@@ -94,7 +94,7 @@ export function Hall({ photo, header, sky, floor, className, room, foot, onRoom,
       <div {...words} ref={verse} className={cn('mx-auto flex flex-col items-center text-center text-white', foot ? 'w-full flex-[1_0_0%] justify-center' : 'flex-[.5_0_auto] justify-end', words?.className)} style={{ paddingTop: m.pad, maxWidth: w * 1.74 || undefined }}>{sky}</div>
       {foot && <div ref={base} className="mx-auto w-full shrink-0 text-center text-white" style={{ maxWidth: w * 1.74 || undefined }}>{foot}</div>}
       <div ref={ground} className={cn('w-px', foot ? 'shrink-0' : cn('flex-[.5_1_0%]', room))} style={{ paddingTop: T + gap }} />
-      {floor}
+      {floor ?? (!header && <div className="frame-gap shrink-0" style={{ height: side }} />)}
     </div>
   )
 }
